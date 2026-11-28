@@ -5,6 +5,13 @@
 #   watch = what to check after it ships         what = a longer note, for the history (optional in the mail)
 
 [[change]]
+date = 2026-11-28
+short = "Report and voice check fixes after the first new report"
+what = "Day-1 views now estimated for reels posted in the afternoon (they were missing); 'yesterday's reel' is the newest one even before 24 h; the voice check allows more pitch drift when two cast voices are close (Arjun + Bunty)"
+why = "28 Nov report: two reels missing from the charts, the wrong 'yesterday', and a YouTube take wrongly held back"
+watch = "Is every reel of the last 2 weeks in the views chart?"
+
+[[change]]
 date = 2026-11-27
 short = "New short report email with charts"
 what = "Report email redesigned: verdict, what to look at, five numbers with goals, charts, what changed; old tables in the attachment"

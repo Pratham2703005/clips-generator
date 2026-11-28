@@ -37,7 +37,11 @@ F0_MIN, F0_MAX = 70.0, 400.0
 DEFAULTS = {
     "min_match": 0.75,          # captions must match at least this share of the script's words
     "max_wrong_share": 0.15,    # at most this share of the words may be in another cast member's voice
-    "margin_semitones": 2.0,    # a line counts as wrong only when it is this much nearer the other voice
+    "margin_semitones": 2.0,    # a line counts as wrong only when it is this much nearer the other voice...
+    "margin_share": 0.5,        # ...or this share of the gap between the two cast voices, if larger. Gemini moves a
+                                # voice's pitch from take to take: on 28 Nov Arjun (Algenib ~114 Hz) sat at 114-152 Hz
+                                # in the YouTube take, close to Bunty (Sadachbia ~168 Hz, only ~7 semitones away), and
+                                # a fixed 2-semitone margin flagged 3 lines. A real swap sits ~the whole gap away.
     "min_voiced_frames": 8,     # lines with fewer voiced 10 ms frames ("Bilkul.") are not judged
     "min_gap_semitones": 3.0,   # cast voices closer than this can't be told apart by pitch: no voice test
 }
@@ -144,7 +148,8 @@ def check_take(script: dict, timeline: dict, pitches: list[tuple[float | None, i
         else:
             own = abs(semitones(hz, cast[ln["speaker"]]))
             near_spk, near = min(((o, abs(semitones(hz, cast[o]))) for o in known if o != ln["speaker"]), key=lambda t: t[1])
-            if near + s["margin_semitones"] <= own:
+            gap = abs(semitones(cast[ln["speaker"]], cast[near_spk]))
+            if near + max(s["margin_semitones"], s["margin_share"] * gap) <= own:
                 row["verdict"] = f"sounds like {near_spk}"
                 wrong_words += w
         rows.append(row)

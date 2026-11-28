@@ -78,14 +78,22 @@ def reels(ig: dict, history: list[dict], now: datetime) -> list[dict]:
         if 18 <= age <= 32:
             v24, ss24 = m.get("views"), _ss(m.get("saved"), m.get("shares"))
         else:
-            fit = []
-            for at, posts in snaps:
-                p = posts.get(m["id"])
-                h = (at - ts).total_seconds() / 3600
-                if p and p.get("views") is not None and 18 <= h <= 32:
-                    fit.append((abs(h - 24), p["views"], _ss(p.get("saves"), p.get("shares"))))
-            if fit:
-                _, v24, ss24 = min(fit, key=lambda f: f[0])
+            # (age h, views, saves+shares) seen for this reel; snapshots are ~1 a day at ~02:00 UTC, so a reel posted
+            # in the afternoon is seen at ~12 h and ~36 h (2026-11-28: the 23 Nov and 25 Nov specials were missing)
+            pts = sorted(((at - ts).total_seconds() / 3600, p["views"], _ss(p.get("saves"), p.get("shares")))
+                         for at, posts in snaps if (p := posts.get(m["id"])) and p.get("views") is not None)
+            if age > 32 and m.get("views") is not None:
+                pts.append((age, m["views"], _ss(m.get("saved"), m.get("shares"))))
+            near = [x for x in pts if 18 <= x[0] <= 32]
+            lo = [x for x in pts if 6 <= x[0] < 24]
+            hi = [x for x in pts if 24 <= x[0] <= 48]
+            if near:
+                _, v24, ss24 = min(near, key=lambda x: abs(x[0] - 24))
+            elif lo and hi:  # straight line between the last look before 24 h and the first after
+                (h1, v1, s1), (h2, v2, s2) = lo[-1], hi[0]
+                f = (24 - h1) / (h2 - h1)
+                v24 = round(v1 + f * (v2 - v1))
+                ss24 = None if s1 is None or s2 is None else round(s1 + f * (s2 - s1))
         watch = m.get("ig_reels_avg_watch_time")
         out.append({"id": m["id"], "ts": ts, "age_h": age, "title": short_title(m.get("caption")), "views": m.get("views"),
                     "v24": v24, "ss24": ss24, "watch_s": watch / 1000 if watch else None, "permalink": m.get("permalink", "")})
@@ -227,13 +235,18 @@ def watch_items(folder: Path, day: str, rows: list[dict], steps: list[tuple[str,
     except ValueError:
         pass
     # 4. yesterday's reel against the usual
-    done = [r for r in rows if r["v24"] is not None]
-    if done:
-        latest, earlier = done[-1], done[-1 - s["reels_in_chart"]:-1]
+    # "yesterday's reel" = the newest reel 12-48 h old (2026-11-28: a repost was 16 h old at report time, so the
+    # report named the reel before it); before 24 h it is judged on its views so far, and says so
+    recent = [r for r in rows if 12 <= r["age_h"] <= 48 and (r["v24"] is not None or r["views"] is not None)]
+    if recent:
+        latest = recent[-1]
+        earlier = [r for r in rows if r["v24"] is not None and r["ts"] < latest["ts"]][-s["reels_in_chart"]:]
         usual = median(r["v24"] for r in earlier)
         if usual:
-            ratio = latest["v24"] / usual
-            detail = f"{latest['title']}: {latest['v24']:,} views on day 1, usual {usual:,.0f}"
+            views = latest["v24"] if latest["v24"] is not None else latest["views"]
+            when = "on day 1" if latest["v24"] is not None else f"in its first {latest['age_h']:.0f} h"
+            ratio = views / usual
+            detail = f"{latest['title']}: {views:,} views {when}, usual {usual:,.0f}"
             if ratio < s["flop_ratio"]:
                 add("warn", "Yesterday's reel flopped", detail)
             elif ratio >= s["hit_ratio"]:
@@ -603,8 +616,7 @@ def render(folder: Path, day: str, ig: dict, yt: dict, history: list[dict], cur:
             h.append(f'<p style="font-size:12px;margin:4px 0;color:{INK2}">ℹ️ Check: {html.escape(c["title"])}</p>')
             t.append(f"Check: {c['title']}")
         if commits:
-            areas = sorted({a for c in commits for a in c["areas"]})
-            note = f"{len(commits)} code push{'es' if len(commits) > 1 else ''}" + (f" ({', '.join(areas)})" if areas else "")
+            note = f"{len(commits)} code push{'es' if len(commits) > 1 else ''} in {settings['changes_days']} days"
             h.append(small(html.escape(note)))
             t.append(note)
     h.append(small("All numbers and every post: the attached file."))

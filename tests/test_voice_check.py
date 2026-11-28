@@ -199,3 +199,16 @@ def test_report_line(day, vc):
     vc.check_folder(day)
     line = report.voice_check_line(day)
     assert line["warn"] and "reel FAILED (not posted)" in line["line"]
+
+
+def test_close_cast_voices_need_a_bigger_shift(vc):
+    # 28 Nov: Arjun (Algenib 113.5 Hz) and Bunty (Sadachbia 168 Hz) are ~7 semitones apart; Arjun drifting up to
+    # ~151 Hz in one take is not a swap. A real swap (Arjun at Bunty's pitch) still is.
+    cast = {"arjun": 113.5, "bunty": 168.0}
+    script = {"lines": [{"speaker": "arjun", "text": "Teen mahine mein ek seekh lete jawab teen line ka hai"},
+                        {"speaker": "bunty", "text": "Toh sabse best kaunsi hai"}]}
+    tl = {"match": 0.95}
+    drift = vc.check_take(script, tl, [(151.0, 40), (130.0, 30)], cast)
+    assert drift["ok"], drift["reasons"]
+    swap = vc.check_take(script, tl, [(170.0, 40), (115.0, 30)], cast)
+    assert not swap["ok"] and swap["lines"][0]["verdict"] == "sounds like bunty"

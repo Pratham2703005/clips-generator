@@ -159,3 +159,21 @@ def test_linkedin_per_post_shapes():
     ids = report.linkedin_post_ids({"seed_posts": ["urn:li:share:5"], "max_posts": 3},
                                    [{"li": {"post_ids": ["urn:li:share:7", "urn:li:share:6"]}}], {"linkedin_post_id": "urn:li:share:9"})
     assert ids == ["urn:li:share:9", "urn:li:share:7", "urn:li:share:6"]
+
+
+def test_day1_views_interpolated_for_afternoon_posts(dash):
+    # posted 14:00 UTC, snapshots at ~02:00 UTC: seen at 12 h (600) and 36 h (1,800) -> ~1,200 at 24 h
+    ig = {"posts": [post(1, 60, 2000)]}
+    history = [snap(48, {"p1": {"views": 600, "saves": 6, "shares": 0}}, 20),
+               snap(24, {"p1": {"views": 1800, "saves": 18, "shares": 0}}, 21)]
+    r = dash.reels(ig, history, NOW)[0]
+    assert r["v24"] == 1200 and r["ss24"] == 12
+
+
+def test_yesterdays_reel_is_the_newest_not_the_newest_with_day1(dash, tmp_path):
+    # a 16 h old repost has no day-1 number yet: it is still "yesterday's reel", judged on its views so far
+    ig, history = daily()
+    ig["posts"].append(post(99, 16, 9000, caption="Repost | x"))
+    items, _ = watch(dash, tmp_path, ig, history)
+    hit = next(i for i in items if i["title"].startswith("Yesterday's reel"))
+    assert "Repost" in hit["detail"] and "first 16 h" in hit["detail"]
