@@ -57,12 +57,14 @@ def watch(dash, tmp_path, ig, history, **kw):
     return dash.watch_items(**args)
 
 
-def test_flop_and_missing_episode_are_flagged(dash, tmp_path):
+def test_low_numbers_are_not_problems_but_a_missing_episode_is(dash, tmp_path):
+    # 2026-11-29 (user): a warning only when something failed or did not go as planned, never for a low number
     ig, history = daily(flop_last=True)
-    items, passed = watch(dash, tmp_path, ig, history)
+    ig["account"] = {"values": {"reach": 9000, "profile_links_taps": 0}}
+    items, passed = watch(dash, tmp_path, ig, history, followers=20)
     titles = [i["title"] for i in items]
-    assert "Yesterday's reel flopped" in titles
     assert "No episode for 28 Nov" in titles
+    assert not any(t.startswith(("Yesterday's reel", "Followers stuck", "Nobody tapped", "YouTube views")) for t in titles)
 
 
 def test_quiet_night_is_all_fine(dash, tmp_path):
@@ -88,26 +90,46 @@ def test_failed_post_voice_and_quota_fallback(dash, tmp_path):
     assert items[0]["level"] == "bad"  # worst first
 
 
-def test_flat_followers(dash, tmp_path):
-    ig, _ = daily()
-    items, _ = watch(dash, tmp_path, ig, [snap(72, {}, 40)], followers=40)
-    assert "Followers stuck at 40 for 3 days" in [i["title"] for i in items]
-    items, passed = watch(dash, tmp_path, ig, [snap(72, {}, 35)], followers=40)
-    assert not any(i["title"].startswith("Followers stuck") for i in items)
-    assert "followers +5 in 3 days" in passed
+def test_missing_numbers_are_flagged(dash, tmp_path):
+    ig, history = daily()
+    rows = dash.reels(ig, history, NOW)
+    items, _ = dash.watch_items(tmp_path, "2026-11-27", rows, [], [], {}, {}, {"ig": {}}, history, ig, {"note": "YT_* secrets not set"},
+                                NOW, {}, tmp_path, {"th": {"note": "Threads stats failed: 190"}})
+    titles = {i["title"]: i["level"] for i in items}
+    assert titles["Threads numbers missing tonight"] == "warn" and titles["YouTube numbers missing tonight"] == "warn"
 
 
-def test_five_numbers_against_targets(dash):
+def test_platform_rows(dash):
+    ig = {"posts": [post(1, 30, 1200), post(2, 100, 900), post(3, 200, 5000)]}
+    yt = {"videos": [{"published": "2026-11-26", "viewCount": "45"}, {"published": "2026-11-10", "viewCount": "300"}]}
+    others = {"th": {"posts": [{"timestamp": "2026-11-26T10:00:00+0000", "views": 80}]},
+              "fb": {"posts": [{"created_time": "2026-11-26T10:00:00+0000", "plays": 15}]},
+              "li": {"post_ids": ["u2", "u1"], "posts": {"u2": {"impressions": 120, "clicks": 3}, "u1": {"impressions": 60, "clicks": 1}}}}
+    cur = {"ig": {"followers": 50}, "yt": {"subscribers": 12}, "tg": {"subscribers": 9}, "th": {"followers": 4}}
+    history = [{"at": (NOW - timedelta(days=1)).isoformat(), "ig": {"followers": 47}, "tg": {"subscribers": 8}},
+               {"at": (NOW - timedelta(days=7)).isoformat(), "ig": {"followers": 40}, "tg": {"subscribers": 5}}]
+    rows = {r["name"]: r for r in dash.platform_rows(ig, yt, others, history, cur, NOW)}
+    assert rows["Instagram"]["newest"] == 1200 and rows["Instagram"]["week"] == 2100 and rows["Instagram"]["week_posts"] == 2
+    assert (rows["Instagram"]["followers"], rows["Instagram"]["f1"], rows["Instagram"]["f7"]) == (50, 3, 10)
+    assert rows["YouTube"]["newest"] == 45 and rows["YouTube"]["week"] == 45
+    assert rows["Threads"]["newest"] == 80 and rows["Facebook"]["newest"] == 15
+    assert rows["LinkedIn"]["newest"] == 120 and rows["LinkedIn"]["week"] == 180 and "4 link clicks" in rows["LinkedIn"]["note"]
+    assert (rows["Telegram"]["followers"], rows["Telegram"]["f1"], rows["Telegram"]["f7"]) == (9, 1, 4)
+    people = dict((w, (y, k)) for w, y, k in dash.people_rows({"account": {"values": {"profile_links_taps": 2}}},
+                                                             {"yesterday": {"dms": 1, "tgClicks": 1, "tgJoins": 0}, "week": {"dms": 6, "tgClicks": 2, "tgJoins": 1}}))
+    assert people["Comment → got the DM"] == (1, 6) and people["Joined Telegram from the DM"] == (0, 1)
+    assert people["Instagram bio link taps"] == (None, 2)
+
+
+def test_five_numbers(dash):
     ig, history = daily()
     ig["account"] = {"values": {"reach": 9000, "profile_links_taps": 0}}
     rows = dash.reels(ig, history, NOW)
     cur = {"ig": {"followers": 30, "posts": {}}}
-    nums = {m["key"]: m for m in dash.five_numbers(rows, history, cur, ig, {"week": {"dms": 4}}, NOW, dict(dash.TARGETS))}
+    nums = {m["key"]: m for m in dash.five_numbers(rows, history, cur, ig, {"week": {"dms": 4}}, NOW)}
     assert set(nums) == {"views_24h", "saves_shares_per_1k", "followers_per_1k", "watch_s", "own_channel_week"}
-    assert nums["own_channel_week"]["now"] == 4 and nums["own_channel_week"]["status"] == "bad"
-    assert nums["own_channel_week"]["action"]
-    assert nums["watch_s"]["now"] == 12.0
-    assert nums["views_24h"]["status"] in ("warn", "bad")  # ~2,700 < 3,000
+    assert nums["own_channel_week"]["now"] == 4 and nums["watch_s"]["now"] == 12.0
+    assert not any("status" in m or "target" in m for m in nums.values())  # no goals
 
 
 def test_changes_file(dash, tmp_path):
@@ -125,12 +147,13 @@ def test_render_has_charts_and_verdict(dash, tmp_path):
     cur = {"ig": {"followers": 40, "posts": {}}}
     out = dash.render(tmp_path, "2026-11-27", ig, {}, history, cur, {"dm": {"week": {"dms": 4, "tgClicks": 0}}},
                       [("Reel ready", "success", "")], [], {}, {}, {}, now=NOW, series_dir=tmp_path)
-    assert out["level"] == "warn" and out["headline"]
+    assert out["level"] == "warn" and out["headline"] == "No episode for 28 Nov"
     assert set(out["images"]) >= {"views24", "saves24"}
     for cid in out["images"]:
         assert f"cid:{cid}" in out["html"] and out["images"][cid][:8] == b"\x89PNG\r\n\x1a\n"
-    assert "Where people drop off" in out["html"] and "This week" in out["html"] and "Do this week" in out["html"]
-    assert "8,804" not in out["html"] and "9,000</b> reached" in out["html"] and "tapped link ❌" in out["html"]
+    assert "Where people drop off" in out["html"] and "Every platform" in out["html"] and "Do this week" not in out["html"]
+    assert "goal" not in out["html"] and "❌" not in out["html"]
+    assert "8,804" not in out["html"] and "9,000</b> reached" in out["html"] and "<b>0</b> tapped link" in out["html"]
 
 
 def test_report_build_puts_dashboard_on_top(run_py, reel_folder):
@@ -170,10 +193,3 @@ def test_day1_views_interpolated_for_afternoon_posts(dash):
     assert r["v24"] == 1200 and r["ss24"] == 12
 
 
-def test_yesterdays_reel_is_the_newest_not_the_newest_with_day1(dash, tmp_path):
-    # a 16 h old repost has no day-1 number yet: it is still "yesterday's reel", judged on its views so far
-    ig, history = daily()
-    ig["posts"].append(post(99, 16, 9000, caption="Repost | x"))
-    items, _ = watch(dash, tmp_path, ig, history)
-    hit = next(i for i in items if i["title"].startswith("Yesterday's reel"))
-    assert "Repost" in hit["detail"] and "first 16 h" in hit["detail"]

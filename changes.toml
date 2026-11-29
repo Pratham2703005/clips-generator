@@ -24,3 +24,10 @@ short = "Voice check on every reel"
 what = "Voice check after every take; a bad take is rebuilt from the other takes (no extra Gemini call); a reel that stays bad is not posted"
 why = "27 Nov: Arjun spoke in Riya's voice and it still got posted"
 watch = "'Reel voice was fixed' or 'held back' in Fix = watch that reel once."
+
+[[change]]
+date = 2026-11-29
+short = "Report: every platform's own numbers, no goals"
+what = "New 'Every platform' table (newest post views, views of the week's posts, followers with 1-day and 7-day change for Instagram, YouTube, Facebook, Threads, LinkedIn, Telegram) and 'People who came to us' (DMs, Telegram taps and joins, Follow taps, bio link taps, profile visits). Goals, the 'do this' tile, flop colors and flop / stuck / dropped warnings removed; a warning now only for a failed post, a wrong voice, a missing episode, a token, or numbers that could not be fetched"
+why = "29 Nov: the user could not see each platform's numbers, and warnings fired on thresholds instead of on failures"
+watch = "Facebook and Threads followers show 0 and LinkedIn followers are empty in the stats: check those numbers in the table."
