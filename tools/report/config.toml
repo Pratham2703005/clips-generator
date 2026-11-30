@@ -23,7 +23,9 @@ api_version = "v26.0"
 token_env = "IG_ACCESS_TOKEN"
 user_env = "IG_USER_ID"
 # needs the Meta configuration's instagram_manage_insights permission; without it, likes and comments only
-media_metrics = ["views", "reach", "saved", "shares", "ig_reels_avg_watch_time", "follows", "profile_visits"]
+# no "follows" / "profile_visits": the Media Insights API refuses both for reels ((#100) "does not support the follows
+# metric"), which put "Instagram numbers missing" in Fix every night (2026-11-30); profile visits come from the account
+media_metrics = ["views", "reach", "saved", "shares", "ig_reels_avg_watch_time"]
 # account totals: where follows are lost (views -> profile visits -> follows); follows_and_unfollows needs 100+ followers
 account_metrics = ["views", "reach", "profile_views", "profile_links_taps", "accounts_engaged", "total_interactions",
                    "follows_and_unfollows"]

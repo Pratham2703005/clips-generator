@@ -160,16 +160,34 @@ def test_report_build_puts_dashboard_on_top(run_py, reel_folder):
     report = load("tools/report/report.py")
     top = {"level": "bad", "headline": "Reel voice wrong", "html": "<p>TOP</p>", "text": ["TOP"], "images": {}}
     subject, text, body, attachment = report.build(reel_folder, "2026-11-15", "", {}, {}, 60, [], top=top)
-    assert subject == "❌ Job Shorts 2026-11-15: Reel voice wrong"
+    assert subject == "Job Shorts 2026-11-15: Reel voice wrong"  # no icon (user, 2026-11-30)
     assert "TOP" in body and "Reel ready" not in body          # the mail is the short part only
     assert "all numbers" in attachment and "Reel ready" in attachment
     assert text.splitlines()[2] == "TOP"
 
 
-def test_chips(dash):
-    steps = [("Reel ready", "success", ""), ("Instagram reel", "success", ""), ("YouTube Short ('subscribe' version)", "failure", ""),
-             ("Instagram trial reel", "skipped", ""), ("LinkedIn post", "success", "")]
-    assert dash.chips(steps) == [("Reel", "✅"), ("Insta", "✅"), ("YouTube", "❌"), ("LinkedIn", "✅")]
+def test_tonight_rows(dash):
+    steps = [("Reel ready", "success", "Ep 4"), ("Instagram reel", "success", "https://instagram.com/reel/x"),
+             ("YouTube Short ('subscribe' version)", "failure", ""),
+             ("Instagram trial reel", "skipped", "account not eligible for trial reels yet (Instagram subcode 2207081)"),
+             ("Threads post", "skipped", ""), ("LinkedIn post", "success", "https://linkedin.com/x")]
+    got = [(n, w, d) for n, w, _, d in dash.tonight_rows(steps)]
+    assert got == [("Reel", "Made", "Ep 4"), ("Insta", "Posted", "https://instagram.com/reel/x"), ("YouTube", "Failed", ""),
+                   ("Trial", "Not eligible", "account not eligible for trial reels yet (Instagram subcode 2207081)"),
+                   ("Threads", "Skipped", ""), ("LinkedIn", "Posted", "https://linkedin.com/x")]
+
+
+def test_every_platform_uses_yesterday_while_tonight_has_no_views(dash):
+    ig = {"posts": [post(1, 0.5, 0), post(2, 24, 1500)]}
+    yt = {"videos": [{"published": (NOW - timedelta(hours=1)).isoformat(), "viewCount": "0"},
+                     {"published": (NOW - timedelta(hours=25)).isoformat(), "viewCount": "90"}]}
+    rows, of = dash.every_platform(ig, yt, {}, [], {}, NOW)
+    by = {r["name"]: r for r in rows}
+    assert by["Instagram"]["newest"] == 1500 and by["YouTube"]["newest"] == 90 and of == "26 Nov"
+    # later in the day the new reel has views: today's numbers
+    ig["posts"][0]["views"] = 40
+    rows, of = dash.every_platform(ig, yt, {}, [], {}, NOW)
+    assert {r["name"]: r for r in rows}["Instagram"]["newest"] == 40 and of == "27 Nov"
 
 
 def test_linkedin_per_post_shapes():

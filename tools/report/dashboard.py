@@ -1,17 +1,18 @@
 """The top of the daily report email (user, 2026-11-27: "too boring, I don't see anything, the numbers never make
 sense; I want to see what's suspicious, what you changed and why").
 
-Second pass the same day (user: "less text, simple words, only what matters"). The mail is now only:
+Second pass the same day (user: "less text, simple words, only what matters"). 2026-11-30 (read on a phone first
+thing in the morning): no icons at all, one section to a row, no "changed lately". The mail is now only:
   subject      the verdict in a few words
-  Tonight      one row of chips: did each thing go up
-  Fix          problems only, one short line each (where things broke before: voice, posting, tomorrow's
-               episode, a flop, stuck followers, a dead profile link, YouTube drop, tokens)
-  Every platform  newest post views, views of the week's posts, followers and their change, per platform;
-               then the people who came to us (DMs, Telegram taps and joins, link taps)
+  Tonight      a table: each thing that goes up, posted / skipped / not eligible / failed, with tonight's link
+  Fix          problems only, one short line each (voice, posting, tomorrow's episode, tokens, numbers we could
+               not fetch)
+  Every platform - date  newest post views, views of the week's posts, followers and their change, per platform;
+               when every newest post still has 0 views (the nightly run, minutes after posting), the numbers
+               without tonight's posts, dated the day before; then the people who came to us
   This week    Instagram rates, each with last week's; no goals (user, 2026-11-29)
   Charts       PNG (Gmail drops SVG and scripts): views on day 1 per reel, saves+shares per 1k views, followers
   Drop-off     one line of arrows per path
-  Changed      changes.toml in "what - why" lines
 Every table of the old report moves to the attached file.
 
 Like with like: a reel is judged by its views at ~24 h (snapshot nearest 24 h, 18-32 h after posting), never by
@@ -35,7 +36,9 @@ ROOT = Path(__file__).resolve().parents[2]
 INK, INK2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 BLUE, BLUE_DARK = "#257de0", "#1757ac"
 GOOD, WARN, BAD = "#0aac23", "#fbb315", "#dc3c3d"
-ICON = {"bad": "❌", "warn": "⚠️", "good": "✅", "ok": "✅", "info": "ℹ️"}
+# text colors for a level (no icons, user 2026-11-30): problems are told apart by color and words only
+LEVEL_TEXT = {"bad": "#b42323", "warn": "#8a5a00", "good": "#006c10", "ok": INK, "info": INK2}
+UP_GOOD, DOWN_BAD = "#0a8a1f", "#c62828"
 RANK = {"ok": 0, "good": 0, "info": 0, "warn": 1, "bad": 2}
 
 DEFAULTS = {
@@ -43,8 +46,9 @@ DEFAULTS = {
     "changes_days": 3,      # changes.toml entries and commits this many days back
 }
 # No goals, no thresholds (user, 2026-11-29: "why is there any threshold; a warning or an error only when something
-# failed or did not go as planned"). Numbers are shown as they are, with last week's for comparison; ⚠️ / ❌ are kept
-# for a post that did not go up, a wrong voice, a missing episode, an expiring token, or numbers we could not fetch.
+# failed or did not go as planned"). Numbers are shown as they are, with last week's for comparison; a warning or an
+# error is kept for a post that did not go up, a wrong voice, a missing episode, an expiring token, or numbers we
+# could not fetch.
 
 
 # ---------- reels at 24 h ----------
@@ -165,11 +169,18 @@ def fmt(m: dict, v) -> str:
 
 
 def trend(m: dict) -> str:
+    """'+9% vs last week' (no arrows: user, 2026-11-30)."""
     if m["now"] is None or m["prev"] is None or not m["prev"]:
         return ""
     ch = (m["now"] - m["prev"]) / abs(m["prev"])
-    arrow = "▲" if ch > 0.05 else "▼" if ch < -0.05 else "▶"
-    return f"{arrow} {abs(ch):.0%} vs last week"
+    return f"{'+' if ch > 0 else '−' if ch < 0 else ''}{abs(ch):.0%} vs last week"
+
+
+def trend_color(m: dict) -> str:
+    """Green when the number went up, red when it went down: every Instagram rate here is better higher."""
+    if m["now"] is None or m["prev"] is None or m["now"] == m["prev"]:
+        return INK2
+    return UP_GOOD if m["now"] > m["prev"] else DOWN_BAD
 
 
 # ---------- watch list ----------
@@ -179,7 +190,6 @@ def watch_items(folder: Path, day: str, rows: list[dict], steps: list[tuple[str,
                 settings: dict, series_dir: Path | None = None, others: dict | None = None) -> list[dict]:
     """[{level, title, detail}] - bad first. Only what failed or did not go as planned gets a line; numbers that are
     low or high are not problems (they are in "Every platform"), so there is no flop / stuck / dropped warning."""
-    s = {**DEFAULTS, **settings}
     items, passed = [], []
 
     def add(level, title, detail=""):
@@ -231,10 +241,7 @@ def watch_items(folder: Path, day: str, rows: list[dict], steps: list[tuple[str,
     for tk in tokens:
         if tk.get("warn") and tk.get("line"):
             add("bad", "A login token needs renewing", tk["line"][:120])
-    # 9. what recent changes said to watch
-    for c in recent_changes(now, s["changes_days"]):
-        if c.get("watch"):
-            add("info", c["watch"], "")
+    # (what recent changes said to watch is no longer listed: the "Changed lately" section is gone, user 2026-11-30)
     items.sort(key=lambda i: -RANK[i["level"]])
     return items, passed
 
@@ -410,20 +417,23 @@ def _follow(cur: dict, history: list[dict], now: datetime, key: str, field: str)
     return n, (n - d1 if n is not None and d1 is not None else None), (n - d7 if n is not None and d7 is not None else None)
 
 
-def platform_rows(ig: dict, yt: dict, others: dict, history: list[dict], cur: dict, now: datetime) -> list[dict]:
+def platform_rows(ig: dict, yt: dict, others: dict, history: list[dict], cur: dict, now: datetime,
+                  before: datetime | None = None) -> list[dict]:
     """One row per platform: the newest post's views, views of the posts of the last 7 days, followers and their change.
-    None = not available (that API gives no such number), never a guess."""
+    None = not available (that API gives no such number), never a guess. `before`: only posts put up before then
+    (leaves out tonight's posts, see every_platform)."""
     week = now - timedelta(days=7)
     out = []
 
     def row(name, posts, views_key, ts_of, follow, note=""):
         dated = [(ts_of(p), p) for p in posts]
-        dated = sorted([(t, p) for t, p in dated if t], key=lambda x: x[0])
+        dated = sorted([(t, p) for t, p in dated if t and (before is None or t < before)], key=lambda x: x[0])
         newest = dated[-1] if dated else None
         week_posts = [p for t, p in dated if t >= week]
         wv = [int(p.get(views_key) or 0) for p in week_posts if p.get(views_key) is not None]
         out.append({"name": name,
                     "newest": None if not newest or newest[1].get(views_key) is None else int(newest[1][views_key]),
+                    "newest_at": None if not newest else newest[0],
                     "newest_age_h": None if not newest else (now - newest[0]).total_seconds() / 3600,
                     "week": sum(wv) if wv else None, "week_posts": len(week_posts),
                     "followers": follow[0], "f1": follow[1], "f7": follow[2], "note": note})
@@ -444,8 +454,25 @@ def platform_rows(ig: dict, yt: dict, others: dict, history: list[dict], cur: di
                 "note": f"{sum(int(p.get('clicks') or 0) for p in li_posts):,} link clicks on the last {len(li_posts)} posts" if li_posts else ""})
     tf = _follow(cur, history, now, "tg", "subscribers")
     out.append({"name": "Telegram", "newest": None, "newest_age_h": None, "week": None, "week_posts": 0,
-                "followers": tf[0], "f1": tf[1], "f7": tf[2], "note": "members (Telegram gives no view counts to bots)"})
+                "followers": tf[0], "f1": tf[1], "f7": tf[2], "note": "members only (no view counts)"})
     return out
+
+
+IST = timezone(timedelta(hours=5, minutes=30))
+
+
+def every_platform(ig: dict, yt: dict, others: dict, history: list[dict], cur: dict, now: datetime) -> tuple[list[dict], str]:
+    """(rows, the date they are of). The nightly run reports minutes after tonight's posts went up, so every newest post
+    still has 0 views (user, 2026-11-30: "0 is understood, show yesterday's"): then the rows leave out posts of the
+    last 12 hours and are dated the day before. A run later in the day (views > 0) shows today's numbers."""
+    rows = platform_rows(ig, yt, others, history, cur, now)
+    newest = [r["newest"] for r in rows if r.get("newest_at") is not None]
+    if newest and all(v in (0, None) for v in newest) and 0 in newest:
+        rows = platform_rows(ig, yt, others, history, cur, now, before=now - timedelta(hours=12))
+        when = max((r["newest_at"] for r in rows if r.get("newest_at")), default=now - timedelta(days=1))
+    else:
+        when = now
+    return rows, f"{when.astimezone(IST):%d %b}".lstrip("0")
 
 
 def people_rows(ig: dict, dm: dict) -> list[tuple[str, int | None, int | None]]:
@@ -492,41 +519,60 @@ SHORT_STEP = {"Accounts reached": "reached", "Engaged (liked, saved, commented..
               "Joined Telegram via the DM link": "joined Telegram"}
 
 
-def chips(steps: list[tuple[str, str, str]]) -> list[tuple[str, str]]:
-    """(short name, icon) per thing that went up tonight; a trial reel the account can't post yet is left out."""
+def tonight_rows(steps: list[tuple[str, str, str]]) -> list[tuple[str, str, str, str]]:
+    """(name, state word, its color, tonight's link or note) per thing that goes up, as the old report's table had it
+    (user, 2026-11-30): Posted / Skipped / Not eligible / Failed, no icons."""
     out = []
     for long, short in CHIP_NAMES:
-        st = next((st for n, st, _ in steps if n.startswith(long)), None)
-        if st is None or (short == "Trial" and st == "skipped"):
+        found = next(((st, d) for n, st, d in steps if n.startswith(long)), None)
+        if found is None:
             continue
-        out.append((short, "✅" if st == "success" else "➖" if st in ("skipped", "") else "❌"))
+        st, detail = found
+        detail = detail or ""
+        if st == "success":
+            word, color = ("Made" if short == "Reel" else "Posted"), LEVEL_TEXT["good"]
+        elif st == "skipped" and "not eligible" in detail:
+            word, color = "Not eligible", INK2
+        elif st in ("skipped", ""):
+            word, color = ("Skipped" if st else "Not run"), INK2
+        elif st == "cancelled":
+            word, color = "Cancelled", LEVEL_TEXT["warn"]
+        else:
+            word, color = "Failed", LEVEL_TEXT["bad"]
+        out.append((short, word, color, detail))
     return out
 
 
 def tile(m: dict) -> str:
-    """The number and last week's, nothing else (no goal, no status icon)."""
+    """The number and last week's, nothing else (no goal, no status icon); one to a row (a phone)."""
     sub = trend(m) or ("" if m["prev"] is None else f"last week {fmt(m, m['prev'])}")
-    return (f'<td style="width:50%;padding:10px 12px;border:1px solid {GRID};vertical-align:top">'
+    return (f'<tr><td style="padding:10px 12px;border:1px solid {GRID};vertical-align:top">'
             f'<div style="font-size:13px;color:{INK2}">{html.escape(m["name"])} '
             f'<span style="font-size:11px">({html.escape(m["how"])})</span></div>'
-            f'<div style="font-size:26px;font-weight:bold;color:{INK};margin:2px 0">{fmt(m, m["now"])}</div>'
-            f'<div style="font-size:12px;color:{INK2}">{html.escape(sub)}</div></td>')
+            f'<div style="font-size:24px;font-weight:bold;color:{INK};margin:2px 0">{fmt(m, m["now"])}</div>'
+            f'<div style="font-size:12px;color:{trend_color(m) if trend(m) else INK2}">{html.escape(sub)}</div></td></tr>')
 
 
 def platform_html(rows: list[dict], people: list[tuple[str, int | None, int | None]]) -> tuple[str, list[str]]:
-    th = f'style="text-align:right;padding:6px 8px;border-bottom:2px solid {AXIS};font-size:11px;color:{INK2};white-space:nowrap"'
-    td = f'style="text-align:right;padding:6px 8px;border-bottom:1px solid {GRID};white-space:nowrap"'
+    # four columns, the small print under each number: six side by side did not fit a phone (2026-11-30)
+    th = f'style="text-align:right;padding:6px 0 6px 8px;border-bottom:2px solid {AXIS};font-size:11px;color:{INK2}"'
+    td = f'style="text-align:right;padding:6px 0 6px 8px;border-bottom:1px solid {GRID};vertical-align:top"'
+    sm = f'style="color:{INK2};font-size:11px;white-space:nowrap"'
     h = [f'<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:13px;width:100%">'
-         f'<tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid {AXIS};font-size:11px;color:{INK2}">Platform</th>'
-         f'<th {th}>Newest post views</th><th {th}>Views, posts of 7 days</th><th {th}>Followers</th><th {th}>1 day</th><th {th}>7 days</th></tr>']
+         f'<tr><th style="text-align:left;padding:6px 0;border-bottom:2px solid {AXIS};font-size:11px;color:{INK2}">Platform</th>'
+         f'<th {th}>Newest post</th><th {th}>Posts of 7 days</th><th {th}>Followers</th></tr>']
     t = []
+
+    def coloured(v):
+        return "" if v is None else f'<span style="color:{UP_GOOD if v > 0 else DOWN_BAD if v < 0 else INK2}">{_signed(v)}</span>'
     for r in rows:
-        age = f' <span style="color:{INK2};font-size:11px">({r["newest_age_h"]:.0f} h)</span>' if r["newest_age_h"] is not None and r["newest"] is not None else ""
-        posts = f' <span style="color:{INK2};font-size:11px">({r["week_posts"]} posts)</span>' if r["week"] is not None and r["week_posts"] else ""
+        age = f'<br><span {sm}>{r["newest_age_h"]:.0f} h old</span>' if r["newest_age_h"] is not None and r["newest"] is not None else ""
+        posts = f'<br><span {sm}>{r["week_posts"]} posts</span>' if r["week"] is not None and r["week_posts"] else ""
+        moves = [f"{coloured(v)} {w}" for v, w in ((r["f1"], "day"), (r["f7"], "week")) if v is not None]
+        follow = f'<br><span {sm}>{" · ".join(moves)}</span>' if moves else ""
         note = f'<br><span style="color:{INK2};font-size:11px">{html.escape(r["note"])}</span>' if r["note"] else ""
-        h.append(f'<tr><td style="padding:6px 8px;border-bottom:1px solid {GRID}"><b>{html.escape(r["name"])}</b>{note}</td>'
-                 f'<td {td}>{_n(r["newest"])}{age}</td><td {td}>{_n(r["week"])}{posts}</td><td {td}><b>{_n(r["followers"])}</b></td>'
-                 f'<td {td}>{_signed(r["f1"])}</td><td {td}>{_signed(r["f7"])}</td></tr>')
+        h.append(f'<tr><td style="padding:6px 0;border-bottom:1px solid {GRID};vertical-align:top"><b>{html.escape(r["name"])}</b>{note}</td>'
+                 f'<td {td}>{_n(r["newest"])}{age}</td><td {td}>{_n(r["week"])}{posts}</td><td {td}><b>{_n(r["followers"])}</b>{follow}</td></tr>')
         t.append(f"{r['name']}: newest {_n(r['newest'])} views, 7 days {_n(r['week'])}, followers {_n(r['followers'])} "
                  f"({_signed(r['f1']) or '–'} 1 day, {_signed(r['f7']) or '–'} 7 days)" + (f" · {r['note']}" if r["note"] else ""))
     h.append("</table>")
@@ -565,45 +611,47 @@ def render(folder: Path, day: str, ig: dict, yt: dict, history: list[dict], cur:
 
     h, t = [f'<div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;color:{INK}">'], []
 
-    # Tonight: one row of chips
-    cs = chips(steps)
-    if cs:
+    # Tonight: what went up, with tonight's links (a table, as the old report had it)
+    tr = tonight_rows(steps)
+    if tr:
         h.append(h2("Tonight"))
-        h.append('<p style="font-size:14px;margin:0;line-height:2.1">' + " &nbsp; ".join(
-            f'<span style="white-space:nowrap;border:1px solid {GRID};border-radius:12px;padding:3px 9px">'
-            f'{ic} {html.escape(n)}</span>' for n, ic in cs) + "</p>")
-        t.append("TONIGHT: " + "  ".join(f"{ic} {n}" for n, ic in cs))
+        h.append('<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:13px;width:100%">')
+        for name, word, color, detail in tr:
+            shown = (f'<a href="{html.escape(detail)}" style="color:{BLUE_DARK}">open</a>' if detail.startswith("http")
+                     else f'<span style="color:{INK2};font-size:12px">{html.escape(detail[:60])}</span>')
+            h.append(f'<tr><td style="padding:6px 8px 6px 0;border-bottom:1px solid {GRID}"><b>{html.escape(name)}</b></td>'
+                     f'<td style="padding:6px 8px;border-bottom:1px solid {GRID};color:{color};white-space:nowrap">{word}</td>'
+                     f'<td style="padding:6px 0 6px 8px;border-bottom:1px solid {GRID}">{shown}</td></tr>')
+            t.append(f"{name}: {word}" + (f" {detail}" if detail else ""))
+        h.append("</table>")
+        t.insert(0, "TONIGHT")
 
-    # Fix: problems only (and the good news), one line each
+    # Fix: problems only (and the good news), one line each, in the problem's color (no icons)
     fix = [i for i in items if i["level"] in ("bad", "warn", "good")]
-    checks = [i for i in items if i["level"] == "info"]
     has_problem = any(i["level"] in ("bad", "warn") for i in fix)
     h.append(h2("Fix" if has_problem else "Nothing to fix"))
     t += ["", "FIX" if has_problem else "NOTHING TO FIX"]
     for i in fix:
-        detail = (f'<br><span style="color:{INK2};font-size:12px;margin-left:24px">{html.escape(i["detail"])}</span>'
+        detail = (f'<br><span style="color:{INK2};font-size:12px">{html.escape(i["detail"])}</span>'
                   if i["detail"] else "")
-        h.append(f'<p style="margin:6px 0;font-size:14px">{ICON[i["level"]]} <b>{html.escape(i["title"])}</b>{detail}</p>')
-        t.append(f"{ICON[i['level']]} {i['title']}" + (f" ({i['detail']})" if i["detail"] else ""))
+        h.append(f'<p style="margin:6px 0;font-size:14px;color:{LEVEL_TEXT[i["level"]]}"><b>{html.escape(i["title"])}</b>{detail}</p>')
+        t.append(i["title"] + (f" ({i['detail']})" if i["detail"] else ""))
     if passed:
         h.append(small("Fine: " + html.escape(", ".join(passed))))
         t.append("Fine: " + ", ".join(passed))
 
-    # Every platform: its own numbers
-    ph, pt = platform_html(platform_rows(ig, yt, others, history, cur, now), people_rows(ig, others.get("dm") or {}))
-    h.append(h2("Every platform"))
+    # Every platform: its own numbers, dated (yesterday's when tonight's posts have no views yet)
+    prow, of = every_platform(ig, yt, others, history, cur, now)
+    ph, pt = platform_html(prow, people_rows(ig, others.get("dm") or {}))
+    h.append(h2(f"Every platform - {of}"))
     h.append(ph)
-    t += ["", "EVERY PLATFORM"] + pt
+    t += ["", f"EVERY PLATFORM - {of}"] + pt
 
-    # This week: Instagram rates, each with last week's (no goals)
+    # This week: Instagram rates, each with last week's (no goals), one to a row
     h.append(h2("Instagram this week"))
     t += ["", "INSTAGRAM THIS WEEK"]
-    cells = [tile(m) for m in nums]
-    h.append('<table cellpadding="0" cellspacing="6" style="width:100%;border-collapse:separate">')
-    for k in range(0, len(cells), 2):
-        pair = cells[k:k + 2]
-        h.append("<tr>" + "".join(pair) + ("<td></td>" if len(pair) == 1 else "") + "</tr>")
-    h.append("</table>")
+    h.append('<table cellpadding="0" cellspacing="0" style="width:100%;border-collapse:separate;border-spacing:0 6px">'
+             + "".join(tile(m) for m in nums) + "</table>")
     for m in nums:
         t.append(f"{m['name']}: {fmt(m, m['now'])} {trend(m)}".rstrip())
 
@@ -635,23 +683,7 @@ def render(folder: Path, day: str, ig: dict, yt: dict, history: list[dict], cur:
         h += [f'<p style="font-size:13px;margin:4px 0">{ln}</p>' for ln in lines]
         t += ["", "DROP-OFF (7 days)"] + [re.sub(r"<[^>]+>", "", ln) for ln in lines]
 
-    # Changed lately: what - why, then what to check
-    ch = recent_changes(now, settings["changes_days"])
-    commits = human_commits(now - timedelta(days=settings["changes_days"]))
-    if ch or commits or checks:
-        h.append(h2("Changed lately"))
-        t += ["", "CHANGED LATELY"]
-        for c in ch:
-            h.append(f'<p style="font-size:13px;margin:5px 0">• <b>{html.escape(c.get("short") or c["what"])}</b>'
-                     f' <span style="color:{INK2}">- {html.escape(c.get("why", ""))}</span></p>')
-            t.append(f"• {c.get('short') or c['what']} - {c.get('why', '')}")
-        for c in checks:
-            h.append(f'<p style="font-size:12px;margin:4px 0;color:{INK2}">ℹ️ Check: {html.escape(c["title"])}</p>')
-            t.append(f"Check: {c['title']}")
-        if commits:
-            note = f"{len(commits)} code push{'es' if len(commits) > 1 else ''} in {settings['changes_days']} days"
-            h.append(small(html.escape(note)))
-            t.append(note)
+    # (no "Changed lately": user, 2026-11-30)
     h.append(small("All numbers and every post: the attached file."))
     h.append("</div>")
     return {"level": level, "headline": headline, "html": "\n".join(h), "text": t, "images": images}

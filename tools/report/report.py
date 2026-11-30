@@ -910,9 +910,8 @@ def build(folder: Path, day: str, run_url: str, ig: dict, yt: dict, days: int, h
     threads_token = threads_token_line()
     subject = (f"{'✅' if ok and not token.get('warn') and not threads_token.get('warn') else '⚠️'} "
                + (f"Job Shorts stats {day}" if report_only else f"Job Shorts {day}: {title}"))
-    if top:
-        icon = {"bad": "❌", "warn": "⚠️"}.get(top["level"], "✅")
-        subject = f"{icon} Job Shorts {day}: {top['headline']}"
+    if top:  # no icon in the subject either (user, 2026-11-30)
+        subject = f"Job Shorts {day}: {top['headline']}"
 
     def link(v: str) -> str:
         return f'<a href="{html.escape(v)}">{html.escape(v)}</a>' if v.startswith("http") else html.escape(v)
