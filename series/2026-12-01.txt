@@ -1,42 +1,48 @@
-# "Interview prep" (standalone episodes, written 2026-11-10 with the ig-reel skill): one interview step per reel, a
-# searchable title, no "Din N" and no story to follow. Why: the general interview reels held best (Tell me about yourself
-# 3.1k views, Jab answer na aaye 2.0k, Apply early 2.4k) while Din 1 / Din 2 got 271 / 505.
-# Opening: a Hinglish scene that names the topic (the user: the reel that held best scored 79 on hookscore, a 93 did
-# worse). The English stake line is the trial_hook, so a trial reel tests the other kind of opening.
-# Ep 17/30 - value episode (no promotion). Length test: short (short ~25-30 s, long ~35 s; alternating, to compare in the reports).
-# 2026-11-20: dialogue rewritten as a conversation (playbook rule: the teacher reacts, the example is the learner's own story).
-title: Interview prep | Tell me about a failure
-cast: malhotra, riya
+# Tools explained (one-off, 2026-12-01): replaces "Interview prep | Tell me about a failure", which the user dropped
+# after the 1 Dec run (voice check failed on the Riya + Malhotra take; "reel concept itself is a waste"). The user asked
+# for Obscura (h4ckf0r0day/obscura, an open-source headless browser in Rust for AI agents and scraping): what it is,
+# why use it, fun and conversational, with visuals. Written with the ig-reel skill and the job-shorts-playbook rules.
+# Arc (user, 2026-12-01): Arjun tells, Bunty tries it that night, comes back shocked with the result, Arjun explains
+# why. No interview line. One idea: a scraper does not need a whole Chrome; Obscura is a light browser with no screen,
+# said as the result and then as bus vs scooty. Visuals: the GitHub repo, then four cards in series/assets/ (Bunty's
+# terminal, before / after, bus vs scooty, the one-line Puppeteer change). Facts only from its README: runs JavaScript (V8), Puppeteer / Playwright connect to it over
+# the Chrome DevTools Protocol, no Chrome install, `obscura fetch URL --dump text`. No speed or memory numbers (they are
+# self-reported). Arjun + Bunty, so the two voices are far apart in pitch (Leda / Sulafat were ~4 semitones apart).
+# Value episode (no promotion).
+# 2026-12-01 (later): the user's own edit merged in (plane take-off fan, "Matlab kya?", Playwright too, no Chrome
+# install), lines kept alive with reactions; the description cut to a few short lines (user: "descriptions me bohot jyada
+# likh dete ho, keep it short and simple, and alive").
+title: Tools explained | Obscura headless browser
+cast: arjun, bunty
 jobs: india-freshers, 0
 funnel: top
-hook: FAILURE + SEEKH = JAWAB
-trial_hook: Never say you have never failed. Tell one small failure instead.
-trial_card: 'NEVER FAILED' = JHOOTH
-yt_last: Subscribe karo. Ye kabhi failure nahi lagega.
-Riya: Ma'am, failure wala sawaal aaya toh bolungi, maine kabhi fail nahi kiya.
-Malhotra: Koi nahi maanega. Aur maan liya, toh lagega tumne kabhi kuch try nahi kiya.
-Riya: Hmm. Hackathon mein demo crash hua tha.
-Malhotra: Phir?
-Riya: Raat bhar fix kiya. Agli baar backup rakha.
-Malhotra: Aur us din ke baad kya badla?
-Riya: Ab demo se pehle hamesha ek test run.
-Malhotra: Yahi jawab hai. Kya hua, kya kiya, kya seekha.
-Riya: Par crash teammate ki galti se hua tha.
-Malhotra: Interview mein blame nahi. Humse hua, bolo.
-Malhotra: Failure plus seekh. Kal manager round mein kya check hota hai.
-Malhotra: Follow karke JOBS comment karo, channel ka link DM mein bhejti hoon. Link fail hua, toh seekh ke fix karungi.
+hook: SCRAPER CHALAO… LAPTOP MAR GAYA?
+trial_hook: Full Chrome khol ke scraping? Bhai overkill hai.
+trial_card: FULL CHROME = OVERKILL
+threads: Apne project mein website se data kaise nikaalte ho? Puppeteer, Selenium, ya kuch aur?
+yt_last: Subscribe karo. Ye channel hang nahi hota.
+Bunty: Bhai, scraper chalate hi laptop hang ho jaata hai.
+Bunty: Fan aise chalta hai jaise plane take-off kar raha ho.
+Arjun: Poora Chrome khol ke page padh raha hai na?
+Arjun: Obscura try kar. Bina screen wala halka browser. [show: https://github.com/h4ckf0r0day/obscura]
+Bunty: Bina screen ka browser? Matlab kya? Chal, aaj raat try karta hoon. [show: series/assets/obscura-fetch.png]
+Bunty (shocked): Bhai! Laptop hang hi nahi hua. Chai thandi hone se pehle saare pages aa gaye! [show: series/assets/obscura-before-after.png]
+Arjun: Hona hi tha. Chrome poori bus hai: screen, tabs, images, sab. [show: series/assets/obscura-bus-scooty.png]
+Arjun: Obscura scooty hai. Page kholta, JavaScript chalata, text nikaal deta. Bas.
+Bunty: Aur Puppeteer ka code bhi wahi. Bas Chrome ki jagah isse joda. [show: series/assets/obscura-puppeteer.png]
+Arjun: Playwright bhi jud jaata hai. Aur Chrome install hi nahi karna.
+Bunty: Fan itna shaant hai, laga laptop band ho gaya.
+Arjun: Scraper bhi chale, laptop bhi zinda. Kal manager round ki baat.
+Arjun: Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon. Woh hang nahi hota.
 
 --- description
-Tell me about a time you failed answer for freshers | Behavioral interview questions | HR interview tips
-Interview prep 🧱
-"Main kabhi fail nahi hua" koi nahi maanta. Format:
-1. Kya hua
-2. Tumne kya kiya
-3. Kya seekha
-Example: "Hackathon mein demo crash hua. Raat bhar fix kiya. Ab demo se pehle hamesha test run."
-Blame kabhi nahi.
+Obscura headless browser kya hai | Web scraping for beginners | Puppeteer tips
+Scraper chalate hi laptop hang? Ek page ke liye poora Chrome mat kholo.
+Obscura: bina screen ka halka browser, Puppeteer / Playwright seedha jud jaate hain.
+Try: obscura fetch https://example.com --dump text
+Sirf public pages, site ke rules ke andar.
 
 Kal: manager round mein kya check hota hai.
 Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#hrinterview #behavioralinterview #fresherjobs #interviewtips #interviewquestions
+#webscraping #headlessbrowser #puppeteer #obscura #fresherjobs
