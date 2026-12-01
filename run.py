@@ -149,7 +149,10 @@ def find_char(name: str, chars: dict) -> str | None:
 
 
 def parse_script(path: Path, chars: dict) -> dict:
-    """The plain-text script: 'Name: text', 'Name (shocked): text', '[show: URL]', 'hook: ...', '# notes'."""
+    """The plain-text script: 'Name: text', 'Name (shocked): text', '[show: URL]', 'hook: ...', '# notes'.
+    The brackets after a name are the line's delivery, comma-separated ('Bunty (nervous, quiet): ...'): "shocked"
+    also switches the face; the other words go to the voice as how to say that line (2026-12-01: every line came out
+    at one energy)."""
     lines, hook, problems = [], "", []
     for n, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         t = raw.strip()
@@ -159,7 +162,7 @@ def parse_script(path: Path, chars: dict) -> dict:
         if m:
             hook = m.group(1).strip()
             continue
-        m = re.match(r"^([^:()\[\]]+?)\s*(\((shocked|normal)\))?\s*:\s*(.+)$", t, re.I)
+        m = re.match(r"^([^:()\[\]]+?)\s*(\(([^()]*)\))?\s*:\s*(.+)$", t)
         if not m:
             problems.append(f"line {n}: expected 'Name: text', got {t!r}")
             continue
@@ -174,13 +177,20 @@ def parse_script(path: Path, chars: dict) -> dict:
         j = re.search(r"\[job:\s*(\d+)\s*\]", text)  # a series script's job line: card overlay + the job's own page
         if j:
             job_ref, text = int(j.group(1)), (text[:j.start()] + text[j.end():]).strip()
-        lines.append({"speaker": cid, "text": text, "expression": "shocked" if (m.group(3) or "").lower() == "shocked" else "normal",
-                      "show": show, "job_ref": job_ref})
+        tags = [x.strip() for x in (m.group(3) or "").split(",") if x.strip()]
+        delivery = ", ".join(x for x in tags if x.lower() not in ("shocked", "normal"))
+        lines.append({"speaker": cid, "text": text, "expression": "shocked" if any(x.lower() == "shocked" for x in tags) else "normal",
+                      "delivery": delivery, "show": show, "job_ref": job_ref})
     if problems:
         sys.exit("the script has problems:\n  " + "\n  ".join(problems))
     if len({ln["speaker"] for ln in lines}) < 1:
         sys.exit("the script has no lines")
     return {"lines": lines, "hook_card": hook}
+
+
+def md_tags(ln: dict) -> str:
+    tags = (["shocked"] if ln["expression"] == "shocked" else []) + ([ln["delivery"]] if ln.get("delivery") else [])
+    return f" ({', '.join(tags)})" if tags else ""
 
 
 def build_custom(script_path: Path, opts: dict, day: str, folder: Path | None = None, jobs: list[dict] | None = None,
@@ -219,7 +229,7 @@ def build_custom(script_path: Path, opts: dict, day: str, folder: Path | None = 
     }
     (folder / "script.json").write_text(json.dumps(script, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (folder / "script.md").write_text(f"# {name}\n\n{words} words · your script\n\n" + "".join(
-        f"**{names[ln['speaker']]}**{' (shocked)' if ln['expression'] == 'shocked' else ''}: {ln['text']}  \n" for ln in parsed["lines"]), encoding="utf-8")
+        f"**{names[ln['speaker']]}**{md_tags(ln)}: {ln['text']}  \n" for ln in parsed["lines"]), encoding="utf-8")
     print(f"script: {len(parsed['lines'])} lines, {words} words, {' + '.join(names[c['id']] for c in cast)} -> {folder}")
     return folder
 

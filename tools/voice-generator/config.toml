@@ -34,19 +34,24 @@ max_words_per_second = 5.0
 speed = 1.25
 # Instead of a fixed speed: aim the finished voice at this many words per second (2.5 at 1.25x gave ~3.4, which the
 # user liked; gemini-3.8-flash-tts talks slower, so it gets more speed-up), kept within min/max.
-target_wps = 3.4
-min_speed = 1.15
-max_speed = 1.6
+# 2026-12-01: 3.4 w/s (~204 wpm) on top of a "1.4x" direction was a double speed-up: rushed, flat, no pauses (the user:
+# "vo feel nahi aa rahi"). Natural lively Hinglish is ~2.7-3 w/s, so the voice is now barely touched after Gemini.
+target_wps = 2.9
+min_speed = 1.0
+max_speed = 1.15
 # Loudness-normalise to Instagram's level (integrated LUFS); set to 0 to skip.
 loudness_lufs = -14
 sample_rate = 48000
 # Sent before the per-character notes.
 # Hinglish with Indian accents (user, 2026-10-30: a Hinglish version beat the American English one side by side).
-direction = "Perform this as a fast, punchy Instagram Reel dialogue in natural Hinglish, the way young urban Indians talk, mixing Hindi and English, with natural Indian accents: quick pace (about 1.4x normal speech), natural comic timing, tiny pauses between speakers, real emotion in every line. The two voices must sound clearly different."
+# 2026-12-01: was "fast, punchy ... about 1.4x normal speech": with the atempo speed-up on top it sounded read, not spoken.
+direction = "Perform this as a real conversation between two people in natural Hinglish, the way young urban Indians talk, mixing Hindi and English, with natural Indian accents. Talk at a natural, lively pace, never rushed: let the energy change from line to line (nervous, smug, deadpan, panicked, relieved), pause for a beat before and after a punchline, react to what the other person just said, and breathe like a person. Fillers like arre, yaar, haan, matlab are said casually, not read out. The two voices must sound clearly different."
 # Per-line models: added to a shocked line's tags.
 shocked_tag = "[shocked]"
 # Added for lines the script marks as shocked ({lines} is replaced by the quoted lines).
 shocked = "Say these lines with real shock and disbelief: {lines}."
+# Added before the lines that carry their own delivery in the script ("Bunty (nervous, quiet): ...").
+delivery = "Say each of these lines the way its note says; every other line follows the character's own note:"
 
 # audition.py: measures each voice's pitch so a cast's voices are clearly apart (2026-10-30: Bunty/Puck 138 Hz and
 # Malhotra/Gacrux 135 Hz sounded the same). Two voices per request, one request at a time.

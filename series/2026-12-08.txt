@@ -1,46 +1,38 @@
-# "Interview prep" (standalone episodes, written 2026-11-10 with the ig-reel skill): one interview step per reel, a
-# searchable title, no "Din N" and no story to follow. Why: the general interview reels held best (Tell me about yourself
-# 3.1k views, Jab answer na aaye 2.0k, Apply early 2.4k) while Din 1 / Din 2 got 271 / 505.
-# Opening: a Hinglish scene that names the topic (the user: the reel that held best scored 79 on hookscore, a 93 did
-# worse). The English stake line is the trial_hook, so a trial reel tests the other kind of opening.
-# Ep 24/30 - promo episode (jobs + the website). Length test: long (short ~25-30 s, long ~35 s; alternating, to compare in the reports).
-# 2026-11-20: dialogue rewritten as a conversation (playbook rule: the teacher reacts, the example is the learner's own story).
-title: Interview prep | HR ko 5 line ka email
-cast: arjun, riya
-jobs: india-freshers|remote-india, 1
-funnel: bottom
-hook: HR EMAIL: SIRF 5 LINE
-trial_hook: Stop sending long emails to HR. Five lines are enough.
-trial_card: HR EMAIL = 5 LINES
-yt_last: Subscribe karo. Paanch line bhi nahi likhni.
-Riya: HR ko das line ka email likha. Apni poori kahani.
-Arjun: Kahani interview ke liye bachao. Pehli line kya hai?
-Riya: Respected sir, I am writing this mail to introduce myself.
-Arjun: Wahin HR ne next kar diya.
-Arjun: Pehli line mein role, job ID ke saath. Phir tum kaun ho, degree aur saal.
-Riya: Phir mera project?
-Arjun: Haan, naam aur result. Phir resume attached, apne naam se. End mein ek sawaal: kya hum is role pe aage baat kar sakte hain?
-Arjun: Role dhoondhna hai, toh ek website roz fresh jobs ek jagah laati hai, link bio mein. Aaj: {job1}. [job: 1]
-Arjun: HR email, sirf paanch line. Kal final round ke baad ghost.
-Arjun: Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon. HR se pehle reply aayega.
+# Roast week (2-8 Dec 2026, EXPERIMENTS.md), roast #4: "Tell me about yourself", the niche's biggest interview Short
+# (Apna College 25.9M) and our own best reel (3.1k). Riya recites her family details, Verma Sir asks if this is a job
+# interview or a rishta, then the three-part answer (abhi, banaya, kyun) on Riya's own story.
+# Verma + Riya (far apart in pitch). Written for the ear. Value episode (no promotion).
+# The old 8 Dec episode (HR ko 5 line ka email, a promo) moved to 28 Dec.
+title: Interview Roast #4 | Tell me about yourself
+cast: verma, riya
+jobs: india-freshers, 0
+funnel: top
+hook: TELL ME ABOUT YOURSELF
+trial_hook: "Tell me about yourself" is not your family introduction. Say three things.
+trial_card: RESUME ≠ JAWAB
+threads: "Tell me about yourself" ki pehli line tum kya bolte ho?
+yt_last: Subscribe karo. Ye bhi resume mein nahi hai.
+Verma (strict): Riya. Tell me about yourself.
+Riya (fast, reciting): Sir, my name is Riya, from Lucknow, father bank manager, mother homemaker, hobbies...
+Verma (deadpan, interrupting): Ruko. Main job ka interview le raha hoon, ya rishta dekh raha hoon?
+Riya (embarrassed): Sir... sab yahi bolte hain.
+Verma (dry): Isliye sab yahin atak jaate hain.
+Riya (worried): Toh kya bolun?
+Verma (calm, explaining): Teen cheez. Abhi kya kar rahi ho. Kya banaya. Aur ye role kyun.
+Riya (thinking, slow): Abhi final year, B.Com. Banaya... college canteen ka Excel, roz ka hisaab.
+Verma (interested): Aur ye role kyun?
+Riya (confident): Kyunki data analyst mein wahi kaam hai. Bas bada.
+Verma (pleasantly surprised): Ye hua. Abhi, banaya, kyun.
+Riya (relieved, teasing): Aur papa ki job, sir?
+Verma (dry, smiling): Woh rishte wale interview mein. Kal: final round ke baad ghost.
+Verma: Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon. Yourself ke baare mein nahi.
 
 --- description
-Cold email to HR for job as a fresher | How to email HR for job opening | Job application email
-Interview prep 📧
-HR ko 5 line kaafi hain:
-1. Kaunsa role (job ID ke saath)
-2. Tum kaun ho: degree, saal
-3. Ek proof: project + result
-4. Resume attached (PDF, apne naam se)
-5. "Kya hum is role pe aage baat kar sakte hain?"
-Subject: role + tumhara naam.
+Tell me about yourself best answer for freshers | Self introduction in interview | HR interview tips
+Family details nahi, teen cheez: abhi kya kar rahe ho, kya banaya, ye role kyun.
+Sample: "Abhi final year B.Com mein hoon. College canteen ka roz ka hisaab Excel mein banaya. Data analyst mein wahi kaam hai, bas bada."
 
-Job in this episode:
-{jobs}
-
-Fresh jobs from company career pages, every day: link in bio.
-
-Kal: final round ke baad reply nahi aaya toh.
+Kal: final round ke baad HR ghost kare toh.
 Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#coldemail #hremail #fresherjobs #jobsearchtips #offcampusjobs
+#tellmeaboutyourself #selfintroduction #fresherjobs #interviewcomedy #hrinterview

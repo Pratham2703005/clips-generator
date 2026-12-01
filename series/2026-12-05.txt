@@ -1,41 +1,39 @@
-# "Interview prep" (standalone episodes, written 2026-11-10 with the ig-reel skill): one interview step per reel, a
-# searchable title, no "Din N" and no story to follow. Why: the general interview reels held best (Tell me about yourself
-# 3.1k views, Jab answer na aaye 2.0k, Apply early 2.4k) while Din 1 / Din 2 got 271 / 505.
-# Opening: a Hinglish scene that names the topic (the user: the reel that held best scored 79 on hookscore, a 93 did
-# worse). The English stake line is the trial_hook, so a trial reel tests the other kind of opening.
-# Ep 21/30 - value episode (no promotion). Length test: short (short ~25-30 s, long ~35 s; alternating, to compare in the reports).
-# 2026-11-20: dialogue rewritten as a conversation (playbook rule: the teacher reacts, the example is the learner's own story).
-title: Interview prep | Interview ke pehle 30 second
-cast: malhotra, bunty
+# Roast week (2-8 Dec 2026, EXPERIMENTS.md), roast #3: "Why should we hire you" (one of the niche's biggest interview
+# Shorts: Apna College's got 4.4M). Bunty lists adjectives, Verma Sir has heard them all day, then Bunty tells one thing
+# he actually built. No invented numbers: Bunty's story has none, so Verma doesn't ask for one.
+# Verma (~123 Hz) + Bunty (~168 Hz): 5 semitones apart (used together before). Written for the ear. Value episode.
+# The old 5 Dec episode (Interview ke pehle 30 second) moved to 25 Dec.
+title: Interview Roast #3 | Why should we hire you?
+cast: verma, bunty
 jobs: india-freshers, 0
 funnel: top
-hook: PEHLE 30 SECOND = IMPRESSION
-trial_hook: Your interview starts before your first answer. Thirty seconds.
-trial_card: PEHLE 30 SECOND
-yt_last: Subscribe karo. Phir phone band.
-Bunty: Ma'am, interview pehle sawaal se shuru hota hai na?
-Malhotra: Nahi, pehle tees second se. Pichle interview mein andar kaise gaye the?
-Bunty: Phone pe baat karte hue. Phir seedha kursi pe.
-Malhotra: Toh interview, sawaal se pehle hi khatam.
-Bunty: Toh kya karun?
-Malhotra: Phone band, silent nahi. Muskurao, good morning bolo, aur baithne ka ishaara hone do.
-Bunty: Aur haath milaun?
-Malhotra: Wo badhaayein toh. Pakad normal, na dheeli, na kas ke.
-Bunty: Aur online interview mein?
-Malhotra: Camera aankh ki height pe, chehra roshni ki taraf.
-Malhotra: Pehle tees second. Kal: aur koi offer hai?
-Malhotra: Follow karke JOBS comment karo, channel ka link DM mein bhejti hoon. Comment karke phone band karna.
+hook: 'HARDWORKING HOON' = SKIP
+trial_hook: "I'm hardworking" is what every candidate says. Give proof instead.
+trial_card: 'HARDWORKING' = SKIP
+threads: "Why should we hire you" ka tumhara jawab kya hai? Ek line mein likho.
+yt_last: Subscribe karo. Hardworking channel hai.
+Verma (strict): Bunty. Why should we hire you?
+Bunty (confident, loud, one breath): Sir, main hardworking hoon, quick learner hoon, team player hoon!
+Verma (deadpan): Aaj ye teesri baar suna. Pehle do ko bhi nahi liya.
+Bunty (shocked): Teesri baar?
+Verma (dry): Aur teeno ne ek hi saans mein bola.
+Bunty (desperate): Sir, ChatGPT ne bhi yahi bola tha!
+Verma (dry): Isliye sab yahi bolte hain.
+Verma (calm, explaining): Ek cheez batao jo tumne khud banayi ya sudhaari.
+Bunty (thinking, slow): Haan... college fest ki website banayi thi.
+Verma (interested): Aur?
+Bunty (getting proud): Pehle log Google Form bharte the. Maine site pe registration aur payment jod diya.
+Verma (warm): Bas. Yahi bolo. Hardworking mat bolo, kaam dikhao.
+Bunty (relieved, fast): Matlab adjective nahi, kahani.
+Verma (amused): Haan. Hardworking woh kahani khud bol degi. Kal: CTC aur in-hand ka sach.
+Verma: Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon. Hire karne ki zaroorat nahi.
 
 --- description
-First impression in interview tips | Interview body language for freshers | Online interview setup
-Interview prep 🤝
-Pehla jawab dene se pehle hi interview shuru ho jata hai:
-Online: camera aankh ki height pe, chehra roshni ki taraf
-Offline: muskurao, "Good morning", baithne ka ishaara hone do
-Handshake: wo badhaayein toh, normal pakad
-Phone: silent nahi, band
+Why should we hire you best answer for freshers | HR interview question | Interview tips
+"Hardworking, quick learner, team player" sab bolte hain.
+Ek cheez batao jo tumne khud banayi ya sudhaari. Kahani, adjective nahi.
 
-Kal: "Aur koi offer hai?" ka jawab.
+Kal: CTC aur in-hand ka sach.
 Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#interviewtips #bodylanguage #fresherjobs #onlineinterview #firstimpression
+#whyshouldwehireyou #hrinterview #fresherjobs #interviewcomedy #interviewtips

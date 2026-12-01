@@ -1,40 +1,37 @@
-# "Interview prep" (standalone episodes, written 2026-11-10 with the ig-reel skill): one interview step per reel, a
-# searchable title, no "Din N" and no story to follow. Why: the general interview reels held best (Tell me about yourself
-# 3.1k views, Jab answer na aaye 2.0k, Apply early 2.4k) while Din 1 / Din 2 got 271 / 505.
-# Opening: a Hinglish scene that names the topic (the user: the reel that held best scored 79 on hookscore, a 93 did
-# worse). The English stake line is the trial_hook, so a trial reel tests the other kind of opening.
-# Ep 19/30 - value episode (no promotion). Length test: short (short ~25-30 s, long ~35 s; alternating, to compare in the reports).
-# 2026-11-20: dialogue rewritten as a conversation (playbook rule: the teacher reacts, the example is the learner's own story).
-title: Interview prep | Relocate karoge? Sach bolo
-cast: malhotra, riya
+# Roast week (2-8 Dec 2026, EXPERIMENTS.md), roast #2. Same topic as the old 3 Dec episode (moved to 23 Dec), told as a
+# roast: Verma Sir's mock interview, Riya answers "dekhte hain" to everything, then decides at home first.
+# Verma (Charon ~123 Hz) + Riya (Leda ~258 Hz): far apart, so the voice check can tell them apart (Riya + Malhotra failed it).
+# Written for the ear; paces at ~2.9 words a second. Value episode (no promotion).
+title: Interview Roast #2 | Relocate karoge? "Dekhte hain"
+cast: verma, riya
 jobs: india-freshers, 0
 funnel: top
-hook: 'DEKHTE HAIN' MAT BOLO
-trial_hook: Never say let's see when they ask about relocation. Say yes or no.
-trial_card: 'DEKHTE HAIN' = NO
-yt_last: Subscribe karo. 'Dekhte hain' mat bolna.
-Riya: HR ne poocha, relocate karogi? Maine bola, dekhte hain.
-Malhotra: HR ke liye dekhte hain ka matlab hai, na.
-Riya: Par seedha na bola toh reject?
-Malhotra: Kabhi kabhi. Isliye interview se pehle khud decide karo. Kya nahi kar sakti?
-Riya: Raat ki shift. Wo nahi.
-Malhotra: Toh saaf bolo, reason ke saath. Jhooth bolke join kiya, toh jaldi chhodogi.
-Riya: Shehar badalna theek hai. Toh bolun, haan, relocate kar sakti hoon?
-Malhotra: Haan. Bina dekhte hain ke.
-Riya: Matlab dekhte hain ab sirf mummy ke liye.
-Malhotra: Haan ho ya na, saaf bolo. Kal non-CS se tech job.
-Malhotra: Follow karke JOBS comment karo, channel ka link DM mein bhejti hoon. Aur main 'dekhte hain' nahi bolti.
+hook: RELOCATE? 'DEKHTE HAIN'
+trial_hook: "Let's see" is not an answer. To HR it means no.
+trial_card: 'DEKHTE HAIN' = NA
+threads: Interview mein "relocate karoge?" pe tum kya bolte ho? Sach batana.
+yt_last: Subscribe karo. Dekhte hain mat bolna.
+Verma (strict, slow): Mock interview. Riya, Pune relocate karogi?
+Riya (sweet, unsure): Sir... dekhte hain.
+Verma (deadpan): Dekhte hain. Achha. Notice period?
+Riya (confused): Woh bhi... dekhte hain?
+Verma (dry): Salary expectation?
+Riya (nervous laugh): Sir, aap hi dekh lo.
+Verma (dry, unimpressed): Beta, HR ke liye dekhte hain ka matlab hai na. Aur na ka matlab, next candidate.
+Riya (worried): Par seedha na bola toh reject?
+Verma (calm, explaining): Isliye interview se pehle ghar pe decide karo. Shehar badalna theek hai? Raat ki shift?
+Riya (thinking, then sure): Shehar theek hai. Raat ki shift nahi.
+Verma (warm): Toh wahi bolo. Reason ke saath.
+Riya (confident): Sir, Pune aa jaungi. Bas night shift nahi kar paungi.
+Verma (pleasantly surprised): Ye hua jawab. Dekhte hain ab sirf mummy ke liye. Kal: why should we hire you.
+Verma: Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon. Bina relocate kiye.
 
 --- description
-Are you willing to relocate answer | Night shift interview question | HR interview tips for freshers
-Interview prep 🧳
-"Dekhte hain" = na jaisa lagta hai.
-1. Interview se pehle khud decide karo: shehar, shift
-2. Haan hai toh saaf haan
-3. Na hai toh saaf na, reason ke saath
-Jhooth bolke join kiya toh jaldi chhodna padega.
+Are you willing to relocate answer | Relocation interview question for freshers | HR interview tips
+"Dekhte hain" HR ko na jaisa sunta hai.
+Interview se pehle khud decide karo: shehar, shift. Phir haan ya na, saaf, reason ke saath.
 
-Kal: non-CS branch se tech job.
+Kal: "Why should we hire you" ka roast.
 Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#hrinterview #relocation #fresherjobs #interviewtips #interviewquestions
+#hrinterview #relocation #fresherjobs #interviewcomedy #interviewtips

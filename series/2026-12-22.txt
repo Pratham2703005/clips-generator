@@ -1,0 +1,39 @@
+# "Interview prep" (standalone episodes, written 2026-11-10 with the ig-reel skill): one interview step per reel, a
+# searchable title, no "Din N" and no story to follow. Why: the general interview reels held best (Tell me about yourself
+# 3.1k views, Jab answer na aaye 2.0k, Apply early 2.4k) while Din 1 / Din 2 got 271 / 505.
+# Opening: a Hinglish scene that names the topic (the user: the reel that held best scored 79 on hookscore, a 93 did
+# worse). The English stake line is the trial_hook, so a trial reel tests the other kind of opening.
+# Ep 18/30 - value episode (no promotion). Length test: long (short ~25-30 s, long ~35 s; alternating, to compare in the reports).
+# 2026-11-20: dialogue rewritten as a conversation (playbook rule: the teacher reacts, the example is the learner's own story).
+title: Interview prep | Manager round mein kya check hota hai
+cast: arjun, bunty
+jobs: india-freshers, 0
+funnel: middle
+hook: MANAGER ROUND ≠ CODING
+trial_hook: Don't say you'll work all night. Managers want two things first.
+trial_card: MANAGER ROUND ≠ CODING
+yt_last: Subscribe karo. Sabse easy round.
+Bunty: Kal manager round hai. Raat bhar coding practice karunga.
+Arjun: Coding thodi. Manager dekhega, tum team mein kaam aaoge ya nahi.
+Arjun: Jaise: deadline kal hai, kaam adhoora. Kya karoge?
+Bunty: Raat bhar karunga!
+Arjun: Tumhara har jawab raat bhar hai.
+Arjun: Pehle manager ko batao, kya hua aur kya bacha. Manager ko surprise pasand nahi.
+Bunty: Aur senior galat ho toh? Main toh seedha bol deta hoon.
+Arjun: Bolo, par data ke saath, izzat se. Phir jo team decide kare.
+Bunty: Matlab ye round coding ka nahi, attitude ka hai.
+Arjun: Manager round, coding nahi. Kal relocate wala sawaal.
+Arjun: Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon. Ismein koi round nahi hai.
+
+--- description
+Managerial round interview questions for freshers | Manager round tips | Interview preparation
+Interview prep 👔
+Manager round mein dekhte hain ki tum team mein kaise kaam karoge:
+1. Deadline miss hone wali hai? Pehle manager ko batao, kya hua aur kya bacha
+2. Senior se disagree? Data ke saath, izzat se, phir team ka decision
+Manager ko buri khabar bhi jaldi chahiye hoti hai.
+
+Kal: "Relocate karoge?" pe kya bolein.
+Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#managerialround #interviewtips #fresherjobs #interviewpreparation #placementpreparation

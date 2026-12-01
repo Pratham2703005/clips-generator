@@ -1,41 +1,38 @@
-# "Interview prep" (standalone episodes, written 2026-11-10 with the ig-reel skill): one interview step per reel, a
-# searchable title, no "Din N" and no story to follow. Why: the general interview reels held best (Tell me about yourself
-# 3.1k views, Jab answer na aaye 2.0k, Apply early 2.4k) while Din 1 / Din 2 got 271 / 505.
-# Opening: a Hinglish scene that names the topic (the user: the reel that held best scored 79 on hookscore, a 93 did
-# worse). The English stake line is the trial_hook, so a trial reel tests the other kind of opening.
-# Ep 23/30 - value episode (no promotion). Length test: short (short ~25-30 s, long ~35 s; alternating, to compare in the reports).
-# 2026-11-20: dialogue rewritten as a conversation (playbook rule: the teacher reacts, the example is the learner's own story).
-title: Interview prep | Puzzle question: guess mat karo
-cast: arjun, bunty
+# Roast week (2-8 Dec 2026, EXPERIMENTS.md), fresher-life skit #2: the manager's "quick call". Office comedy made to be
+# sent to a colleague, with one small true habit at the end (a short recap mail after the call).
+# Arjun (senior) + Riya (fresher in her first job). Written for the ear. Value episode (no promotion).
+# The old 7 Dec episode (Puzzle question) moved to 27 Dec.
+title: Fresher life | Manager ka quick call
+cast: arjun, riya
 jobs: india-freshers, 0
 funnel: top
-hook: PUZZLE: GUESS NAHI, SOCH
-trial_hook: Never guess a puzzle answer. Try two people, then three.
-trial_card: PUZZLE = THINKING
-yt_last: Subscribe karo. Puzzle nahi, button hai.
-Bunty: Interview mein puzzle aaya, maine turant guess maara. Galat.
-Arjun: Puzzle kya tha?
-Bunty: Das log, sab ek doosre se haath milayein. Kitne handshake? Maine bola sau.
-Arjun: Guess hi galti thi. Wo dekhna chahte hain tum sochte kaise ho.
-Bunty: But ChatGPT said answer yaad kar lo!
-Arjun: Yaad kiya answer naye puzzle pe kaam nahi aata.
-Bunty: Toh kaise sochun?
-Arjun: Chhota case, zor se bolke. Do log hon toh? Ek. Teen hon toh? Teen.
-Bunty: Chaar mein chhe. Pattern dikh raha hai!
-Arjun: Bas. Aur hint lene mein sharm nahi.
-Arjun: Guess nahi, soch. Kal HR ko paanch line ka email.
-Arjun: Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon. Ismein guess karne ko kuch nahi.
+hook: 'QUICK CALL' = 1 GHANTA
+trial_hook: When your manager says "quick call", eat your lunch first.
+trial_card: QUICK CALL = 1 GHANTA
+threads: Office ka sabse lamba "quick call" kitna chala tha?
+yt_last: Subscribe karo. Ye sach mein quick tha.
+Riya (relaxed): Manager ka quick call hai. Bas paanch minute.
+Arjun (smug): Lunch pehle kar lo.
+Riya (confused): Arre, paanch minute hi toh hai.
+Arjun (deadpan): Pichla quick call? Ek ghanta das minute.
+Riya (shocked): Kya?!
+Arjun (teasing): Pehle das minute: sab join ho gaye?
+Riya (laughing): Aur uske baad?
+Arjun (deadpan, slow): Meri screen dikh rahi hai?
+Riya (worried): Aur main us call mein kya karun? Main toh nayi hoon.
+Arjun (calm, honest): Ek kaam. Call ke baad chaar line ka mail. Kya decide hua, kisko kya karna hai, kab tak.
+Riya (surprised): Bas itna?
+Arjun (warm): Bas. Ye aadat log bahut jaldi notice karte hain.
+Riya (confident): Matlab call lamba, mail chhota.
+Arjun (amused): Aur lunch pehle. Kal: tell me about yourself ka roast.
+Arjun: Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon. Sach mein quick.
 
 --- description
-Puzzle interview questions approach | How to solve puzzles in interview | Interview tips for freshers
-Interview prep 🧩
-Puzzle mein answer se zyada soch dekhte hain:
-1. Sawaal dohrao
-2. Chhota case try karo (2 log? 3 log?), zor se bolke
-3. Pattern dhoondo
-Hint lene mein sharm nahi.
+Corporate life comedy | Manager ka quick call | First job tips for freshers
+"Quick call, paanch minute" kabhi paanch minute nahi hota.
+Call ke baad chaar line ka mail: kya decide hua, kisko kya karna hai, kab tak.
 
-Kal: HR ko 5 line ka email.
+Kal: "Tell me about yourself" ka roast.
 Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#puzzles #interviewtips #fresherjobs #placementpreparation #technicalinterview
+#corporatelife #firstjob #fresherjobs #officecomedy #worklife

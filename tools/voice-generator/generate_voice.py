@@ -124,6 +124,10 @@ def build_prompt(script: dict, cast: dict, cfg: dict) -> str:
     shocked = [f'"{ln["text"]}"' for ln in script["lines"] if ln.get("expression") == "shocked"]
     if shocked and v.get("shocked"):
         notes.append(v["shocked"].format(lines=", ".join(shocked)))
+    # each line's own delivery from the script ("Bunty (nervous, quiet): ..."), so the energy moves line by line
+    delivered = [f'{cast[ln["speaker"]]["label"]}, "{ln["text"]}": {ln["delivery"]}' for ln in script["lines"] if ln.get("delivery")]
+    if delivered and v.get("delivery"):
+        notes.append(v["delivery"] + "\n" + "\n".join(delivered))
     transcript = [f"{cast[ln['speaker']]['label']}: {ln['text']}" for ln in script["lines"]]
     return "\n".join(notes) + "\n\n" + "\n".join(transcript)
 
@@ -260,7 +264,8 @@ def generate(script: dict, cast: dict, cfg: dict, key: str, models: list[str], l
     words = sum(len(ln["text"].split()) for ln in script["lines"])
     # the per-line form for gemini-3.x: each character's style as an inline tag, plus a shock tag where marked
     tagged = [(cast[ln["speaker"]]["label"],
-               " ".join(x for x in [cast[ln["speaker"]].get("tag", ""), cfg["voice"].get("shocked_tag", "") if ln.get("expression") == "shocked" else ""] if x)
+               " ".join(x for x in [cast[ln["speaker"]].get("tag", ""), cfg["voice"].get("shocked_tag", "") if ln.get("expression") == "shocked" else "",
+                                    f"[{ln['delivery']}]" if ln.get("delivery") else ""] if x)
                + " " + ln["text"]) for ln in script["lines"]]
     for model in models:
         outcome = ""  # why this model was passed over; the last reason wins

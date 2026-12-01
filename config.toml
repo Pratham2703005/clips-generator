@@ -45,9 +45,10 @@ models = ["gemini-2.5-flash-preview-tts", "gemini-3.8-flash-tts", "gemini-3.1-fl
 
 [voice.voice]
 # Finished voice at this many words per second (speed-up chosen per take, within min/max).
-target_wps = 3.4
-min_speed = 1.15
-max_speed = 1.6
+# 2026-12-01: was 3.4 at 1.15-1.6x on top of Gemini's own fast read: rushed and flat. ~2.9 is natural lively Hinglish.
+target_wps = 2.9
+min_speed = 1.0
+max_speed = 1.15
 loudness_lufs = -14
 
 # ---- captions
