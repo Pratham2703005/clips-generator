@@ -8,7 +8,14 @@ name: Daily reel
 
 on:
   schedule:
-    - cron: "30 18 * * *"  # 00:00 IST (18:30 UTC), ats mode with the repo's settings; posts everywhere. GitHub starts
+    # Three tries a night (2026-12-01: GitHub created no run at all for the 30 Nov 18:30 UTC cron; the workflow was
+    # active). The gate job runs the reel only on the first one that fires in an IST day; the later ones skip, also when
+    # the first failed, so a fallback never spends a second Gemini voice call by itself. Off the :00 / :30 marks, where
+    # GitHub's scheduler is busiest.
+    - cron: "37 18 * * *"  # 00:07 IST
+    - cron: "11 21 * * *"  # 02:41 IST, fallback
+    - cron: "43 23 * * *"  # 05:13 IST, fallback
+    # (was "30 18 * * *") 00:00 IST, ats mode with the repo's settings; posts everywhere. GitHub starts
                            # scheduled runs 5-7 hours late (18:30 UTC cron -> 23:25-23:53 UTC, 2026-11-03..07), so the
                            # reel goes up around 05:00 IST; DAY is taken when the run starts, so it stays that day
   workflow_dispatch:
@@ -119,7 +126,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # A scheduled run makes the reel only if no other run did today (IST): the first of the three crons that GitHub
+  # actually starts wins. A run by hand always goes ahead.
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        run: |
+          if [ "$EVENT" != schedule ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          since=$(date -u -d "$(TZ=Asia/Kolkata date +%F) 00:00 +0530" +%Y-%m-%dT%H:%M:%SZ)
+          for id in $(gh run list -R "$GITHUB_REPOSITORY" --workflow daily-reel.yml --created ">=$since" --limit 20 --json databaseId --jq '.[].databaseId'); do
+            [ "$id" = "$RUN_ID" ] && continue
+            made=$(gh run view "$id" -R "$GITHUB_REPOSITORY" --json jobs --jq '[.jobs[] | select(.name == "reel" and .conclusion != "skipped")] | length')
+            if [ "${made:-0}" -gt 0 ]; then
+              echo "Run $id already made today's reel (since $since): skipping"; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+          done
+          echo "No reel made since $since: this run makes it"; echo "run=true" >> "$GITHUB_OUTPUT"
+        env:
+          EVENT: ${{ github.event_name }}
+          RUN_ID: ${{ github.run_id }}
+          GH_TOKEN: ${{ github.token }}
+
   reel:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
