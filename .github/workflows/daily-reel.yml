@@ -1,4 +1,4 @@
-# Daily reel: runs `python run.py ats` every night at 00:00 IST, keeps the reel as a downloadable artifact, posts it
+# Daily reel: runs `python run.py ats` every night, started by PoolBox's job feed refresh when it ends (~03:30 IST), keeps the reel as a downloadable artifact, posts it
 # (Instagram reel + story, YouTube Short) and emails a report.
 # Run it by hand from Actions -> Daily reel -> Run workflow: every choice is in that form (no file to upload).
 # Before the first run (see README.md, "GitHub setup"):
@@ -7,19 +7,14 @@
 name: Daily reel
 
 on:
-  schedule:
-    # Three tries a night (2026-12-01: GitHub created no run at all for the 30 Nov 18:30 UTC cron; the workflow was
-    # active). The gate job runs the reel only on the first one that fires in an IST day; the later ones skip, also when
-    # the first failed, so a fallback never spends a second Gemini voice call by itself. Off the :00 / :30 marks, where
-    # GitHub's scheduler is busiest.
-    - cron: "37 18 * * *"  # 00:07 IST
-    - cron: "11 21 * * *"  # 02:41 IST, fallback
-    - cron: "43 23 * * *"  # 05:13 IST, fallback
-    # (was "30 18 * * *") 00:00 IST, ats mode with the repo's settings; posts everywhere. GitHub starts
-                           # scheduled runs 5-7 hours late (18:30 UTC cron -> 23:25-23:53 UTC, 2026-11-03..07), so the
-                           # reel goes up around 05:00 IST; DAY is taken when the run starts, so it stays that day
+  # No cron (user, 2026-12-02): GitHub started none at all for the nights of 30 Nov and 1 Dec. The chain is: VM cron 00:00
+  # IST (Workday) -> PoolBox job-feed-refresh.yml -> its last job starts this workflow with nightly=true.
   workflow_dispatch:
     inputs:
+      nightly:
+        description: "Set by the job feed refresh: make the reel only if no other run made one today (IST)"
+        type: boolean
+        default: false
       mode:
         description: "Mode: ats = fully automatic; custom = your script and choices below"
         type: choice
@@ -119,15 +114,15 @@ on:
 
 permissions:
   contents: write   # to commit content/history.json and content/stats-history.json
-  actions: write    # to re-enable this workflow every run (see "Keep the schedule alive")
+  actions: read     # the gate job looks at today's other runs
 
 concurrency:
   group: daily-reel
   cancel-in-progress: false
 
 jobs:
-  # A scheduled run makes the reel only if no other run did today (IST): the first of the three crons that GitHub
-  # actually starts wins. A run by hand always goes ahead.
+  # A nightly run makes the reel only if no other run did today (IST), also when that one failed: a second refresh in a
+  # day never posts a second reel or spends a second Gemini voice call. A run by hand always goes ahead.
   gate:
     runs-on: ubuntu-latest
     timeout-minutes: 3
@@ -136,7 +131,7 @@ jobs:
     steps:
       - id: check
         run: |
-          if [ "$EVENT" != schedule ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$NIGHTLY" != true ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           since=$(date -u -d "$(TZ=Asia/Kolkata date +%F) 00:00 +0530" +%Y-%m-%dT%H:%M:%SZ)
           for id in $(gh run list -R "$GITHUB_REPOSITORY" --workflow daily-reel.yml --created ">=$since" --limit 20 --json databaseId --jq '.[].databaseId'); do
             [ "$id" = "$RUN_ID" ] && continue
@@ -147,7 +142,7 @@ jobs:
           done
           echo "No reel made since $since: this run makes it"; echo "run=true" >> "$GITHUB_OUTPUT"
         env:
-          EVENT: ${{ github.event_name }}
+          NIGHTLY: ${{ inputs.nightly }}
           RUN_ID: ${{ github.run_id }}
           GH_TOKEN: ${{ github.token }}
 
@@ -491,13 +486,3 @@ jobs:
           # --autostash: on a failed reel "Save history" is skipped and content/history.json stays changed, which made a
           # plain pull refuse ("You have unstaged changes", 2026-11-06), so the stats were lost
           git pull --rebase --autostash -q && git push
-
-      # GitHub turns off a public repo's schedule after 60 days without repository activity, and it isn't documented
-      # whether this bot's commits count. Re-enabling the workflow every run resets that clock (user, 2026-11-04: it
-      # should run for 1-2 years untouched).
-      - name: Keep the schedule alive
-        if: always()
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/daily-reel.yml/enable"
