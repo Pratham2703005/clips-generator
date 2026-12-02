@@ -148,11 +148,15 @@ def test_render_has_charts_and_verdict(dash, tmp_path):
     out = dash.render(tmp_path, "2026-11-27", ig, {}, history, cur, {"dm": {"week": {"dms": 4, "tgClicks": 0}}},
                       [("Reel ready", "success", "")], [], {}, {}, {}, now=NOW, series_dir=tmp_path)
     assert out["level"] == "warn" and out["headline"] == "No episode for 28 Nov"
-    assert set(out["images"]) >= {"views24", "saves24"}
+    # 2026-12-01: the day-1 bar charts became the "Each reel" table; the followers chart stays (needs history)
+    assert "views24" not in out["images"] and "saves24" not in out["images"]
     for cid in out["images"]:
         assert f"cid:{cid}" in out["html"] and out["images"][cid][:8] == b"\x89PNG\r\n\x1a\n"
-    assert "Where people drop off" in out["html"] and "Every platform" in out["html"] and "Do this week" not in out["html"]
-    assert "goal" not in out["html"] and "❌" not in out["html"]
+    assert "Where people drop off" in out["html"] and "Followers - " in out["html"] and "Do this week" not in out["html"]
+    assert "Goals - last 7 days" in out["html"] and "Each reel - day 1" in out["html"] and "❌" not in out["html"]
+    # Instagram's numbers once: no "Instagram this week" tiles, no newest-post column, no people table
+    assert "Instagram this week" not in out["html"] and "Newest post" not in out["html"]
+    assert "People who came to us" not in out["html"]
     assert "8,804" not in out["html"] and "9,000</b> reached" in out["html"] and "<b>0</b> tapped link" in out["html"]
 
 
@@ -211,3 +215,38 @@ def test_day1_views_interpolated_for_afternoon_posts(dash):
     assert r["v24"] == 1200 and r["ss24"] == 12
 
 
+
+
+def test_goals_against_targets(dash):
+    ig, history = daily()
+    rows = dash.reels(ig, history, NOW)
+    cur = {"ig": {"followers": 30, "posts": {}}}
+    yt = {"videos": [{"published": (NOW - timedelta(days=d)).isoformat(), "viewCount": str(v), "avg_percent": p}
+                     for d, v, p in ((1, 40, 30.0), (2, 60, 50.0), (3, 20, 40.0), (9, 10, 20.0))]}
+    gl = {m["key"]: m for m in dash.goals(rows, history, cur, yt, NOW, {"shares_per_1k": 10, "yt_views": 100})}
+    assert gl["shares_per_1k"]["now"] is not None and gl["shares_per_1k"]["goal"] == 10
+    assert gl["saves_per_1k"]["goal"] is None
+    assert gl["yt_views"]["now"] == 40 and gl["yt_views"]["prev"] == 10 and gl["yt_percent"]["now"] == 40
+    assert dash.goal_color(gl["shares_per_1k"]) == dash.DOWN_BAD
+    assert dash.goal_color({"now": 120, "goal": 100}) == dash.UP_GOOD and dash.goal_color({"now": None, "goal": 1}) == dash.INK2
+
+
+def test_format_from_series_title_and_by_format(dash, tmp_path):
+    ig, history = daily(4)
+    rows = dash.reels(ig, history, NOW)
+    for r in rows:
+        day = r["ts"].astimezone(dash.IST)
+        title = "Interview Roast #2 | x" if day.day % 2 else "Interview prep | y"
+        (tmp_path / f"{day:%Y-%m-%d}.txt").write_text(f"# note\ntitle: {title}\n", encoding="utf-8")
+    assert {dash.reel_format(r["ts"], tmp_path) for r in rows} == {"Interview Roast", "Interview prep"}
+    assert dash.reel_format(NOW + timedelta(days=30), tmp_path) == "Other"
+    groups = dash.by_format(rows, NOW, tmp_path)
+    assert {g["format"] for g in groups} <= {"Interview Roast", "Interview prep"} and sum(g["reels"] for g in groups) >= 3
+
+
+def test_tonight_links_story_and_reel(dash):
+    tr = [("Reel", "Made", "", "Ep 4"), ("Story", "Posted", "", "18404300461203089"), ("Insta", "Posted", "", "https://x/reel/1")]
+    got = dash.tonight_links(tr, "isha.07007", "https://github.com/o/r/actions/runs/1")
+    assert got[0][3] == "https://github.com/o/r/actions/runs/1"
+    assert got[1][3] == "https://www.instagram.com/stories/isha.07007/" and got[2][3] == "https://x/reel/1"
+    assert dash.link_label("https://www.instagram.com/reel/DgZcdwmOlrx/") == "instagram.com/reel/DgZcdwmOlrx"

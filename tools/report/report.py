@@ -1292,7 +1292,7 @@ def main() -> None:
             steps, _, _ = step_rows(folder, yt)
             top = dashboard.render(folder, day, ig, yt, history, snapshot(ig, yt, others=others), others, steps,
                                    [ig.get("token") or {}, threads_token_line()], voice_check_line(folder),
-                                   models_used(folder), cfg.get("dashboard", {}))
+                                   models_used(folder), cfg.get("dashboard", {}), run_url=os.environ.get("RUN_URL", ""))
         except Exception as e:  # noqa: BLE001
             print(f"WARNING: dashboard not made ({type(e).__name__}: {e}); sending the plain report", file=sys.stderr)
     subject, text, body, attachment = build(a.folder.resolve(), day, os.environ.get("RUN_URL", ""), ig, yt, rep["days"],

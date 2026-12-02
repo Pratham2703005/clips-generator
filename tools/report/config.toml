@@ -104,8 +104,15 @@ flat_followers_days = 3
 changes_days = 3            # changes.toml entries and pushed commits this many days back
 
 [dashboard.targets]
-views_24h = 3000            # median of this week's reels, views at ~24 h
-saves_shares_per_1k = 15    # at 24 h
-followers_per_1k = 2.0      # Instagram followers gained per 1,000 views gained (7 days)
-watch_s = 15                # median average watch time, seconds
-own_channel_week = 20       # DMs sent + profile-link taps in 7 days
+# The "Goals" table (2026-12-01, user: "what can show us we are getting closer to what we need"): a column to read the
+# numbers against, never a warning. Picked from the growth audit of 1 Dec (39 reels: 7.2 likes, 0.5 comments, 5.8 saves,
+# 2.9 shares, 0.5 follows per 1,000 views; YouTube median 25 views, ~35-40% watched). Roast week's win line is half of
+# these for shares (6) and follows (1.5). Raise them as the account grows.
+ig_views_24h = 3000         # median of the week's reels, views at ~24 h
+shares_per_1k = 10          # at ~24 h: what spreads a reel to new people
+saves_per_1k = 10
+comments_per_1k = 2
+followers_per_1k = 3.0      # Instagram followers gained per 1,000 views gained (7 days)
+watch_s = 20                # median average watch time, seconds (about half of a ~40 s reel)
+yt_views = 100              # median views of the week's Shorts
+yt_percent = 70             # median average % of the Short watched (YouTube Analytics)

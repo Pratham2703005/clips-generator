@@ -15,6 +15,18 @@ thing in the morning): no icons at all, one section to a row, no "changed lately
   Drop-off     one line of arrows per path
 Every table of the old report moves to the attached file.
 
+2026-12-01 (user: links of everything in a table; "insta ke results double baar likhe hain"; "what can show us we are
+getting closer to what we need"):
+  Tonight's posts  a table: post, status, the link itself (the story links to the account's stories, the reel to the run)
+  Goals            last 7 days, the week before, and the goal, for the numbers that grow the account (shares, saves,
+                   comments, follows per 1,000 views; watch time; YouTube views and % watched). The goals come from
+                   [dashboard.targets]; a goal is a column to read against, never a warning in Fix.
+  Each reel        the last 7 reels at ~24 h, with their format (from the series title)
+  By format        the same numbers per format over 14 days (roasts vs tips vs skits)
+  Followers        per platform, followers and their change, views of the week's posts (no "newest post" column, and
+                   no "people who came" table: those numbers were said twice)
+The two day-1 bar charts went too: the "Each reel" table has the same numbers.
+
 Like with like: a reel is judged by its views at ~24 h (snapshot nearest 24 h, 18-32 h after posting), never by
 totals of reels of different ages. Raw numbers, rates and interpretation are kept apart.
 """
@@ -91,8 +103,37 @@ def reels(ig: dict, history: list[dict], now: datetime) -> list[dict]:
                 ss24 = None if s1 is None or s2 is None else round(s1 + f * (s2 - s1))
         watch = m.get("ig_reels_avg_watch_time")
         out.append({"id": m["id"], "ts": ts, "age_h": age, "title": short_title(m.get("caption")), "views": m.get("views"),
-                    "v24": v24, "ss24": ss24, "watch_s": watch / 1000 if watch else None, "permalink": m.get("permalink", "")})
+                    "v24": v24, "ss24": ss24, "watch_s": watch / 1000 if watch else None, "permalink": m.get("permalink", ""),
+                    **counts_at_24h(m, snaps, now)})
     return sorted(out, key=lambda r: r["ts"])
+
+
+LIVE_KEYS = {"views": "views", "likes": "like_count", "comments": "comments_count", "saves": "saved", "shares": "shares"}
+
+
+def counts_at_24h(m: dict, snaps: list, now: datetime) -> dict:
+    """{"c24": {views, likes, comments, saves, shares} at ~24 h} the same way as v24 (the live numbers at 18-32 h, else
+    the snapshot nearest 24 h, else a straight line across 24 h); a count nobody saw at that age is left out."""
+    ts = m["ts"]
+    age = (now - ts).total_seconds() / 3600
+    pts = []
+    for at, posts in snaps:
+        p = posts.get(m["id"])
+        if p and p.get("views") is not None:
+            pts.append(((at - ts).total_seconds() / 3600, {k: p.get(k) for k in LIVE_KEYS}))
+    if m.get("views") is not None:
+        pts.append((age, {k: m.get(v) for k, v in LIVE_KEYS.items()}))
+    pts.sort(key=lambda x: x[0])
+    near = [x for x in pts if 18 <= x[0] <= 32]
+    if near:
+        return {"c24": min(near, key=lambda x: abs(x[0] - 24))[1]}
+    lo = [x for x in pts if 6 <= x[0] < 24]
+    hi = [x for x in pts if 24 <= x[0] <= 48]
+    if lo and hi:
+        (h1, a), (h2, b) = lo[-1], hi[0]
+        f = (24 - h1) / (h2 - h1)
+        return {"c24": {k: None if a.get(k) is None or b.get(k) is None else round(a[k] + f * (b[k] - a[k])) for k in LIVE_KEYS}}
+    return {"c24": {}}
 
 
 def _ss(saves, shares):
@@ -162,6 +203,92 @@ def five_numbers(rows: list[dict], history: list[dict], cur: dict, ig: dict, dm:
          "now": own, "prev": None, "fmt": "{:,.0f}"},
     ]
     return out
+
+
+# ---------- goals (2026-12-01) ----------
+
+def rate_24h(rows: list[dict], key: str) -> float | None:
+    """`key` per 1,000 views over these reels, both at ~24 h (reels missing either are left out)."""
+    pairs = [(r["c24"].get(key), r["c24"].get("views")) for r in rows if r.get("c24")]
+    pairs = [(a, v) for a, v in pairs if a is not None and v]
+    return per_1k(sum(a for a, _ in pairs), sum(v for _, v in pairs)) if pairs else None
+
+
+def yt_week(yt: dict, start: datetime, end: datetime) -> list[dict]:
+    """Shorts published in [start, end) and at least 20 h old by `end`, so tonight's 0 is not counted."""
+    out = []
+    for v in yt.get("videos") or []:
+        t = _when(v.get("publishedAt") or v.get("published"))
+        if t and start <= t < end and t <= end - timedelta(hours=20):
+            out.append(v)
+    return out
+
+
+def goals(rows: list[dict], history: list[dict], cur: dict, yt: dict, now: datetime, targets: dict) -> list[dict]:
+    """The numbers that grow the account: last 7 days, the 7 before, and the goal ([dashboard.targets])."""
+    week, prev = now - timedelta(days=7), now - timedelta(days=14)
+    last = [r for r in rows if r["ts"] >= week]
+    before = [r for r in rows if prev <= r["ts"] < week]
+    ytl, ytb = yt_week(yt, week, now), yt_week(yt, prev, week)
+
+    def yt_med(vs, key):
+        return median(float(v[key]) for v in vs if v.get(key) is not None)
+    out = [
+        ("ig_views_24h", "Instagram views per reel", "usual reel, day 1", median(r["v24"] for r in last), median(r["v24"] for r in before), "{:,.0f}"),
+        ("shares_per_1k", "Shares", "per 1,000 views, day 1", rate_24h(last, "shares"), rate_24h(before, "shares"), "{:.1f}"),
+        ("saves_per_1k", "Saves", "per 1,000 views, day 1", rate_24h(last, "saves"), rate_24h(before, "saves"), "{:.1f}"),
+        ("comments_per_1k", "Comments", "per 1,000 views, day 1", rate_24h(last, "comments"), rate_24h(before, "comments"), "{:.1f}"),
+        ("followers_per_1k", "New followers", "per 1,000 views", followers_per_1k(history, cur, week, now),
+         followers_per_1k(history, cur, prev, week), "{:.2f}"),
+        ("watch_s", "Watch time", "usual reel, seconds", median(r["watch_s"] for r in last if r["watch_s"]),
+         median(r["watch_s"] for r in before if r["watch_s"]), "{:.1f} s"),
+        ("yt_views", "YouTube views per Short", "usual Short", yt_med(ytl, "viewCount"), yt_med(ytb, "viewCount"), "{:,.0f}"),
+        ("yt_percent", "YouTube % watched", "usual Short", yt_med(ytl, "avg_percent"), yt_med(ytb, "avg_percent"), "{:.0f}%"),
+    ]
+    return [{"key": k, "name": n, "how": h, "now": a, "prev": b, "fmt": f, "goal": (targets or {}).get(k)}
+            for k, n, h, a, b, f in out]
+
+
+def goal_color(m: dict) -> str:
+    """Green at the goal, amber past half of it, red below; grey without a number or a goal."""
+    if m["now"] is None or not m.get("goal"):
+        return INK2
+    share = m["now"] / m["goal"]
+    return UP_GOOD if share >= 1 else "#8a5a00" if share >= 0.5 else DOWN_BAD
+
+
+def reel_format(ts: datetime, series_dir: Path | None) -> str:
+    """The episode's format from its series title ("Interview Roast #2 | ..." -> "Interview Roast"), by the IST date it
+    went up (the nightly run posts that date's file); "Other" for a special or a day without a file."""
+    sd = series_dir or (ROOT / "series")
+    f = sd / f"{ts.astimezone(IST):%Y-%m-%d}.txt"
+    if not f.is_file():
+        return "Other"
+    m = re.search(r"(?im)^title:\s*(.+)$", f.read_text(encoding="utf-8"))
+    if not m:
+        return "Other"
+    return re.sub(r"\s*#\d+\s*$", "", m.group(1).split("|")[0].strip()) or "Other"
+
+
+def yt_for(r: dict, yt: dict) -> dict | None:
+    """The Short that went up the same IST day as this reel."""
+    day = r["ts"].astimezone(IST).date()
+    for v in yt.get("videos") or []:
+        t = _when(v.get("publishedAt") or v.get("published"))
+        if t and t.astimezone(IST).date() == day:
+            return v
+    return None
+
+
+def by_format(rows: list[dict], now: datetime, series_dir: Path | None, days: int = 14) -> list[dict]:
+    since = now - timedelta(days=days)
+    groups: dict[str, list[dict]] = {}
+    for r in rows:
+        if r["ts"] >= since and r["v24"] is not None:
+            groups.setdefault(reel_format(r["ts"], series_dir), []).append(r)
+    out = [{"format": k, "reels": len(v), "views": median(r["v24"] for r in v), "shares": rate_24h(v, "shares"),
+            "saves": rate_24h(v, "saves"), "watch": median(r["watch_s"] for r in v if r["watch_s"])} for k, v in groups.items()]
+    return sorted(out, key=lambda g: -(g["shares"] or 0))
 
 
 def fmt(m: dict, v) -> str:
@@ -504,19 +631,21 @@ def funnel(ig: dict, dm: dict) -> list[list[tuple[str, int | None]]]:
     return [[("Accounts reached", acct.get("reach")), ("Engaged (liked, saved, commented...)", acct.get("accounts_engaged")),
              ("Visited the profile", acct.get("profile_views")), ("Tapped the profile link", acct.get("profile_links_taps"))],
             [("Got a DM after a keyword comment", week.get("dms")), ("Clicked to Telegram from the DM", week.get("tgClicks")),
-             ("Joined Telegram via the DM link", week.get("tgJoins"))]]
+             ("Joined Telegram via the DM link", week.get("tgJoins")), ("Tapped Follow in the DM", week.get("followClicks"))]]
 
 
 # ---------- the mail ----------
 
 CHIP_NAMES = (("Reel ready", "Reel"), ("Instagram reel", "Insta"), ("Instagram story", "Story"), ("YouTube Short", "YouTube"),
-              ("Instagram trial reel", "Trial"), ("Facebook reel", "Facebook"), ("Threads post", "Threads"),
-              ("Telegram post", "Telegram"), ("LinkedIn post", "LinkedIn"))
+              ("Instagram trial reel", "Trial"), ("Facebook reel", "Facebook"), ("Facebook story", "FB story"),
+              ("Threads post", "Threads"), ("Telegram post", "Telegram"), ("Telegram daily jobs", "Telegram jobs"),
+              ("LinkedIn post", "LinkedIn"))
 
 SHORT_STEP = {"Accounts reached": "reached", "Engaged (liked, saved, commented...)": "liked/saved/commented",
               "Visited the profile": "opened profile", "Tapped the profile link": "tapped link",
               "Got a DM after a keyword comment": "got the DM", "Clicked to Telegram from the DM": "clicked Telegram",
-              "Joined Telegram via the DM link": "joined Telegram"}
+              "Joined Telegram via the DM link": "joined Telegram",
+              "Tapped Follow in the DM": "tapped Follow"}
 
 
 def tonight_rows(steps: list[tuple[str, str, str]]) -> list[tuple[str, str, str, str]]:
@@ -543,6 +672,24 @@ def tonight_rows(steps: list[tuple[str, str, str]]) -> list[tuple[str, str, str,
     return out
 
 
+def link_label(url: str, n: int = 38) -> str:
+    t = re.sub(r"^https?://(www\.)?", "", url).rstrip("/")
+    return t if len(t) <= n else t[: n - 1] + "…"
+
+
+def tonight_links(tr: list[tuple[str, str, str, str]], username: str | None, run_url: str) -> list[tuple[str, str, str, str]]:
+    """The link for each row: a story's id becomes the account's stories page (a story has no permalink of its own) and
+    the reel row links to the run, where the video file is kept."""
+    out = []
+    for name, word, color, detail in tr:
+        if name == "Story" and word == "Posted" and username and not detail.startswith("http"):
+            detail = f"https://www.instagram.com/stories/{username}/"
+        elif name == "Reel" and run_url:
+            detail = run_url
+        out.append((name, word, color, detail))
+    return out
+
+
 def tile(m: dict) -> str:
     """The number and last week's, nothing else (no goal, no status icon); one to a row (a phone)."""
     sub = trend(m) or ("" if m["prev"] is None else f"last week {fmt(m, m['prev'])}")
@@ -560,7 +707,7 @@ def platform_html(rows: list[dict], people: list[tuple[str, int | None, int | No
     sm = f'style="color:{INK2};font-size:11px;white-space:nowrap"'
     h = [f'<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:13px;width:100%">'
          f'<tr><th style="text-align:left;padding:6px 0;border-bottom:2px solid {AXIS};font-size:11px;color:{INK2}">Platform</th>'
-         f'<th {th}>Newest post</th><th {th}>Posts of 7 days</th><th {th}>Followers</th></tr>']
+         f'<th {th}>Followers</th><th {th}>Views, posts of 7 days</th></tr>']
     t = []
 
     def coloured(v):
@@ -572,12 +719,12 @@ def platform_html(rows: list[dict], people: list[tuple[str, int | None, int | No
         follow = f'<br><span {sm}>{" · ".join(moves)}</span>' if moves else ""
         note = f'<br><span style="color:{INK2};font-size:11px">{html.escape(r["note"])}</span>' if r["note"] else ""
         h.append(f'<tr><td style="padding:6px 0;border-bottom:1px solid {GRID};vertical-align:top"><b>{html.escape(r["name"])}</b>{note}</td>'
-                 f'<td {td}>{_n(r["newest"])}{age}</td><td {td}>{_n(r["week"])}{posts}</td><td {td}><b>{_n(r["followers"])}</b>{follow}</td></tr>')
-        t.append(f"{r['name']}: newest {_n(r['newest'])} views, 7 days {_n(r['week'])}, followers {_n(r['followers'])} "
-                 f"({_signed(r['f1']) or '–'} 1 day, {_signed(r['f7']) or '–'} 7 days)" + (f" · {r['note']}" if r["note"] else ""))
+                 f'<td {td}><b>{_n(r["followers"])}</b>{follow}</td><td {td}>{_n(r["week"])}{posts}</td></tr>')
+        t.append(f"{r['name']}: followers {_n(r['followers'])} ({_signed(r['f1']) or '–'} 1 day, {_signed(r['f7']) or '–'} 7 days), "
+                 f"7 days {_n(r['week'])} views" + (f" · {r['note']}" if r["note"] else ""))
     h.append("</table>")
     got = [(w, y, k) for w, y, k in people if y is not None or k is not None]
-    if got:
+    if got and people:
         h.append(f'<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:13px;margin-top:12px">'
                  f'<tr><th style="text-align:left;padding:5px 8px;border-bottom:2px solid {AXIS};font-size:11px;color:{INK2}">People who came to us</th>'
                  f'<th {th}>Yesterday</th><th {th}>7 days</th></tr>')
@@ -590,10 +737,11 @@ def platform_html(rows: list[dict], people: list[tuple[str, int | None, int | No
 
 def render(folder: Path, day: str, ig: dict, yt: dict, history: list[dict], cur: dict, others: dict,
            steps: list[tuple[str, str, str]], tokens: list[dict], voice_line: dict, models: dict, cfg: dict,
-           now: datetime | None = None, series_dir: Path | None = None, charts: bool = True) -> dict:
+           now: datetime | None = None, series_dir: Path | None = None, charts: bool = True, run_url: str = "") -> dict:
     """{"level", "headline", "html", "text", "images": {cid: png}}"""
     now = now or datetime.now(timezone.utc)
     settings = {**DEFAULTS, **{k: v for k, v in cfg.items() if k != "targets"}}
+    targets = cfg.get("targets") or {}
     rows = reels(ig, history, now)
     items, passed = watch_items(folder, day, rows, steps, tokens, voice_line, models, cur, history, ig, yt, now,
                                 settings, series_dir, others)
@@ -612,12 +760,15 @@ def render(folder: Path, day: str, ig: dict, yt: dict, history: list[dict], cur:
     h, t = [f'<div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;color:{INK}">'], []
 
     # Tonight: what went up, with tonight's links (a table, as the old report had it)
-    tr = tonight_rows(steps)
+    tr = tonight_links(tonight_rows(steps), ig.get("username"), run_url)
     if tr:
-        h.append(h2("Tonight"))
-        h.append('<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:13px;width:100%">')
+        h.append(h2("Tonight's posts"))
+        hs = f'style="text-align:left;padding:6px 8px 6px 0;border-bottom:2px solid {AXIS};font-size:11px;color:{INK2}"'
+        h.append('<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:13px;width:100%">'
+                 f'<tr><th {hs}>Post</th><th {hs}>Status</th><th {hs}>Link</th></tr>')
         for name, word, color, detail in tr:
-            shown = (f'<a href="{html.escape(detail)}" style="color:{BLUE_DARK}">open</a>' if detail.startswith("http")
+            shown = (f'<a href="{html.escape(detail)}" style="color:{BLUE_DARK}">{html.escape(link_label(detail))}</a>'
+                     if detail.startswith("http")
                      else f'<span style="color:{INK2};font-size:12px">{html.escape(detail[:60])}</span>')
             h.append(f'<tr><td style="padding:6px 8px 6px 0;border-bottom:1px solid {GRID}"><b>{html.escape(name)}</b></td>'
                      f'<td style="padding:6px 8px;border-bottom:1px solid {GRID};color:{color};white-space:nowrap">{word}</td>'
@@ -640,34 +791,82 @@ def render(folder: Path, day: str, ig: dict, yt: dict, history: list[dict], cur:
         h.append(small("Fine: " + html.escape(", ".join(passed))))
         t.append("Fine: " + ", ".join(passed))
 
-    # Every platform: its own numbers, dated (yesterday's when tonight's posts have no views yet)
-    prow, of = every_platform(ig, yt, others, history, cur, now)
-    ph, pt = platform_html(prow, people_rows(ig, others.get("dm") or {}))
-    h.append(h2(f"Every platform - {of}"))
-    h.append(ph)
-    t += ["", f"EVERY PLATFORM - {of}"] + pt
+    th = f'style="text-align:right;padding:6px 0 6px 8px;border-bottom:2px solid {AXIS};font-size:11px;color:{INK2}"'
+    thl = f'style="text-align:left;padding:6px 8px 6px 0;border-bottom:2px solid {AXIS};font-size:11px;color:{INK2}"'
+    td = f'style="text-align:right;padding:6px 0 6px 8px;border-bottom:1px solid {GRID};vertical-align:top"'
+    tdl = f'style="padding:6px 8px 6px 0;border-bottom:1px solid {GRID};vertical-align:top"'
+    sm = f'style="color:{INK2};font-size:11px"'
+    tbl = '<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:13px;width:100%">'
 
-    # This week: Instagram rates, each with last week's (no goals), one to a row
-    h.append(h2("Instagram this week"))
-    t += ["", "INSTAGRAM THIS WEEK"]
-    h.append('<table cellpadding="0" cellspacing="0" style="width:100%;border-collapse:separate;border-spacing:0 6px">'
-             + "".join(tile(m) for m in nums) + "</table>")
-    for m in nums:
-        t.append(f"{m['name']}: {fmt(m, m['now'])} {trend(m)}".rstrip())
+    # Goals: are we getting closer to what we need (2026-12-01)
+    gl = goals(rows, history, cur, yt, now, targets)
+    h.append(h2("Goals - last 7 days"))
+    h.append(tbl + f"<tr><th {thl}>Number</th><th {th}>7 days</th><th {th}>Week before</th><th {th}>Goal</th></tr>")
+    t += ["", "GOALS - LAST 7 DAYS (now | week before | goal)"]
+    for m in gl:
+        h.append(f'<tr><td {tdl}><b>{html.escape(m["name"])}</b><br><span {sm}>{html.escape(m["how"])}</span></td>'
+                 f'<td {td}><b style="color:{goal_color(m)}">{fmt(m, m["now"])}</b></td><td {td}>{fmt(m, m["prev"])}</td>'
+                 f'<td {td}>{fmt(m, m["goal"]) if m.get("goal") else "–"}</td></tr>')
+        t.append(f"{m['name']}: {fmt(m, m['now'])} | {fmt(m, m['prev'])} | {fmt(m, m['goal']) if m.get('goal') else '–'}")
+    h.append("</table>")
+    h.append(small("Green: at the goal. Amber: past half. Red: under half."))
+
+    # Each reel: the last 7 at ~24 h
+    last7 = [r for r in rows if r["v24"] is not None][-7:]
+    if last7:
+        h.append(h2("Each reel - day 1"))
+        h.append(tbl + f"<tr><th {thl}>Reel</th><th {th}>Views</th><th {th}>Shares /1k</th><th {th}>Saves /1k</th>"
+                 f"<th {th}>Watch</th></tr>")
+        t += ["", "EACH REEL - DAY 1 (views | shares /1k | saves /1k | watch | YouTube)"]
+        for r in reversed(last7):
+            c = r.get("c24") or {}
+            sh, sv = per_1k(c.get("shares"), c.get("views")), per_1k(c.get("saves"), c.get("views"))
+            v = yt_for(r, yt)
+            ytv = f' · YT {int(v["viewCount"]):,}' if v and v.get("viewCount") is not None else ""
+            name = f"{r['ts'].astimezone(IST):%d %b} · {reel_format(r['ts'], series_dir)}"
+            title = (f'<a href="{html.escape(r["permalink"])}" style="color:{BLUE_DARK}">{html.escape(r["title"])}</a>'
+                     if r.get("permalink") else html.escape(r["title"]))
+            shs = "–" if sh is None else "%.1f" % sh
+            svs = "–" if sv is None else "%.1f" % sv
+            ws = "–" if not r["watch_s"] else "%.0f s" % r["watch_s"]
+            h.append(f'<tr><td {tdl}>{title}<br><span {sm}>{html.escape(name + ytv)}</span></td>'
+                     f'<td {td}>{_n(r["v24"])}</td><td {td}>{shs}</td><td {td}>{svs}</td><td {td}>{ws}</td></tr>')
+            t.append(f"{name} {r['title']}: {_n(r['v24'])} | {shs} | {svs} | {ws}{ytv}")
+        h.append("</table>")
+
+    # By format: roasts vs tips vs skits, 14 days
+    bf = by_format(rows, now, series_dir)
+    if len(bf) > 1:
+        h.append(h2("By format - 14 days"))
+        h.append(tbl + f"<tr><th {thl}>Format</th><th {th}>Views</th><th {th}>Shares /1k</th><th {th}>Saves /1k</th>"
+                 f"<th {th}>Watch</th></tr>")
+        t += ["", "BY FORMAT - 14 DAYS (reels | views | shares /1k | saves /1k | watch)"]
+        for g in bf:
+            cells = [_n(None if g["views"] is None else round(g["views"])), "–" if g["shares"] is None else f"{g['shares']:.1f}",
+                     "–" if g["saves"] is None else f"{g['saves']:.1f}", "–" if g["watch"] is None else f"{g['watch']:.0f} s"]
+            h.append(f'<tr><td {tdl}><b>{html.escape(g["format"])}</b><br><span {sm}>{g["reels"]} reel{"" if g["reels"] == 1 else "s"}</span></td>'
+                     + "".join(f"<td {td}>{c}</td>" for c in cells) + "</tr>")
+            t.append(f"{g['format']}: {g['reels']} | " + " | ".join(cells))
+        h.append("</table>")
+
+    # Followers per platform, dated (yesterday's when tonight's posts have no views yet)
+    prow, of = every_platform(ig, yt, others, history, cur, now)
+    ph, pt = platform_html(prow, [])
+    h.append(h2(f"Followers - {of}"))
+    h.append(ph)
+    t += ["", f"FOLLOWERS - {of}"] + pt
 
     # Charts
     images: dict[str, bytes] = {}
     if charts:
         try:
-            for cid, png in (("views24", chart_views(rows, settings["reels_in_chart"])),
-                             ("saves24", chart_saves(rows, settings["reels_in_chart"])),
-                             ("followers", chart_followers(history, cur))):
+            for cid, png in (("followers", chart_followers(history, cur)),):
                 if png:
                     images[cid] = png
         except ImportError:
             t.append("(charts need matplotlib)")
     if images:
-        h.append(h2("Charts"))
+        h.append(h2("Followers over 30 days"))
         for cid in images:
             h.append(f'<p style="margin:0 0 12px"><img src="cid:{cid}" width="600" '
                      f'style="max-width:100%;height:auto;display:block" alt="{cid}"></p>')
