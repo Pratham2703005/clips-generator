@@ -813,11 +813,21 @@ def render(folder: Path, day: str, ig: dict, yt: dict, history: list[dict], cur:
 
     # Each reel: the last 7 at ~24 h
     last7 = [r for r in rows if r["v24"] is not None][-7:]
-    if last7:
+    # a reel too young for its day-1 numbers (2026-12-03: posted by hand at noon, 14 h old at the report): views so far
+    young = [r for r in rows if r["v24"] is None and 2 <= r["age_h"] < 18 and r["views"] is not None]
+    if last7 or young:
         h.append(h2("Each reel - day 1"))
         h.append(tbl + f"<tr><th {thl}>Reel</th><th {th}>Views</th><th {th}>Shares /1k</th><th {th}>Saves /1k</th>"
                  f"<th {th}>Watch</th></tr>")
         t += ["", "EACH REEL - DAY 1 (views | shares /1k | saves /1k | watch | YouTube)"]
+        for r in reversed(young):
+            name = f"{r['ts'].astimezone(IST):%d %b} · {reel_format(r['ts'], series_dir)}"
+            note = f"{r['age_h']:.0f} h old, day 1 in the next report"
+            title = (f'<a href="{html.escape(r["permalink"])}" style="color:{BLUE_DARK}">{html.escape(r["title"])}</a>'
+                     if r.get("permalink") else html.escape(r["title"]))
+            h.append(f'<tr><td {tdl}>{title}<br><span {sm}>{html.escape(name + " · " + note)}</span></td>'
+                     f'<td {td}>{_n(r["views"])} so far</td><td {td}>–</td><td {td}>–</td><td {td}>–</td></tr>')
+            t.append(f"{name} {r['title']}: {_n(r['views'])} so far ({note})")
         for r in reversed(last7):
             c = r.get("c24") or {}
             sh, sv = per_1k(c.get("shares"), c.get("views")), per_1k(c.get("saves"), c.get("views"))
