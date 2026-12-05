@@ -23,14 +23,18 @@ tiles + "Do this week", charts, drop-off lines, Changed lately); every old table
 ## LinkedIn per post (2026-11-27)
 
 The report now sends `{"organization": "...", "shares": ["urn:li:share:...", ...]}` (newest first, up to 20) to the
-stats webhook. To answer per post, in Make's **linkedin-stats** scenario:
+stats webhook. Set up in Make on 2026-12-05 (stats scenario 10219832; the LinkedIn connection needed an extra
+permission, granted the same day):
 
-1. After the Webhooks module, add **LinkedIn → Get the Statistics of Shares** (in the app's "Other" group). Pick the
-   same connection and organization; in its shares field map the webhook's `shares` array.
-2. In the **Webhook response** body, add one more key next to the existing ones:
-   `"posts": {{toJSON(<that module>)}}`, or map the module's `elements` array. Either LinkedIn's own shape
-   (`share` + `totalShareStatistics`) or a flat one (`urn`, `impressions`, `clicks`, ...) is read.
-3. Run the scenario once and check the output bundle: field names in Make can differ slightly from the API's.
+1. Webhook → LinkedIn **Get the Company Share Statistics** (Page totals) → LinkedIn **Get the Statistics of Shares**
+   (Shares = mapped `{{1.shares}}`, limit 20; one bundle per post) → Tools **Text aggregator** (source: that module,
+   separator `,`, one row per post: `{"urn": "<Share URN>", "impressions": <Impression Count>, "unique_impressions": ...,
+   "clicks": ..., "likes": ..., "comments": ..., "shares": ..., "engagement": ...}`) → **Webhook response**.
+2. The response body ends with `"posts": [<aggregator text>]`. Make has no `toJSON` function, so the rows are written by
+   hand; an empty count leaves `"likes": ,`, which the report reads as null.
+3. Checked 2026-12-05: 5 seed URNs came back with impressions, clicks, likes and engagement each.
 
-Until then the attached file says the scenario doesn't answer per post yet. Post URNs are kept in the stats history
-(`li.post_ids`, numbers in `li.post_stats`); `[linkedin] seed_posts` holds the ones from before 27 Nov.
+Post URNs are kept in the stats history (`li.post_ids`, numbers in `li.post_stats`); `[linkedin] seed_posts` holds the
+ones from before 27 Nov. `followers` (added 2026-12-05) is the SUM of "Get the Follower Statistics over Time" (daily,
+from 2026-11-20) organic gains, through a Numeric aggregator: LinkedIn's numbers lag ~2 days. `networkSizes` through
+"Make an API Call" doesn't work (Make re-encodes the URN in the path).

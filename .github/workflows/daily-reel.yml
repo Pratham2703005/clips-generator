@@ -96,7 +96,7 @@ on:
         type: boolean
         default: true
       threads:
-        description: "Threads: post as a video"
+        description: "Threads: the day's 5 jobs + Telegram link (or the reel: post_as in its config.toml)"
         type: boolean
         default: true
       telegram:
@@ -358,19 +358,6 @@ jobs:
           [ -n "$NAME" ] && folder="content/custom/$NAME"
           python tools/facebook-publisher/publish.py --folder "$folder"
 
-      - name: Post to Threads
-        id: threads
-        if: always() && steps.make.outcome == 'success' && (github.event_name == 'schedule' || inputs.threads)
-        continue-on-error: true
-        env:
-          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
-          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
-          GH_TOKEN: ${{ github.token }}   # the reel sits a few minutes on the release "reel-uploads" for Threads to fetch
-        run: |
-          folder="content/$DAY"
-          [ -n "$NAME" ] && folder="content/custom/$NAME"
-          python tools/threads-publisher/publish.py --folder "$folder"
-
       - name: Post to Telegram
         id: telegram
         if: always() && steps.make.outcome == 'success' && (github.event_name == 'schedule' || inputs.telegram)
@@ -395,6 +382,20 @@ jobs:
           [ -n "$NAME" ] && folder="content/custom/$NAME"
           mkdir -p "$folder"  # the jobs go out even on a day the reel failed (2026-12-05)
           python tools/telegram-publisher/daily_jobs.py --folder "$folder"
+      # Threads: the day's jobs as a text post, like LinkedIn (user, 2026-12-05), so it comes after the daily jobs step
+      # and runs even when the reel failed. post_as = "reel" in its config.toml brings the reel back (needs the reel).
+      - name: Post to Threads
+        id: threads
+        if: always() && (github.event_name == 'schedule' || inputs.threads)
+        continue-on-error: true
+        env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          GH_TOKEN: ${{ github.token }}   # reel mode only: the reel sits a few minutes on the release "reel-uploads"
+        run: |
+          folder="content/$DAY"
+          [ -n "$NAME" ] && folder="content/custom/$NAME"
+          python tools/threads-publisher/publish.py --folder "$folder"
       # LinkedIn Page: only the day's 5 jobs as a text post (user, 2026-12-05), from the daily jobs step, even when the
       # reel failed. No webhook secret: the step says so and the report shows it skipped.
       - name: Post to LinkedIn

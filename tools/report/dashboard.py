@@ -482,43 +482,79 @@ def chart_saves(rows: list[dict], n: int) -> bytes | None:
     return _png(plt, fig)
 
 
-def chart_followers(history: list[dict], cur: dict, days: int = 30) -> bytes | None:
-    """Instagram followers and YouTube subscribers: two small panels on their own axes (never a dual axis)."""
-    since = datetime.now(timezone.utc) - timedelta(days=days)
-    pts = [(datetime.fromisoformat(s["at"]), s) for s in history if datetime.fromisoformat(s["at"]) >= since] + \
-          [(datetime.now(timezone.utc), cur)]
-    series = []
-    for label, get in (("Instagram followers", lambda s: (s.get("ig") or {}).get("followers")),
-                       ("YouTube subscribers", lambda s: (s.get("yt") or {}).get("subscribers"))):
-        xy = [(t, int(v)) for t, s in pts if (v := get(s)) not in (None, "")]
-        if len(xy) >= 2:
-            series.append((label, xy))
+# Each platform keeps its color in every report (color follows the platform, never its rank). The six are the
+# dataviz skill's categorical slots 1-6, checked with its validator (2026-12-05): CVD and normal-vision separation
+# pass; four are under 3:1 on white, so every line also carries its name and number at its end.
+FOLLOWER_LINES = (("Instagram", "ig", "followers", "#257de0"), ("YouTube", "yt", "subscribers", "#f47230"),
+                  ("LinkedIn", "li", "followers", "#00b894"), ("Telegram", "tg", "subscribers", "#f2a600"),
+                  ("Facebook", "fb", "followers", "#ee7fac"), ("Threads", "th", "followers", "#008a17"))
+
+
+def follower_series(history: list[dict], cur: dict, days: int = 30,
+                    now: datetime | None = None) -> tuple[list[tuple[str, str, list]], list[str]]:
+    """([(platform, color, [(time, count), ...]), ...], platforms left out because every count is 0) over `days`.
+    A platform with no count at all is simply absent; one whose counts are all 0 is named, not drawn (on 5 Dec Facebook
+    and Threads read 0 every night, which looks like a fetch gap, and two flat lines at 0 would hide each other)."""
+    now = now or datetime.now(timezone.utc)
+    since = now - timedelta(days=days)
+    pts = [(datetime.fromisoformat(s["at"]), s) for s in history if datetime.fromisoformat(s["at"]) >= since] + [(now, cur)]
+    drawn, zero = [], []
+    for name, key, field, color in FOLLOWER_LINES:
+        xy = []
+        for t, s in pts:
+            v = (s.get(key) or {}).get(field)
+            try:
+                xy.append((t, int(v)))
+            except (TypeError, ValueError):
+                continue
+        if not xy:
+            continue
+        if all(v == 0 for _, v in xy):
+            zero.append(name)
+        else:
+            drawn.append((name, color, xy))
+    return drawn, zero
+
+
+def chart_followers(history: list[dict], cur: dict, days: int = 30, now: datetime | None = None) -> bytes | None:
+    """Followers of every platform on one chart (user, 2026-12-05: "same graph pr different colors"): one line per
+    platform on a single axis (the counts are all small, 0-40, so one scale reads fine), a legend on top, and the
+    platform's name + latest count at the end of its line."""
+    series, zero = follower_series(history, cur, days, now)
     if not series:
         return None
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
     import matplotlib.dates as mdates
-    fig, axes = plt.subplots(1, len(series), figsize=(7.2, 2.3), dpi=150, squeeze=False)
-    fig.patch.set_facecolor("white")
-    for ax, (label, xy) in zip(axes[0], series):
-        for side in ("top", "right", "left"):
-            ax.spines[side].set_visible(False)
-        ax.spines["bottom"].set_color(AXIS)
-        ax.tick_params(colors=INK2, labelsize=7.5, length=0)
-        ax.yaxis.grid(True, color=GRID, linewidth=0.8)
-        ax.set_axisbelow(True)
-        ax.plot([p[0] for p in xy], [p[1] for p in xy], color=BLUE, linewidth=2)
-        ax.plot([xy[-1][0]], [xy[-1][1]], "o", color=BLUE, markersize=5)
-        ax.annotate(f"{xy[-1][1]}", xy[-1], textcoords="offset points", xytext=(4, 4), fontsize=8, color=INK)
-        ax.set_title(f"{label}: {xy[0][1]} → {xy[-1][1]} ({days} days)", fontsize=9.5, color=INK, loc="left")
-        ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b"))
-        ax.xaxis.set_major_locator(mdates.AutoDateLocator(maxticks=5))
-    fig.tight_layout()
-    buf = io.BytesIO()
-    fig.savefig(buf, format="png", facecolor="white")
-    plt.close(fig)
-    return buf.getvalue()
+    from matplotlib.ticker import MaxNLocator
+    plt_, fig, ax = _fig(h=3.2)
+    for name, color, xy in series:
+        xs, ys = [p[0] for p in xy], [p[1] for p in xy]
+        ax.plot(xs, ys, color=color, linewidth=2, label=name, solid_capstyle="round")
+        ax.plot([xs[-1]], [ys[-1]], "o", color=color, markersize=6, markeredgecolor="white", markeredgewidth=1.5)
+    top = max(max(v for _, v in xy) for _, _, xy in series)
+    ax.set_ylim(0, max(top * 1.15, 5))
+    x0 = min(xy[0][0] for _, _, xy in series)
+    x1 = max(xy[-1][0] for _, _, xy in series)
+    span = max(x1 - x0, timedelta(days=1))
+    ax.set_xlim(x0 - span * 0.02, x1 + span * 0.24)  # room on the right for the end labels
+    # end labels in text ink, just right of the end dot, nudged apart so close lines (say 3 and 1) don't overlap
+    gap = ax.get_ylim()[1] * 0.075
+    ends = sorted(((xy[-1][1], name, xy[-1][0]) for name, _, xy in series), key=lambda e: e[0])
+    placed: list[float] = []
+    for y, name, t in ends:
+        ly = max(y, placed[-1] + gap) if placed else y
+        placed.append(ly)
+        ax.annotate(f"{name} {y:,}", (t, y), xytext=(t + span * 0.02, ly), textcoords="data", fontsize=7.5,
+                    color=INK, va="center", ha="left", annotation_clip=False)
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b"))
+    ax.xaxis.set_major_locator(mdates.AutoDateLocator(maxticks=6))
+    ax.yaxis.set_major_locator(MaxNLocator(integer=True))
+    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=len(series), frameon=False, fontsize=7.5,
+              labelcolor=INK, handlelength=1.6, columnspacing=1.2, borderaxespad=0.2)
+    title = f"Followers, every platform ({days} days)"
+    if zero:
+        title += f"   ({', '.join(zero)}: 0, not drawn)"
+    ax.set_title(title, fontsize=10, color=INK, loc="left", pad=22)
+    return _png(plt_, fig)
 
 
 # ---------- every platform, its own numbers (user, 2026-11-29: "I can't see how many views on insta, yt, threads, fb,

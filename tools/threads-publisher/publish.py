@@ -1,7 +1,15 @@
 """
-threads-publisher: posts the day's reel to Threads (@isha.07007) as a video post.
+threads-publisher: the day's post on Threads (@isha.07007): the day's jobs as a text post (default), or the reel.
 
-    python tools/threads-publisher/publish.py --folder content/<date> [--dry-run]
+    python tools/threads-publisher/publish.py --folder content/<date> [--as jobs|reel] [--dry-run]
+
+Jobs (user, 2026-12-05: "threads me bhi reel post ki jagah linkedin jesi hiring post"): `post_as = "jobs"` posts the
+first `jobs` jobs (daily-jobs.json from the Telegram jobs step, else the reel's own in brief.json) as a text post:
+title, company and place per job, then the Telegram channel, which also goes in as the post's link card. No apply
+links: five career-page links (~80-120 characters each) don't fit Threads' 500 characters; the channel has them.
+It needs no reel, so it posts on a day the reel fails. Without any jobs it posts nothing and says so.
+
+Reel (`post_as = "reel"`, the old way):
 
 Needs THREADS_ACCESS_TOKEN and THREADS_USER_ID (repository secrets; set by get_token.py) and the gh CLI with a token
 that can write releases (GH_TOKEN in the workflow).
@@ -102,6 +110,56 @@ def threads_text(folder: Path, limit: int, site_url: str = "", topic_tag: bool =
     return out + tail
 
 
+def read_json(path: Path) -> dict | list:
+    try:
+        return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    except ValueError:
+        return {}
+
+
+def day_jobs(folder: Path, n: int) -> list[dict]:
+    """The day's first n jobs: daily-jobs.json (the Telegram jobs step), else the reel's own (brief.json)."""
+    jobs = read_json(folder / "daily-jobs.json")
+    if not isinstance(jobs, list) or not jobs:
+        brief = read_json(folder / "brief.json")
+        jobs = brief.get("jobs", []) if isinstance(brief, dict) else []
+    return [j for j in jobs if j.get("title") and j.get("company")][:n]
+
+
+def jobs_text(jobs: list[dict], telegram_url: str, limit: int, tag: str = "") -> str:
+    """The hiring post: one line per job (title, company, place), then where to apply. Jobs are dropped from the end,
+    never cut mid-line, until it fits `limit`; the topic tag goes only when there is room."""
+    tail = f"Apply links + roz ki fresher jobs: {telegram_url}"
+    for k in range(len(jobs), 0, -1):
+        rows = [f"Aaj ki {k} fresher job{'s' if k > 1 else ''} (company career page se):"]
+        for j in jobs[:k]:
+            where = f", {j['where']}" if j.get("where") else ""
+            rows.append(f"• {j['title']} at {j['company']}{where}")
+        text = "\n".join(rows) + "\n\n" + tail
+        if len(text) <= limit:
+            return text + (f"\n\n{tag}" if tag and len(text) + len(tag) + 2 <= limit else "")
+    return tail[:limit]
+
+
+def post_text(user: str, token: str, text: str, link: str, poll: dict) -> str:
+    """A text post with a link card; returns the published media id."""
+    fields = {"media_type": "TEXT", "text": text}
+    if link:
+        fields["link_attachment"] = link
+    c = call("POST", f"{user}/threads", token, fields)["id"]
+    deadline = time.time() + poll["max_minutes"] * 60
+    while True:  # text containers are usually ready at once; Meta still asks to check before publishing
+        s = call("GET", c, token, {"fields": "status,error_message"})
+        if s.get("status") in (None, "FINISHED"):
+            break
+        if s.get("status") in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Threads could not make the post: {s.get('error_message') or s.get('status')}")
+        if time.time() > deadline:
+            raise RuntimeError(f"still {s.get('status')} after {poll['max_minutes']} min")
+        time.sleep(min(poll["every_seconds"], 5))
+    return call("POST", f"{user}/threads_publish", token, {"creation_id": c})["id"]
+
+
 def gh(repo: str, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run(["gh", *args, "-R", repo], capture_output=True, text=True)
 
@@ -155,11 +213,13 @@ def days_left(th: dict) -> int | None:
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--folder", type=Path, required=True)
+    p.add_argument("--as", dest="kind", choices=("jobs", "reel"), help="override post_as in config.toml")
     p.add_argument("--dry-run", action="store_true", help="check the token, then show what would be posted")
     p.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     a = p.parse_args()
     cfg = tomllib.loads(a.config.read_text(encoding="utf-8"))
     th = cfg["threads"]
+    kind = a.kind or th.get("post_as", "reel")
     load_env_files([(a.config.resolve().parent / f).resolve() for f in th.get("env_files", [])])
     token, user = os.environ.get(th["token_env"], "").strip(), os.environ.get(th["user_env"], "").strip()
     if not token or not user:
@@ -168,7 +228,11 @@ def main() -> None:
 
     folder = a.folder.resolve()
     video = folder / "reel.mp4"
-    if not video.is_file():
+    jobs = day_jobs(folder, th.get("jobs", 5)) if kind == "jobs" else []
+    if kind == "jobs" and not jobs:
+        print(f"no jobs for {folder.name} (no daily-jobs.json or brief.json jobs): nothing posted on Threads")
+        return
+    if kind == "reel" and not video.is_file():
         sys.exit(f"no reel at {video}")
     try:
         me = call("GET", "me", token, {"fields": "id,username"})
@@ -178,8 +242,12 @@ def main() -> None:
     print(f"account: @{me.get('username')}; token " + (f"expires in {left} days" if left is not None else "expiry unknown"))
     if left is not None and left < 14:
         print("::warning::Threads token expires soon: generate a new one and run tools/threads-publisher/get_token.py --long")
-    text = threads_text(folder, th["text_max"], th.get("site_url", ""), th.get("question_topic_tag", True))
-    print(f"reel: {video} ({video.stat().st_size / 1e6:.1f} MB), text {len(text)} characters")
+    if kind == "jobs":
+        text = jobs_text(jobs, th["telegram_url"], th["text_max"], th.get("jobs_tag", ""))
+        print(f"jobs post: {len(jobs)} jobs, text {len(text)} characters, link card {th['telegram_url']}")
+    else:
+        text = threads_text(folder, th["text_max"], th.get("site_url", ""), th.get("question_topic_tag", True))
+        print(f"reel: {video} ({video.stat().st_size / 1e6:.1f} MB), text {len(text)} characters")
     if a.dry_run:
         print("---\n" + text + "\n---\n(dry run: nothing posted)")
         return
@@ -188,6 +256,14 @@ def main() -> None:
     record = json.loads(record_path.read_text(encoding="utf-8")) if record_path.is_file() else {}
     if record.get("threads_id"):
         print(f"Threads post already up: {record.get('threads_url') or record['threads_id']}")
+        return
+    if kind == "jobs":
+        media = post_text(user, token, text, th["telegram_url"], cfg["poll"])
+        link = call("GET", media, token, {"fields": "permalink"}).get("permalink", "")
+        record.update({"threads_id": media, "threads_url": link, "threads_kind": "jobs",
+                       "threads_posted_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+        record_path.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+        print(f"Threads post up: {link or media}")
         return
     url, asset = host(video, repo, th["release_tag"])
     try:

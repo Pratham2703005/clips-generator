@@ -121,6 +121,23 @@ def test_platform_rows(dash):
     assert people["Instagram bio link taps"] == (None, 2)
 
 
+def test_followers_chart_one_axis_every_platform(dash):
+    # 2026-12-05 (user: "same graph pr different colors"): one line per platform, a fixed color per platform,
+    # all-zero platforms named instead of drawn, no count at all = absent
+    history = [{"at": (NOW - timedelta(days=d)).isoformat(), "ig": {"followers": 30 + d}, "yt": {"subscribers": 20},
+                "fb": {"followers": 0}, "tg": {"subscribers": 2}} for d in (5, 3, 1)]
+    history.append({"at": (NOW - timedelta(days=40)).isoformat(), "ig": {"followers": 1}})  # outside 30 days
+    cur = {"ig": {"followers": 37}, "yt": {"subscribers": 21}, "fb": {"followers": 0}, "th": {"followers": None},
+           "tg": {"subscribers": 3}, "li": {"followers": 1}}
+    drawn, zero = dash.follower_series(history, cur, now=NOW)
+    assert [(n, c) for n, c, _ in drawn] == [("Instagram", "#257de0"), ("YouTube", "#f47230"), ("LinkedIn", "#00b894"),
+                                             ("Telegram", "#f2a600")]
+    assert zero == ["Facebook"] and [v for _, v in drawn[0][2]] == [35, 33, 31, 37]
+    pytest.importorskip("matplotlib")
+    assert dash.chart_followers(history, cur, now=NOW)[:8] == b"\x89PNG\r\n\x1a\n"
+    assert dash.chart_followers([], {"fb": {"followers": 0}}, now=NOW) is None
+
+
 def test_five_numbers(dash):
     ig, history = daily()
     ig["account"] = {"values": {"reach": 9000, "profile_links_taps": 0}}

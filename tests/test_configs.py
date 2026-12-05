@@ -43,5 +43,5 @@ def test_publisher_configs_have_what_the_code_reads():
     for k in ("api_version", "token_env", "user_env", "caption_max", "hashtags_max", "release_tag"):
         assert k in ig, f"[instagram] {k}"
     th = tomllib.loads((ROOT / "tools/threads-publisher/config.toml").read_text(encoding="utf-8"))["threads"]
-    for k in ("token_env", "user_env", "text_max", "release_tag", "token_expires"):
+    for k in ("token_env", "user_env", "text_max", "release_tag", "token_expires", "post_as", "jobs", "telegram_url"):
         assert k in th, f"[threads] {k}"

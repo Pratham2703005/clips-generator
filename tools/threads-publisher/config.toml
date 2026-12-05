@@ -1,6 +1,12 @@
-# threads-publisher: posts the day's reel to Threads (@isha.07007). See publish.py; the token comes from get_token.py.
+# threads-publisher: the day's jobs (or the reel) on Threads (@isha.07007). See publish.py; the token comes from get_token.py.
 
 [threads]
+# What goes up (user, 2026-12-05: "threads me bhi reel post ki jagah linkedin jesi hiring post"): "jobs" = the day's
+# jobs as a text post + the Telegram channel as link card (no reel needed); "reel" = the reel as a video post (old way)
+post_as = "jobs"
+jobs = 5                             # the day's first jobs (daily-jobs.json from the Telegram jobs step, else brief.json)
+telegram_url = "https://t.me/fresherjobs_isha"
+jobs_tag = "#fresherjobs"            # Threads' one topic tag, added only when it fits the 500 characters
 token_env = "THREADS_ACCESS_TOKEN"   # 60-day token; never printed
 user_env = "THREADS_USER_ID"
 env_files = ["../../.env"]           # for runs on the PC; the workflow passes repository secrets instead

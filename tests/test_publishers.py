@@ -126,6 +126,22 @@ def test_threads_falls_back_to_the_description(reel_folder):
     assert len(th.threads_text(reel_folder, 120, "")) <= 120
 
 
+def test_threads_jobs_post(tmp_path):
+    # 2026-12-05 (user: "threads me bhi reel post ki jagah linkedin jesi hiring post"): the day's jobs, no apply links
+    jobs = [{"title": f"Graduate Engineer {i}", "company": f"Company{i}", "where": "Bengaluru",
+             "apply_url": f"https://careers.example.com/jobs/{i}" + "x" * 80} for i in range(5)]
+    (tmp_path / "daily-jobs.json").write_text(json.dumps(jobs + [{"title": "No company"}]), encoding="utf-8")
+    got = th.day_jobs(tmp_path, 5)
+    assert [j["company"] for j in got] == [f"Company{i}" for i in range(5)]
+    text = th.jobs_text(got, "https://t.me/fresherjobs_isha", 500, "#fresherjobs")
+    assert text.startswith("Aaj ki 5 fresher jobs") and "• Graduate Engineer 0 at Company0, Bengaluru" in text
+    assert "careers.example.com" not in text and "https://t.me/fresherjobs_isha" in text
+    assert text.endswith("#fresherjobs") and len(text) <= 500
+    short = th.jobs_text(got, "https://t.me/fresherjobs_isha", 200, "#fresherjobs")  # whole jobs dropped, never cut
+    assert len(short) <= 200 and short.startswith("Aaj ki 1 fresher job (") and "Company1" not in short
+    assert th.day_jobs(tmp_path / "missing", 5) == []
+
+
 # ---------- Facebook ----------
 
 def test_facebook_without_links(reel_folder):
