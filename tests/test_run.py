@@ -51,6 +51,14 @@ def test_parse_script(run_py, tmp_path):
     assert s["lines"][1]["expression"] == "shocked" and s["lines"][1]["job_ref"] == 1
 
 
+def test_parse_script_sfx_tag(run_py, tmp_path):
+    f = tmp_path / "s.txt"
+    f.write_text("Verma (deadpan): [sfx: Scratch] Pehle do ghar gaye.\nBunty: Kya?\n", encoding="utf-8")
+    s = run_py.parse_script(f, run_py.characters())
+    assert s["lines"][0]["sfx"] == "scratch" and s["lines"][0]["text"] == "Pehle do ghar gaye."
+    assert "sfx" not in s["lines"][1]
+
+
 def test_parse_script_rejects_unknown_speaker(run_py, tmp_path):
     f = tmp_path / "s.txt"
     f.write_text("Nobody: hi\n", encoding="utf-8")

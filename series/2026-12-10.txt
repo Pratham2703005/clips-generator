@@ -1,40 +1,34 @@
-# "Interview prep" (standalone episodes, written 2026-11-10 with the ig-reel skill): one interview step per reel, a
-# searchable title, no "Din N" and no story to follow. Why: the general interview reels held best (Tell me about yourself
-# 3.1k views, Jab answer na aaye 2.0k, Apply early 2.4k) while Din 1 / Din 2 got 271 / 505.
-# Opening: a Hinglish scene that names the topic (the user: the reel that held best scored 79 on hookscore, a 93 did
-# worse). The English stake line is the trial_hook, so a trial reel tests the other kind of opening.
-# Ep 26/30 - value episode (no promotion). Length test: long (short ~25-30 s, long ~35 s; alternating, to compare in the reports).
-# 2026-11-20: dialogue rewritten as a conversation (playbook rule: the teacher reacts, the example is the learner's own story).
-title: Interview prep | Background verification
-cast: arjun, bunty
+# Roast week 2 (9-15 Dec 2026), written 5 Dec on the story loop (roasts only). Replaces "Background verification"
+# (git history). Stakes: last round. Head fake: "good company, growth" is what she told the last company too. Re-hook:
+# one thing about us you saw yourself. Payoff: keep the growth line for the next company. Arjun + Riya.
+title: Interview Roast #8 | Why do you want to join us?
+cast: arjun, riya
 jobs: india-freshers, 0
-funnel: middle
-hook: OFFER KE BAAD BHI CHECK HOTA HAI
-trial_hook: Don't lie on your resume. They check it after the offer.
-trial_card: OFFER KE BAAD CHECK
-yt_last: Subscribe karo. Koi verification nahi.
-Bunty: Offer aa gaya! Ab resume mein jo thoda badhaya tha, koi check nahi karega.
-Arjun: Karega. Offer ke baad background verification hota hai. Kya badhaya tha?
-Bunty: Internship teen mahine ki thi. Likha chhe mahine.
-Arjun: Wahi pakdi jaati hai. Kai companies pichli jagah se dates confirm karti hain.
-Bunty: Efficiency bolunga. Chhe mahine ka kaam teen mein.
-Arjun: Offer cancel ho sakta hai, join karne ke baad bhi. Verification se pehle HR ko khud sach bata do.
-Bunty: Aaj hi mail karta hoon. Aur kya ready rakhun?
-Arjun: Ek folder: degree, marksheets, internship letter, ID, address proof. PDF mein. Original sirf dikhane ke liye.
-Arjun: Offer ke baad bhi check. Kal do offers mein se kaunsa.
-Arjun: Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon. Koi verification nahi lagega.
+funnel: top
+hook: 'ACHHI COMPANY HAI' = REJECT
+trial_hook: "Good company, good growth" is what you told the last company too.
+trial_card: 'GOOD COMPANY' = COPY PASTE
+threads: "Why do you want to join us?" pe tum kya bolte ho? Ek line likho.
+yt_last: Subscribe karo. Achha channel hai, growth hai.
+Arjun (strict): Last round, Riya. Humein hi kyun join karna hai?
+Riya (sweet, fast): Sir, achhi company hai, growth hai, learning hai!
+Arjun (deadpan): [sfx: scratch] Yahi pichhli company ko bhi bola tha na?
+Riya (shocked): Sir, aapko kaise pata?!
+Arjun (dry): Ek mauka. Humare baare mein kuch jo khud dekha.
+Riya (nervous, fast): Aapka app use kiya. Payment fail hua, toh paisa turant wapas aaya.
+Arjun (interested): Aur?
+Riya (confident, bright): Wahi system samajhna hai. Isliye backend role.
+Arjun (slow): ...Pehli baar kisi ne humara app khola.
+Riya (cheeky): Aur growth wali line?
+Arjun (dry): [sfx: rimshot] Woh agli company ke liye bacha ke rakho.
+Arjun: Kal: sell me this pen. Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon.
 
 --- description
-Background verification for freshers | BGV documents list | Fake experience in resume
-Interview prep 🗂️
-Offer ke baad bhi check hota hai. Ek folder (PDF) ready rakho:
-1. Degree + saari marksheets
-2. Internship letter
-3. ID + address proof
-Resume pe galat date ya fake internship? Verification se pehle HR ko khud sach batao.
-Originals dikhane ke liye, jama karne ke liye nahi.
+Why do you want to join our company best answer for freshers | HR interview question | Interview comedy
+"Achhi company, growth, learning" har company ko bola jaata hai.
+Unke baare mein ek cheez batao jo tumne khud dekhi: unka product, app ya kaam. Phir bolo woh tumhare role se kaise judti hai.
 
-Kal: 2 offers mein se kaunsa chunein.
+Kal: "Sell me this pen" ka roast.
 Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#backgroundverification #offerletter #fresherjobs #joiningdocuments #hrtips
+#whyjoinus #hrinterview #fresherjobs #interviewcomedy #interviewtips

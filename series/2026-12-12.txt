@@ -1,45 +1,39 @@
-# "Interview prep" (standalone episodes, written 2026-11-10 with the ig-reel skill): one interview step per reel, a
-# searchable title, no "Din N" and no story to follow. Why: the general interview reels held best (Tell me about yourself
-# 3.1k views, Jab answer na aaye 2.0k, Apply early 2.4k) while Din 1 / Din 2 got 271 / 505.
-# Opening: a Hinglish scene that names the topic (the user: the reel that held best scored 79 on hookscore, a 93 did
-# worse). The English stake line is the trial_hook, so a trial reel tests the other kind of opening.
-# Ep 28/30 - promo episode (jobs + the website). Length test: long (short ~25-30 s, long ~35 s; alternating, to compare in the reports).
-# 2026-11-20: dialogue rewritten as a conversation (playbook rule: the teacher reacts, the example is the learner's own story).
-title: Interview prep | Doosre shehar ki job: pehle ye math
+# Roast week 2 (9-15 Dec 2026), written 5 Dec on the story loop (roasts only). The week's promo episode (bottom):
+# one real job after the punch, before the CTA. Replaces "Doosre shehar ki job: pehle ye math" (git history) and takes
+# the old 13 Dec topic. Stakes: the offer hangs on the internship. Head fake: "learned a lot, team achhi thi". Re-hook:
+# one thing that came from your hands. Payoff: "learned a lot" is ours to say. Arjun + Bunty: Bunty lines high-energy.
+title: Interview Roast #10 | Internship mein kya kiya?
 cast: arjun, bunty
-jobs: bangalore-tech|india-freshers, 1
+jobs: india-freshers|bangalore-tech, 1
 funnel: bottom
-hook: DOOSRA SHEHAR? PEHLE YE MATH
-trial_hook: Never refuse a job in another city before these four numbers.
-trial_card: SHEHAR BADLO? PEHLE MATH
-yt_last: Subscribe karo. Rent free.
-Bunty: Bangalore se offer aaya. Mana karne wala hoon, kiraya hi aadhi salary kha jayega.
-Arjun: Kitna kiraya?
-Bunty: Pata nahi. Ek reel mein dekha tha.
-Arjun: Reel se nahi, math se. In-hand, kiraya, khana, travel.
-Arjun: Office ke paas sharing mein dekho, wahan ke kisi dost se poocho.
-Bunty: Aur kuch nahi bacha toh?
-Arjun: Toh relocation help poocho, ya remote option. Kuch companies deti hain.
-Bunty: Aur thoda bacha toh?
-Arjun: Thoda bache aur seekhne ko mile, toh ye shuruaat hai.
-Arjun: Aur jobs ke liye, ek website roz fresh jobs ek jagah laati hai, link bio mein. Aaj: {job1}. [job: 1]
-Arjun: Pehle math, phir faisla. Kal internship wala sawaal.
-Arjun: Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon. Iska rent nahi lagta.
+hook: 'LEARNED A LOT' = KUCH NAHI
+trial_hook: "I learned a lot" tells the interviewer nothing. Say one thing you did.
+trial_card: 'LEARNED A LOT' = ?
+threads: Internship mein tumhara sabse kaam ka ek kaam kya tha? Ek line mein.
+yt_last: Subscribe karo. Ye bhi learned a lot hai.
+Arjun (strict): Teen mahine ki internship. Bunty, wahan kya kiya?
+Bunty (excited, loud): Sir, learned a lot! Team bahut achhi thi!
+Arjun (deadpan): [sfx: scratch] Team ka interview baad mein. Tumne kya kiya?
+Bunty (panicking, high): Sir... meetings join ki?
+Arjun (dry): Ek mauka. Ek kaam jo tumhare haath se nikla.
+Bunty (nervous, fast, high): Support wale roz same jawab type karte the. Maine ready replies ki list banayi! Ab sab wahi use karte hain.
+Arjun (slow): ...Ye hai internship. Ek kaam, aur kya badla.
+Bunty (excited, loud): Aur learned a lot?
+Arjun (dry): [sfx: rimshot] Woh tum nahi, hum bolenge.
+Arjun: Aaj ki fresh job, company ke career page se: {job1}. Aur jobs, link bio mein. [job: 1]
+Arjun: Kal: gap year kyun. Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon.
 
 --- description
-Should freshers relocate for a job | Job in another city cost of living | Bangalore jobs for freshers
-Interview prep 🏙️
-Doosre shehar ki job ko na bolne se pehle math:
-In-hand - kiraya (sharing, office ke paas) - khana - travel = kitna bachta hai?
-Kuch bachta hai + seekhne ko milta hai = achhi shuruaat
-Nahi bachta? Relocation help ya remote option poocho.
+Internship experience interview answer for freshers | HR interview question | Interview comedy
+"Learned a lot, team achhi thi" se interviewer ko kuch nahi pata chalta.
+Ek kaam batao jo tumne khud kiya, aur usse kya badla.
 
 Job in this episode:
 {jobs}
 
 Fresh jobs from company career pages, every day: link in bio.
 
-Kal: "Internship mein kya kiya?" ka jawab.
+Kal: "Gap year kyun?" ka roast.
 Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#relocation #bangalorejobs #fresherjobs #jobsearchtips #firstjob
+#internship #hrinterview #fresherjobs #interviewcomedy #interviewtips

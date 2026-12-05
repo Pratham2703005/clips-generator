@@ -1,42 +1,35 @@
-# "Interview prep" (standalone episodes, written 2026-11-10 with the ig-reel skill): one interview step per reel, a
-# searchable title, no "Din N" and no story to follow. Why: the general interview reels held best (Tell me about yourself
-# 3.1k views, Jab answer na aaye 2.0k, Apply early 2.4k) while Din 1 / Din 2 got 271 / 505.
-# Opening: a Hinglish scene that names the topic (the user: the reel that held best scored 79 on hookscore, a 93 did
-# worse). The English stake line is the trial_hook, so a trial reel tests the other kind of opening.
-# Ep 30/30 - value episode (no promotion). Length test: long (short ~25-30 s, long ~35 s; alternating, to compare in the reports).
-# 2026-11-20: dialogue rewritten as a conversation (playbook rule: the teacher reacts, the example is the learner's own story).
-title: Interview prep | Job ka pehla hafta: 3 kaam
-cast: arjun, riya
+# Roast week 2 (9-15 Dec 2026), written 5 Dec on the story loop (roasts only). Replaces "Job ka pehla hafta: 3 kaam"
+# (git history). Stakes: a deadline job. Head fake: the all-nighter "example" means he makes his own pressure. Re-hook:
+# a time when work was more and time was less. Payoff: all-nighters are missing planning. Arjun + Bunty: Bunty lines
+# high-energy (voice check).
+title: Interview Roast #12 | Pressure handle kar loge?
+cast: arjun, bunty
 jobs: india-freshers, 0
-funnel: middle
-hook: JOB KA PEHLA HAFTA: 3 KAAM
-trial_hook: Don't try to impress everyone in your first week. Do three things.
-trial_card: PEHLA HAFTA: 3 KAAM
-yt_last: Subscribe karo. Meeting se kam boring.
-Riya: Join kar liya! Pehle hafte sabko impress karna hai.
-Arjun: Kaise?
-Riya: Pehle din se kaam maangungi, har meeting mein bolungi.
-Arjun: Pehle hafte har meeting mein bologi, toh agle hafte invite nahi aayega.
-Riya: Toh kya karun?
-Arjun: Manager se ek sawaal: pehle teen mahine mein achha kaam kaisa dikhega?
-Riya: Aur sab naya hai, tools, log. Sawaal poochungi toh bewakoof lagungi.
-Arjun: Sab note karo. Pandrah minute khud try karo, phir poocho, aur batao kya try kiya.
-Riya: Aur manager ko update kab?
-Arjun: Har Friday teen line. Kya kiya, kya seekha, kahan atki.
-Riya: Internship wala update, wapas!
-Arjun: Pehla hafta, teen kaam. Kal GD ke teen rule.
-Arjun: Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon. Bolna hai, toh comment mein bolo.
+funnel: top
+hook: PRESSURE? 'RAAT BHAR PADHA' NAHI
+trial_hook: "Can you handle pressure?" An all-nighter before the exam is not the answer.
+trial_card: PRESSURE = PRIORITY
+threads: Interview mein "pressure handle kar loge?" pe tumhara example kya hoga?
+yt_last: Subscribe karo. No pressure.
+Arjun (strict): Deadline wali job hai. Bunty, pressure handle kar loge?
+Bunty (excited, loud): Haan sir! Pressure mein toh main best hoon!
+Arjun (dry): Example?
+Bunty (excited, fast, high): Exam se ek raat pehle poora syllabus khatam!
+Arjun (deadpan): [sfx: scratch] Matlab pressure tum khud banate ho.
+Bunty (shocked): Sir?!
+Arjun (dry): Ek mauka. Jab kaam zyada tha aur time kam, tab kya kiya?
+Bunty (nervous, fast, high): Demo se ek din pehle code toot gaya! Maine pehle wahi theek kiya jo demo mein dikhna tha. Baaki baad mein.
+Arjun (slow): ...Ye hai pressure handle karna. Pehle zaroori, phir baaki.
+Bunty (excited, loud): Toh raat bhar padhai?
+Arjun (dry): [sfx: rimshot] Woh pressure nahi, planning ki kami hai.
+Arjun: Kal: group discussion. Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon.
 
 --- description
-First week at new job tips for freshers | First job tips | How to impress manager in first week
-Interview prep 🚀
-Pehle hafte samajhne pe dhyan do:
-1. Manager se poocho: pehle 3 mahine mein achha kaam kaisa dikhega
-2. Sab note karo: tool, log, process (ek sawaal do baar nahi)
-3. Har Friday manager ko 3 line: kya kiya, kya seekha, kahan atke
-Sawaal poocho, par pehle 15 minute khud try karke.
+Can you handle pressure interview answer for freshers | HR interview question | Interview comedy
+"Exam se ek raat pehle padha" pressure handle karna nahi hai.
+Ek waqt batao jab kaam zyada tha aur time kam: tumne pehle kya chuna, aur baaki kab kiya.
 
-Kal: group discussion ke 3 rule. 🎯
+Kal: group discussion ka roast.
 Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#firstjob #corporatetips #fresherjobs #careeradvice #newjob
+#workpressure #hrinterview #fresherjobs #interviewcomedy #interviewtips

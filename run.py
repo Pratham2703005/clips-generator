@@ -177,10 +177,16 @@ def parse_script(path: Path, chars: dict) -> dict:
         j = re.search(r"\[job:\s*(\d+)\s*\]", text)  # a series script's job line: card overlay + the job's own page
         if j:
             job_ref, text = int(j.group(1)), (text[:j.start()] + text[j.end():]).strip()
+        # "[sfx: scratch]": a sound effect on this line (composer [audio.sfx] names; [audio.at] says start or end).
+        # 2026-12-05: a record scratch on the head fake, a rimshot after the last punch (story loop).
+        x = re.search(r"\[sfx:\s*([\w-]+)\s*\]", text)
+        sfx = None
+        if x:
+            sfx, text = x.group(1).lower(), (text[:x.start()] + text[x.end():]).strip()
         tags = [x.strip() for x in (m.group(3) or "").split(",") if x.strip()]
         delivery = ", ".join(x for x in tags if x.lower() not in ("shocked", "normal"))
         lines.append({"speaker": cid, "text": text, "expression": "shocked" if any(x.lower() == "shocked" for x in tags) else "normal",
-                      "delivery": delivery, "show": show, "job_ref": job_ref})
+                      "delivery": delivery, "show": show, "job_ref": job_ref, **({"sfx": sfx} if sfx else {})})
     if problems:
         sys.exit("the script has problems:\n  " + "\n  ".join(problems))
     if len({ln["speaker"] for ln in lines}) < 1:

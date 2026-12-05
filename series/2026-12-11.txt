@@ -1,41 +1,34 @@
-# "Interview prep" (standalone episodes, written 2026-11-10 with the ig-reel skill): one interview step per reel, a
-# searchable title, no "Din N" and no story to follow. Why: the general interview reels held best (Tell me about yourself
-# 3.1k views, Jab answer na aaye 2.0k, Apply early 2.4k) while Din 1 / Din 2 got 271 / 505.
-# Opening: a Hinglish scene that names the topic (the user: the reel that held best scored 79 on hookscore, a 93 did
-# worse). The English stake line is the trial_hook, so a trial reel tests the other kind of opening.
-# Ep 27/30 - value episode (no promotion). Length test: short (short ~25-30 s, long ~35 s; alternating, to compare in the reports).
-# 2026-11-20: dialogue rewritten as a conversation (playbook rule: the teacher reacts, the example is the learner's own story).
-title: Interview prep | 2 offers mein se kaunsa?
-cast: malhotra, riya
+# Roast week 2 (9-15 Dec 2026), written 5 Dec on the story loop (roasts only). Replaces "2 offers mein se kaunsa?"
+# (git history). Stakes: sales round. Head fake: Riya lists the pen's features, Verma uses a pencil. Re-hook: ask before
+# you sell. Payoff: the pen is sold, the job is "kal batata hoon". Verma + Riya.
+title: Interview Roast #9 | Sell me this pen
+cast: verma, riya
 jobs: india-freshers, 0
 funnel: top
-hook: 2 OFFERS? SIRF CTC MAT DEKHO
-trial_hook: Never choose between two offers only by CTC.
-trial_card: CTC SE ZYADA DEKHO
-yt_last: Subscribe karo. CTC zero, value poori.
-Riya: Do offer aaye! Ek mein do lakh zyada. Wahi le rahi hoon.
-Malhotra: In-hand dekha? Bond? Location?
-Riya: Hmm. Zyada wale mein bond hai.
-Malhotra: Aur pehle saal kya seekhogi? Manager kaun hai? Team freshers ko sikhati hai?
-Riya: Ye toh offer letter mein likha hi nahi.
-Malhotra: Offer letter mein wahi hota hai jo wo dikhana chahte hain.
-Malhotra: HR se poocho, aur wahan ke kisi junior se ek call.
-Riya: Theek hai, pehle junior ko call karti hoon.
-Malhotra: Sirf CTC nahi. Pehli job seekhne ke liye hai. Kal doosre shehar ki job.
-Malhotra: Follow karke JOBS comment karo, channel ka link DM mein bhejti hoon. Is offer ka CTC zero hai, value poori.
+hook: SELL ME THIS PEN
+trial_hook: "Sell me this pen" is not about the pen. Most freshers start with its features.
+trial_card: PEN NAHI, ZAROORAT
+threads: "Sell me this pen" pe tumhari pehli line kya hogi?
+yt_last: Subscribe karo. Ye free hai, bechna nahi padega.
+Verma (strict): Sales round. Riya, sell me this pen.
+Riya (confident, fast): Sir, ye pen bahut smooth hai, blue ink, sasta, aur lamba chalta hai!
+Verma (deadpan): [sfx: scratch] Main pencil use karta hoon.
+Riya (shocked): Toh pen diya kyun?!
+Verma (dry): Dekhne ke liye ki tum bechti ho ya poochti ho. Ek mauka.
+Riya (nervous, quick): Sir... aakhri baar kab likhna tha, aur pen nahi mila?
+Verma (interested): ...Kal. Bank ka form.
+Riya (bright, cheeky): Toh ye jeb mein rakhiye. Agle form pe kisi se maangna nahi padega.
+Verma (slow): ...Bik gaya. Pehle zaroorat, phir pen.
+Riya (cheeky): Toh job pakki?
+Verma (dry, smiling): [sfx: rimshot] Pen pakka. Job ka kal batata hoon.
+Verma: Kal: internship mein kya kiya. Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon.
 
 --- description
-How to choose between two job offers | First job offer comparison for freshers | CTC vs in hand
-Interview prep ⚖️
-Sirf CTC mat dekho:
-1. In-hand kitna
-2. Bond hai?
-3. Location
-4. Pehle saal kya seekhoge
-5. Manager kaun, team freshers ko kaise sikhati hai
-HR se poocho, aur wahan ke kisi junior se ek call karo.
+Sell me this pen best answer | Sales interview for freshers | Interview comedy
+Pen ki khoobiyan mat gino. Pehle poocho: kab zaroorat padi thi?
+Phir wahi zaroorat pen se jodo. Pehle zaroorat, phir pen.
 
-Kal: doosre shehar ki job, pehle ye math.
+Kal: "Internship mein kya kiya?" ka roast.
 Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#joboffer #offerletter #fresherjobs #careeradvice #ctc
+#sellmethispen #salesinterview #fresherjobs #interviewcomedy #interviewtips

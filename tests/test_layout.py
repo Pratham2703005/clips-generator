@@ -107,3 +107,22 @@ def test_series_steps_match_the_spoken_count():
         said = [cp.STEP.search(ln) for ln in lines]
         nums = [cp.STEP_WORDS.get(m.group(1).lower()) or int(m.group(1)) for m in said if m]
         assert nums == list(range(1, len(ep["steps"]) + 1)), f"{path.name}: steps: has {len(ep['steps'])}, the dialogue counts {nums}"
+
+
+def test_script_sfx_cues_replace_whoosh_and_shock(tmp_path):
+    # 2026-12-05: "[sfx: scratch]" plays just before its line (instead of that turn's whoosh), "[sfx: rimshot]" right
+    # after its line; a line with its own cue gets no shock sound.
+    for name in ("whoosh", "shock", "scratch", "rimshot"):
+        (tmp_path / f"{name}.mp3").write_bytes(b"x")
+    cfg = {"audio": {"sfx_dir": ".", "music_dir": "no-music", "sfx": {n: f"{n}.mp3" for n in ("whoosh", "shock", "scratch", "rimshot")},
+                     "at": {"scratch": "start", "rimshot": "end"}, "shock_gap": 0}}
+    turns = [{"in": 0.0, "lines": [{"index": 0, "start": 0.0, "end": 2.0}]},
+             {"in": 2.2, "lines": [{"index": 1, "start": 2.3, "end": 4.0, "expression": "shocked"}]},
+             {"in": 4.2, "lines": [{"index": 2, "start": 4.3, "end": 6.0}]},
+             {"in": 6.2, "lines": [{"index": 3, "start": 6.3, "end": 8.0, "expression": "shocked"}]}]
+    script = {"lines": [{}, {"sfx": "scratch"}, {}, {"sfx": "rimshot"}]}
+    got = sorted((f.stem, round(t, 2)) for f, t, _ in cp.sound_inputs(cfg, tmp_path, turns, [], 8.0, print, script))
+    assert got == [("rimshot", 8.05), ("scratch", 2.15), ("whoosh", 4.2), ("whoosh", 6.2)]
+    # no script: the old sounds
+    old = sorted((f.stem, round(t, 2)) for f, t, _ in cp.sound_inputs(cfg, tmp_path, turns, [], 8.0, print))
+    assert old == [("shock", 2.3), ("shock", 6.3), ("whoosh", 2.2), ("whoosh", 4.2), ("whoosh", 6.2)]

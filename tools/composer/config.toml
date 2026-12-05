@@ -160,6 +160,11 @@ whoosh = "whoosh.mp3"
 pop = "pop.mp3"
 stamp = "stamp.mp3"
 shock = "shock.mp3"
+# Script cues ("[sfx: scratch]" on a line, 2026-12-05, story loop): Freesound CC0 via the Openverse API, no credit
+# needed. scratch = "Record Scratch #2" by musicvision31 (freesound.org/s/431773, trimmed to 1.15 s), for the head fake;
+# rimshot = "Snare Joke Effect" by Terry93D (freesound.org/s/333992), after the last punch.
+scratch = "scratch.mp3"
+rimshot = "rimshot.mp3"
 
 # Per-sound level in dB (sfx_gain_db otherwise). The whoosh plays on every turn, so it sits low.
 [audio.gain]
@@ -167,6 +172,13 @@ whoosh = -16
 pop = -10
 stamp = -4
 shock = -10
+scratch = -12
+rimshot = -12
+
+# Where a script cue plays: "start" (just before the line, replacing that turn's whoosh) or "end" (right after it).
+[audio.at]
+scratch = "start"
+rimshot = "end"
 
 # Per pack. images: map an expression to another image of the pack. no_flip: images with baked-in text that must never
 # be mirrored. (Mouth flap was tried and dropped: the open/closed switching looked bad, 2026-10-29.)

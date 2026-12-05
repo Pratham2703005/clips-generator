@@ -1,39 +1,35 @@
-# "Interview prep" (standalone episodes, written 2026-11-10 with the ig-reel skill): one interview step per reel, a
-# searchable title, no "Din N" and no story to follow. Why: the general interview reels held best (Tell me about yourself
-# 3.1k views, Jab answer na aaye 2.0k, Apply early 2.4k) while Din 1 / Din 2 got 271 / 505.
-# Opening: a Hinglish scene that names the topic (the user: the reel that held best scored 79 on hookscore, a 93 did
-# worse). The English stake line is the trial_hook, so a trial reel tests the other kind of opening.
-# Ep 25/30 - value episode (no promotion). Length test: short (short ~25-30 s, long ~35 s; alternating, to compare in the reports).
-# 2026-11-20: dialogue rewritten as a conversation (playbook rule: the teacher reacts, the example is the learner's own story).
-title: Interview prep | Final round ke baad ghost
-cast: malhotra, riya
+# Roast week 2 (9-15 Dec 2026), written 5 Dec on the story loop (the user: "next week ki reels bhi recreate krdo",
+# roasts only). Replaces "Final round ke baad ghost" (git history).
+# Stakes: prove the resume's "Advanced Excel" now. Head fake: last week's "expert" opened the calculator. Re-hook: say
+# only what you really know. Payoff: VLOOKUP tomorrow. Verma + Bunty: every Bunty line high-energy (voice check).
+title: Interview Roast #7 | Resume pe Advanced Excel
+cast: verma, bunty
 jobs: india-freshers, 0
-funnel: middle
-hook: FINAL KE BAAD GHOST? DAY 5
-trial_hook: Don't wait forever after a final round. Mail on day five.
-trial_card: GHOSTED? DAY 5 MAIL
-yt_last: Subscribe karo. Hum ghost nahi karte.
-Riya: Ma'am, final round ko ek hafta ho gaya. Koi reply nahi. Bas wait kar rahi hoon.
-Malhotra: Wait nahi. Paanchve working din ek mail. Teen line.
-Riya: Likh doon, sir, zinda ho?
-Malhotra: Lagbhag. Bas politely. Pehle dhanyavaad, phir update ka sawaal.
-Riya: Final round ke liye dhanyavaad. Koi update hai? Main abhi bhi interested hoon.
-Malhotra: Perfect. Reply na aaye, toh ek hafte baad ek aur. Uske baad bas.
-Riya: Aur tab tak?
-Malhotra: Apply karna mat roko. Ek company ke liye sab pause nahi.
-Malhotra: Ghost ho, toh day five. Kal background verification.
-Malhotra: Follow karke JOBS comment karo, channel ka link DM mein bhejti hoon. Main ghost nahi karti.
+funnel: top
+hook: 'ADVANCED EXCEL' LIKHA HAI?
+trial_hook: You wrote "Advanced Excel" on your resume. Now the interviewer says: show me.
+trial_card: RESUME = TEST
+threads: Resume pe aisi kaunsi skill likhi hai jo interview mein dikha nahi paoge? Sach bolo.
+yt_last: Subscribe karo. Ye skill sach hai.
+Verma (strict): Resume pe Advanced Excel likha hai. Karke dikhao, Bunty.
+Bunty (confident, loud): Haan sir! Excel mein main expert hoon!
+Verma (dry): VLOOKUP lagao.
+Bunty (panicking, high): Sir... woh... Ctrl C, Ctrl V chalega?
+Verma (deadpan): [sfx: scratch] Pichhle hafte ek "expert" ne calculator khola tha.
+Bunty (shocked): Sir, main bhi?!
+Verma (dry): Ek mauka. Jo sach mein aata hai, wahi bolo.
+Bunty (nervous, quick, high): Sum, average, if aata hai. Maine class ki attendance sheet banayi thi!
+Verma (slow): ...Ab sach hai. Jo likho, woh dikha sako.
+Bunty (excited, loud): Toh VLOOKUP nahi poochoge?
+Verma (dry): [sfx: rimshot] Poochunga. Kal tak seekh ke aana.
+Verma: Kal: humein hi kyun join karna hai. Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon.
 
 --- description
-No response after final interview | Follow up email after final round | Interview result waiting
-Interview prep ⏳
-Final round ke baad reply nahi aaya?
-Day 5 (working day): 3 line ka mail: dhanyavaad, update?, abhi bhi interested
-1 hafte baad: ek aur
-Uske baad: bas
-Aur tab tak apply karna mat roko.
+Resume mein skills kaise likhein | Fresher resume tips | Interview comedy
+Jo skill resume pe likhi hai, interview mein wahi test hoti hai.
+"Advanced" tab likho jab karke dikha sako. Jo aata hai, sach likho.
 
-Kal: background verification mein kya check hota hai.
+Kal: "Why do you want to join us?" ka roast.
 Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#interviewresult #followupemail #fresherjobs #jobsearchtips #hrinterview
+#resumetips #fresherjobs #interviewcomedy #excel #hrinterview

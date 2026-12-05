@@ -461,7 +461,21 @@ def make_overlay(script: dict, timeline: dict, cfg: dict, busy: list[tuple[float
     return "\n".join(head + events + [""]), cues
 
 
-def sound_inputs(cfg: dict, base: Path, turns: list[dict], cues: list[tuple[str, float]], total: float, log) -> list[tuple[Path, float, float]]:
+def script_cues(script: dict | None, turns: list[dict], at: dict) -> dict[int, tuple[str, float]]:
+    """{timeline line index: (sfx name, time)} for the script's own "[sfx: name]" lines: "start" plays just before the
+    line, "end" right after it."""
+    by_index = {i: ln.get("sfx") for i, ln in enumerate((script or {}).get("lines", [])) if ln.get("sfx")}
+    out = {}
+    for t in turns:
+        for ln in t["lines"]:
+            name = by_index.get(ln.get("index"))
+            if name:
+                out[ln["index"]] = (name, ln["end"] + 0.05 if at.get(name, "start") == "end" else max(0.0, ln["start"] - 0.15))
+    return out
+
+
+def sound_inputs(cfg: dict, base: Path, turns: list[dict], cues: list[tuple[str, float]], total: float, log,
+                 script: dict | None = None) -> list[tuple[Path, float, float]]:
     """(file, start time, gain dB) for every sound effect and the music bed whose file exists. Missing files are skipped."""
     a = cfg.get("audio", {})
     sfx_dir = (base / a.get("sfx_dir", "")).resolve()
@@ -473,14 +487,21 @@ def sound_inputs(cfg: dict, base: Path, turns: list[dict], cues: list[tuple[str,
             out.append((f, max(0.0, t), a.get("gain", {}).get(name, a.get("sfx_gain_db", -6))))
         else:
             missing.add(name)
+    own = script_cues(script, turns, a.get("at", {}))
     for t in turns[1:]:
-        add("whoosh", t["in"])
+        first = own.get(t["lines"][0].get("index")) if t["lines"] else None
+        if not (first and a.get("at", {}).get(first[0], "start") == "start"):  # a script cue replaces this whoosh
+            add("whoosh", t["in"])
     for name, t in cues:
+        add(name, t)
+    for name, t in own.values():
         add(name, t)
     last = -1e9
     shocks = 0
     for t in turns:
         for ln in t["lines"]:
+            if ln.get("index") in own:  # one sound per line: the script's own cue wins
+                continue
             if ln.get("expression") == "shocked" and shocks < a.get("shock_max", 2) and ln["start"] - last >= a.get("shock_gap", 8):
                 add("shock", ln["start"])
                 last, shocks = ln["start"], shocks + 1
@@ -677,7 +698,7 @@ def main() -> None:
             text, cues = make_overlay(script, timeline, cfg, [(p["start"] - 0.1, p["end"] + 0.1) for p in panels])
             (folder / "overlay.ass").write_text(text, encoding="utf-8")
             overlay_ass = "overlay.ass"
-        sounds = sound_inputs(cfg, base, turns, cues, total, log)
+        sounds = sound_inputs(cfg, base, turns, cues, total, log, script)
         if panels:
             log(f"  {len(panels)} screenshot panel(s) from visuals.json")
         try:
