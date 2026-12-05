@@ -1,17 +1,21 @@
 """
 linkedin-publisher: the day's post on the LinkedIn Page "Isha - Job Shorts" (user, 2026-11-23), through a Make.com scenario.
 
-    python tools/linkedin-publisher/publish.py --folder content/<date> [--dry-run]
+    python tools/linkedin-publisher/publish.py --folder content/<date> [--as text|image|video] [--dry-run]
 
-No video (Make's free plan takes files up to 5 MB, a reel is ~20 MB): the reel's cover frame as the image, and a text
-post the user chose:
-  - the reel's lesson: the description's tips block (the lines after the search line and the short label, up to the
-    first blank line; the same block the Instagram DM Worker sends)
-  - the YouTube Short's link (posted.json, so this step runs after YouTube)
-  - the day's first `jobs` jobs (daily-jobs.json from the Telegram jobs step, else the reel's own in brief.json)
-  - "Aaj ki aur jobs" + the Telegram channel, and the description's first `hashtags` hashtags
-It POSTs {text, image_base64, image_name, day, title} to the webhook in MAKE_LINKEDIN_POST_WEBHOOK; the scenario
-answers with {"post_id": "urn:li:share:..."} (any JSON with an id). Writes linkedin_post_id / linkedin_url /
+Only the day's jobs (user, 2026-12-05: "only post daily 5 jobs, no content regarding video or image"): the first
+`jobs` jobs (daily-jobs.json from the Telegram jobs step, else the reel's own in brief.json) and "Aaj ki aur jobs" + the
+Telegram channel. No reel text, no video link, so it posts even on a day the reel fails.
+
+What goes with the text is `post_as` in config.toml (or --as), one Make scenario for all three (user, 2026-12-05:
+"flexible ... image, reel or only text"):
+- text: the text alone (the default now);
+- image: the reel's cover frame as a JPEG;
+- video: reel.mp4, when it is under `max_file_mb` (Make's free plan takes files up to 5 MB; a reel is ~20 MB).
+A missing or too-big file falls back a step (video -> image -> text) and says so. It POSTs
+{kind, text, day, title, file_base64, file_name, file_mime} to the webhook in MAKE_LINKEDIN_POST_WEBHOOK; the
+scenario's router picks the LinkedIn module by `kind` and answers with {"post_id": "urn:li:share:..."} (any JSON with
+an id). Writes linkedin_post_id / linkedin_url /
 linkedin_posted_at into posted.json and skips when they are already there. No webhook set: says so and exits 0
 (the report shows the post as skipped). The webhook URL is a secret: it is never printed.
 """
@@ -58,25 +62,6 @@ def read_json(path: Path) -> dict | list:
 SKIP = re.compile(r"link in bio|\bcomment karo\b|\bDM mein\b|^#|^kal\b|^job in this episode|^- .+ at .+|^\s*apply:", re.I)
 
 
-def tips_block(desc: str) -> list[str]:
-    """The lesson: the lines after the search line and the short label, up to the first blank line."""
-    lines = desc.splitlines()
-    if len(lines) < 3:
-        return []
-    out = []
-    for line in lines[2:]:
-        if not line.strip():
-            break
-        if not SKIP.search(line.strip()):
-            out.append(line.rstrip())
-    return out[:12]
-
-
-def hashtags(desc: str, n: int) -> list[str]:
-    tags = re.findall(r"(?<!\w)#\w+", "\n".join(l for l in desc.splitlines() if l.strip().startswith("#")))
-    return tags[:n]
-
-
 def day_jobs(folder: Path, n: int) -> list[dict]:
     jobs = read_json(folder / "daily-jobs.json")
     if not isinstance(jobs, list) or not jobs:
@@ -85,13 +70,9 @@ def day_jobs(folder: Path, n: int) -> list[dict]:
     return [j for j in jobs if j.get("title") and j.get("company") and j.get("apply_url")][:n]
 
 
-def build_text(desc: str, youtube_url: str, jobs: list[dict], cfg: dict) -> str:
+def build_text(jobs: list[dict], cfg: dict) -> str:
+    """Only the day's jobs (user, 2026-12-05: "only post daily 5 jobs, no content regarding video or image")."""
     parts = []
-    tips = tips_block(desc)
-    if tips:
-        parts.append("\n".join(tips))
-    if youtube_url:
-        parts.append(f"▶️ 30 second ki video: {youtube_url}")
     if jobs:
         rows = [f"Aaj ki {len(jobs)} fresher jobs (company career page se):"]
         for j in jobs:
@@ -99,9 +80,6 @@ def build_text(desc: str, youtube_url: str, jobs: list[dict], cfg: dict) -> str:
             rows.append(f"• {j['title']} at {j['company']}{where}: {j['apply_url']}")
         parts.append("\n".join(rows))
     parts.append(f"Aaj ki aur jobs: {cfg['telegram_url']}")
-    tags = hashtags(desc, cfg.get("hashtags", 3))
-    if tags:
-        parts.append(" ".join(tags))
     text = "\n\n".join(parts)
     return text if len(text) <= cfg["text_max"] else text[: cfg["text_max"] - 1].rsplit("\n", 1)[0]
 
@@ -118,6 +96,9 @@ def little_text(text: str) -> str:
     return "".join(out)
 
 
+KINDS = ("text", "image", "video")
+
+
 def cover_image(video: Path, seconds: float, width: int, out: Path) -> Path | None:
     """The reel's cover frame as a JPEG (~200 kB); None without ffmpeg or a reel."""
     if not shutil.which("ffmpeg") or not video.is_file():
@@ -125,6 +106,25 @@ def cover_image(video: Path, seconds: float, width: int, out: Path) -> Path | No
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(seconds), "-i", str(video), "-frames:v", "1",
                         "-vf", f"scale={width}:-2", "-q:v", "3", str(out)], capture_output=True)
     return out if r.returncode == 0 and out.is_file() else None
+
+
+def attachment(folder: Path, kind: str, cfg: dict, tmp: Path) -> tuple[str, Path | None, str]:
+    """(kind actually used, file or None, mime). Falls back video -> image -> text when a file is missing or too big."""
+    limit = cfg.get("max_file_mb", 5) * 1024 * 1024
+    reel = folder / "reel.mp4"
+    if kind == "video":
+        if reel.is_file() and reel.stat().st_size <= limit:
+            return "video", reel, "video/mp4"
+        why = "no reel.mp4" if not reel.is_file() else f"reel.mp4 is {reel.stat().st_size / 1048576:.1f} MB (limit {cfg.get('max_file_mb', 5)} MB)"
+        print(f"video: {why}, posting the cover image instead")
+        kind = "image"
+    if kind == "image":
+        seconds = (read_json(folder / "compose.json") or {}).get("cover_seconds", cfg.get("cover_seconds", 0.3))
+        img = cover_image(reel, seconds, cfg.get("image_width", 1080), tmp / f"{folder.name}.jpg")
+        if img and img.stat().st_size <= limit:
+            return "image", img, "image/jpeg"
+        print("image: no cover frame (no reel.mp4 or ffmpeg), posting the text alone")
+    return "text", None, ""
 
 
 def post(webhook: str, payload: dict, timeout: int, api_key: str = "") -> dict:
@@ -156,6 +156,7 @@ def post_id(answer: dict) -> str:
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--folder", type=Path, required=True, help="the reel's folder (description.txt, posted.json, reel.mp4)")
+    p.add_argument("--as", dest="kind", choices=KINDS, help="text, image (cover frame) or video (reel); default: post_as")
     p.add_argument("--dry-run", action="store_true", help="show the post's text; send nothing")
     p.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     a = p.parse_args()
@@ -167,24 +168,27 @@ def main() -> None:
     if record.get("linkedin_post_id"):
         print(f"already on LinkedIn: {record.get('linkedin_url') or record['linkedin_post_id']}")
         return
-    desc = (folder / "description.txt").read_text(encoding="utf-8") if (folder / "description.txt").is_file() else \
-        (read_json(folder / "script.json") or {}).get("caption", "")
-    text = build_text(desc, record.get("youtube_url", ""), day_jobs(folder, cfg["jobs"]), cfg)
-    title = (read_json(folder / "script.json") or {}).get("title", "")
-    if a.dry_run:
-        print("---\n" + text + "\n---\n(dry run: nothing sent)")
-        return
+    jobs = day_jobs(folder, cfg["jobs"])
+    if not jobs:
+        sys.exit("no jobs for today (daily-jobs.json / brief.json): LinkedIn not posted")
+    text = build_text(jobs, cfg)
+    kind = a.kind or cfg.get("post_as", "text")
+    if kind not in KINDS:
+        sys.exit(f"post_as must be one of {', '.join(KINDS)}, not {kind!r}")
     webhook = os.environ.get(cfg["webhook_env"], "").strip()
-    if not webhook:
+    if not webhook and not a.dry_run:
         print(f"{cfg['webhook_env']} is not set: LinkedIn skipped")
         return
-    seconds = (read_json(folder / "compose.json") or {}).get("cover_seconds", cfg["cover_seconds"])
     with tempfile.TemporaryDirectory() as tmp:
-        img = cover_image(folder / "reel.mp4", seconds, cfg["image_width"], Path(tmp) / f"{folder.name}.jpg")
-        payload = {"text": little_text(text), "day": folder.name, "title": title,
-                   "image_base64": base64.b64encode(img.read_bytes()).decode() if img else "",
-                   "image_name": img.name if img else ""}
-        answer = post(webhook, payload, cfg["timeout"], os.environ.get(cfg.get("api_key_env", ""), "").strip())
+        kind, file, mime = attachment(folder, kind, cfg, Path(tmp))
+        if a.dry_run:
+            extra = f"{kind}: {file.name} ({file.stat().st_size / 1024:.0f} kB)" if file else "text only"
+            print("---\n" + text + "\n---\n" + extra + "\n(dry run: nothing sent)")
+            return
+        payload = {"kind": kind, "text": little_text(text), "day": folder.name, "title": f"Fresher jobs {folder.name}",
+                   "file_base64": base64.b64encode(file.read_bytes()).decode() if file else "",
+                   "file_name": file.name if file else "", "file_mime": mime}
+    answer = post(webhook, payload, cfg["timeout"], os.environ.get(cfg.get("api_key_env", ""), "").strip())
     pid = post_id(answer)
     if not pid:
         sys.exit(f"Make answered without a post id: {json.dumps(answer)[:300]}")

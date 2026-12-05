@@ -1,39 +1,38 @@
-# Roast week (2-8 Dec 2026, EXPERIMENTS.md), roast #3: "Why should we hire you" (one of the niche's biggest interview
-# Shorts: Apna College's got 4.4M). Bunty lists adjectives, Verma Sir has heard them all day, then Bunty tells one thing
-# he actually built. No invented numbers: Bunty's story has none, so Verma doesn't ask for one.
-# Verma (~123 Hz) + Bunty (~168 Hz): 5 semitones apart (used together before). Written for the ear. Value episode.
-# The old 5 Dec episode (Interview ke pehle 30 second) moved to 25 Dec.
+# Roast week (2-8 Dec 2026, EXPERIMENTS.md), roast #3: "Why should we hire you". Rewritten 5 Dec on the story loop
+# (the user: "roast wali hi better thi"): stakes in line 1 (last seat), big question (does Bunty get it?), head fake
+# (the first two candidates said the same and went home), re-hook (one more chance, no adjectives), payoff at the end.
+# Verma (~123 Hz) + Bunty (~168 Hz): every Bunty line has a high-energy cue (calm Bunty lines came out ~125 Hz and
+# failed the voice check on the first 5 Dec runs). No invented numbers.
 title: Interview Roast #3 | Why should we hire you?
 cast: verma, bunty
 jobs: india-freshers, 0
 funnel: top
-hook: 'HARDWORKING HOON' = SKIP
-trial_hook: "I'm hardworking" is what every candidate says. Give proof instead.
-trial_card: 'HARDWORKING' = SKIP
+hook: 'HARDWORKING HOON' = BAHAR
+trial_hook: One seat left. He says "I'm hardworking". Two people already went home for that.
+trial_card: 'HARDWORKING' = OUT
 threads: "Why should we hire you" ka tumhara jawab kya hai? Ek line mein likho.
-yt_last: Subscribe karo. Hardworking channel hai.
-Verma (strict): Bunty. Why should we hire you?
-Bunty (confident, loud, one breath): Sir, main hardworking hoon, quick learner hoon, team player hoon!
-Verma (deadpan): Aaj ye teesri baar suna. Pehle do ko bhi nahi liya.
-Bunty (shocked): Teesri baar?
-Verma (dry): Aur teeno ne ek hi saans mein bola.
-Bunty (desperate): Sir, ChatGPT ne bhi yahi bola tha!
-Verma (dry): Isliye sab yahi bolte hain.
-Verma (calm, explaining): Ek cheez batao jo tumne khud banayi ya sudhaari.
-Bunty (thinking, slow): Haan... college fest ki website banayi thi.
-Verma (interested): Aur?
-Bunty (getting proud): Pehle log Google Form bharte the. Maine site pe registration aur payment jod diya.
-Verma (warm): Bas. Yahi bolo. Hardworking mat bolo, kaam dikhao.
-Bunty (relieved, fast): Matlab adjective nahi, kahani.
-Verma (amused): Haan. Hardworking woh kahani khud bol degi. Kal: CTC aur in-hand ka sach.
-Verma: Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon. Hire karne ki zaroorat nahi.
+yt_last: Subscribe karo. Adjective free channel.
+Verma (strict): Aakhri seat. Bunty, why should we hire you?
+Bunty (confident, loud, one breath): Sir, hardworking hoon, quick learner, team player!
+Verma (deadpan): Aaj teesri baar suna. Pehle do ghar gaye.
+Bunty (shocked): Sir, main bhi?!
+Verma (dry): Ek mauka. Khud kya banaya? Adjective bola, toh bahar.
+Bunty (nervous, quick, high): Sir, main bahut...
+Verma (warning): Soch ke.
+Bunty (nervous, fast, high): Maine fest ki website banayi! Form ki jagah registration aur payment online.
+Verma (interested): Kisne bola tha?
+Bunty (excited, fast, high): Kisi ne nahi sir! Line itni lambi thi, dekha nahi gaya.
+Verma (slow): ...Ye line "hardworking" se zyada bolti hai.
+Bunty (excited, loud): Toh seat meri?
+Verma (dry): Seat tumhari. Bas team player mat bolna. Kal: weakness ka roast.
+Verma: Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon.
 
 --- description
 Why should we hire you best answer for freshers | HR interview question | Interview tips
 "Hardworking, quick learner, team player" sab bolte hain.
-Ek cheez batao jo tumne khud banayi ya sudhaari. Kahani, adjective nahi.
+Adjective nahi, ek cheez batao jo tumne khud banayi. Woh kahani hardworking khud bol degi.
 
-Kal: CTC aur in-hand ka sach.
+Kal: weakness ka roast.
 Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
 #whyshouldwehireyou #hrinterview #fresherjobs #interviewcomedy #interviewtips

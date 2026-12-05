@@ -1,40 +1,36 @@
-# Roast week (2-8 Dec 2026, EXPERIMENTS.md), money reel: CTC vs in-hand (the niche's money Shorts run far above their
-# channels' median: Apna College's CTC reality 7.5M, warikoo's salary Shorts 4-8x). Facts kept general and true: CTC
-# often includes the employer's PF share, gratuity and variable pay, so the monthly in-hand is lower; ask HR for the
-# salary breakup. The only number is 6 LPA / 12 = 50k, which Bunty gets wrong on purpose. No tax figures.
-# Arjun + Bunty. Written for the ear. Value episode. The old 6 Dec episode (Aur koi offer hai?) moved to 26 Dec.
-title: Fresher money | 6 LPA matlab 50 hazaar mahina?
-cast: arjun, bunty
+# Roast week (2-8 Dec 2026, EXPERIMENTS.md), roast #4: "What is your weakness?". Written 5 Dec on the story loop (the
+# user: "roast wali hi better thi"; replaces the 6 Dec money reel "6 LPA matlab 50 hazaar mahina?", in git history).
+# Stakes: final round. Big question: does Riya survive the weakness question? Head fake: four "perfectionists" today,
+# none on time. Re-hook: tell the truth, but not one that kills the job. Payoff: the real weakness was the fake answer.
+# Arjun (manager, ~113 Hz) + Riya (~258 Hz). No invented numbers.
+title: Interview Roast #4 | What is your weakness?
+cast: arjun, riya
 jobs: india-freshers, 0
 funnel: top
-hook: 6 LPA = 50K MAHINA?
-trial_hook: Your CTC is not your salary. Ask for the breakup before you celebrate.
-trial_card: CTC ≠ IN-HAND
-threads: Pehla offer letter dekh ke sabse pehle kya socha tha?
-yt_last: Subscribe karo. Ye free hai, CTC mein nahi.
-Bunty (excited, shouting): Bhai, chhe LPA! Matlab pachaas hazaar mahina!
-Arjun (calm, amused): Breakup dekha?
-Bunty (proud, teasing): Breakup kyun? Abhi toh patch-up hua hai.
-Arjun (deadpan): Salary ka breakup, Bunty.
-Bunty (confused): Usmein kya hota hai?
-Arjun (calm, explaining): CTC mein aksar woh paisa bhi hota hai jo har mahine haath mein nahi aata.
-Arjun (calm, clear): Company wala PF, gratuity, aur variable bonus.
-Bunty (worried): Variable matlab?
-Arjun (dry): Matlab aaye toh aaye.
-Bunty (shocked): Toh pachaas hazaar nahi aayenge?
-Arjun (calm): Usse kam. Kitna, woh breakup batayega.
-Bunty (nervous): HR se poochun toh bura toh nahi lagega?
-Arjun (warm, reassuring): Bilkul nahi. Bolo: sir, salary breakup aur monthly in-hand bata denge?
-Bunty (polite, then grinning): Sir, salary breakup aur monthly in-hand bata denge? ...Party uske baad.
-Arjun (amused): CTC pe nahi, in-hand pe party. Kal: manager ka quick call.
-Arjun: Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon. Ye free hai, har mahina.
+hook: 'PERFECTIONIST HOON' = GALAT
+trial_hook: "I'm a perfectionist" is not a weakness. Interviewers hear it all day.
+trial_card: 'PERFECTIONIST' = FAKE
+threads: Interview mein apni weakness kya batate ho? Sach likho.
+yt_last: Subscribe karo. Ye weakness nahi hai.
+Arjun (strict): Final round, Riya. Apni ek weakness batao.
+Riya (sweet, confident): Sir, main perfectionist hoon. Kaam zyada karti hoon.
+Arjun (deadpan): Aaj chaar perfectionist aaye. Ek bhi time pe nahi aaya.
+Riya (shocked): Par sab yahi bolte hain!
+Arjun (dry): Isliye sab yahin rukte hain. Sach bolo, par jo kaam na roke.
+Riya (nervous, fast): Sir... main group mein bolne se darti thi.
+Arjun (interested): "Thi"?
+Riya (bright, proud): Haan sir. Ab har class presentation mein pehle haath uthati hoon.
+Arjun (slow): ...Ye hui weakness. Sach, aur uspe kaam.
+Riya (cheeky): Toh perfectionist wala hata doon?
+Arjun (amused): Hata do. Asli weakness wahi thi. Kal: "koi sawaal hai?" ka roast.
+Arjun: Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon.
 
 --- description
-CTC vs in-hand salary for freshers | 6 LPA in-hand kitna | Offer letter salary breakup
-CTC mein aksar PF ka company wala hissa, gratuity aur variable pay bhi gine jaate hain.
-Offer pe HR se poocho: "Salary breakup aur monthly in-hand bata denge?"
+What is your weakness best answer for freshers | HR interview question | Interview tips
+"Perfectionist hoon" weakness nahi hai, sab yahi bolte hain.
+Ek sach wali weakness batao jo kaam na roke, aur bolo uspe kya kar rahe ho.
 
-Kal: manager ka "quick call".
+Kal: "Koi sawaal hai?" ka roast.
 Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#ctc #inhandsalary #fresherjobs #offerletter #salary
+#whatisyourweakness #hrinterview #fresherjobs #interviewcomedy #interviewtips

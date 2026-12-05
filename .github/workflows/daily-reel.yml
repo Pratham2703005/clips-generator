@@ -104,7 +104,7 @@ on:
         type: boolean
         default: true
       linkedin:
-        description: "LinkedIn Page: text + cover image post (Short link, 2 jobs, Telegram link)"
+        description: "LinkedIn Page: the day's 5 jobs + Telegram link (text, image or video: post_as in config.toml)"
         type: boolean
         default: true
       save_history:
@@ -385,7 +385,7 @@ jobs:
       # 5 fresh jobs a day on the channel, whatever the reel is about (2026-11-18); the reel's own jobs go first
       - name: Post daily jobs to Telegram
         id: telegram_jobs
-        if: always() && steps.make.outcome == 'success' && (github.event_name == 'schedule' || inputs.telegram)
+        if: always() && (github.event_name == 'schedule' || inputs.telegram)
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -393,12 +393,13 @@ jobs:
         run: |
           folder="content/$DAY"
           [ -n "$NAME" ] && folder="content/custom/$NAME"
+          mkdir -p "$folder"  # the jobs go out even on a day the reel failed (2026-12-05)
           python tools/telegram-publisher/daily_jobs.py --folder "$folder"
-      # LinkedIn Page (2026-11-23): text + the cover frame through a Make.com scenario, after YouTube (the Short's link) and
-      # the daily jobs (its first 2 jobs). No webhook secret yet: the step says so and the report shows it skipped.
+      # LinkedIn Page: only the day's 5 jobs as a text post (user, 2026-12-05), from the daily jobs step, even when the
+      # reel failed. No webhook secret: the step says so and the report shows it skipped.
       - name: Post to LinkedIn
         id: linkedin
-        if: always() && steps.make.outcome == 'success' && (github.event_name == 'schedule' || inputs.linkedin)
+        if: always() && (github.event_name == 'schedule' || inputs.linkedin)
         continue-on-error: true
         env:
           MAKE_LINKEDIN_POST_WEBHOOK: ${{ secrets.MAKE_LINKEDIN_POST_WEBHOOK }}
@@ -410,7 +411,7 @@ jobs:
 
       # what went up where, for a later Post reel run of this reel (so it never posts the same thing twice)
       - name: Keep the post record
-        if: always() && steps.make.outcome == 'success'
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: posted-${{ env.DAY }}-run${{ github.run_number }}

@@ -17,20 +17,13 @@ JOBS = [{"title": "Data Analyst", "company": "Acme", "where": "Pune", "apply_url
         {"title": "Third", "company": "Gamma", "where": "Delhi", "apply_url": "https://example.com/3"}]
 
 
-def series_description(day: str) -> str:
-    return (ROOT / "series" / f"{day}.txt").read_text(encoding="utf-8").split("--- description", 1)[1].strip()
-
-
-def test_text_has_the_lesson_the_short_two_jobs_and_telegram():
-    text = li.build_text(series_description("2026-11-23"), "https://youtube.com/shorts/abc", JOBS[:2], CFG)
-    assert text.startswith("Low CGPA pe sorry mat bolo")
-    assert "1. Sach" in text and "Sample:" in text
-    assert "▶️ 30 second ki video: https://youtube.com/shorts/abc" in text
-    assert "• Data Analyst at Acme, Pune: https://example.com/1" in text and "Third" not in text
-    assert "Aaj ki aur jobs: https://t.me/fresherjobs_isha" in text
-    # Instagram-only lines stay out: the DM ask, the "Kal" line; three hashtags at the end
-    assert "comment karo" not in text and "Kal:" not in text
-    assert text.splitlines()[-1].count("#") == 3
+def test_text_is_only_the_jobs_and_telegram():
+    text = li.build_text(JOBS, CFG)
+    assert text.startswith("Aaj ki 3 fresher jobs (company career page se):")
+    assert "• Data Analyst at Acme, Pune: https://example.com/1" in text and "• Third at Gamma, Delhi" in text
+    assert text.endswith("Aaj ki aur jobs: https://t.me/fresherjobs_isha")
+    assert "youtube" not in text.lower() and "#" not in text  # no reel, no video link, no hashtags
+    assert CFG["jobs"] == 5
 
 
 def test_day_jobs_prefers_the_telegram_list(tmp_path):
@@ -60,7 +53,6 @@ def run_main(monkeypatch, folder, env: dict, answer: dict | None = None):
     for k, v in env.items():
         monkeypatch.setenv(k, v)
     monkeypatch.setattr(li.urllib.request, "urlopen", fake_urlopen)
-    monkeypatch.setattr(li, "cover_image", lambda *a, **k: None)
     monkeypatch.setattr(li, "load_env_files", lambda *a, **k: None)  # never the PC's real .env
     monkeypatch.setattr("sys.argv", ["publish.py", "--folder", str(folder)])
     li.main()
@@ -68,20 +60,38 @@ def run_main(monkeypatch, folder, env: dict, answer: dict | None = None):
 
 
 def test_posts_through_the_webhook_and_records_it(tmp_path, monkeypatch):
-    (tmp_path / "description.txt").write_text(series_description("2026-11-24"), encoding="utf-8")
-    (tmp_path / "posted.json").write_text(json.dumps({"youtube_url": "https://youtube.com/shorts/x"}), encoding="utf-8")
+    (tmp_path / "daily-jobs.json").write_text(json.dumps(JOBS), encoding="utf-8")
     sent = run_main(monkeypatch, tmp_path, {"MAKE_LINKEDIN_POST_WEBHOOK": "https://hook.example/abc"},
                     {"post_id": "urn:li:share:123"})
-    assert len(sent) == 1 and "Do rassi" in sent[0]["text"] and sent[0]["image_base64"] == ""
-    assert "\(" in sent[0]["text"] and "{hashtag|\#|puzzle}" in sent[0]["text"]
+    assert len(sent) == 1 and "Data Analyst at Acme" in sent[0]["text"] and "image_base64" not in sent[0]
+    assert r"\(company career page se\)" in sent[0]["text"]
     rec = json.loads((tmp_path / "posted.json").read_text(encoding="utf-8"))
     assert rec["linkedin_post_id"] == "urn:li:share:123"
     assert rec["linkedin_url"] == "https://www.linkedin.com/feed/update/urn:li:share:123/"
     assert run_main(monkeypatch, tmp_path, {"MAKE_LINKEDIN_POST_WEBHOOK": "https://hook.example/abc"}) == []  # once
 
 
+def test_kind_text_by_default(tmp_path, monkeypatch):
+    (tmp_path / "daily-jobs.json").write_text(json.dumps(JOBS), encoding="utf-8")
+    sent = run_main(monkeypatch, tmp_path, {"MAKE_LINKEDIN_POST_WEBHOOK": "https://hook.example/abc"}, {"id": "x"})
+    assert CFG["post_as"] == "text"
+    assert sent[0]["kind"] == "text" and sent[0]["file_base64"] == "" and sent[0]["file_name"] == ""
+
+
+def test_video_falls_back_when_too_big_or_missing(tmp_path, monkeypatch):
+    cfg = dict(CFG, max_file_mb=1)
+    monkeypatch.setattr(li, "cover_image", lambda video, s, w, out: (out.write_bytes(b"jpg"), out)[1] if video.is_file() else None)
+    assert li.attachment(tmp_path, "video", cfg, tmp_path)[0] == "text"  # no reel at all
+    (tmp_path / "reel.mp4").write_bytes(b"0" * (2 * 1024 * 1024))       # 2 MB > 1 MB
+    kind, file, mime = li.attachment(tmp_path, "video", cfg, tmp_path)
+    assert (kind, mime, file.suffix) == ("image", "image/jpeg", ".jpg")
+    (tmp_path / "reel.mp4").write_bytes(b"0" * 1000)                   # small enough
+    kind, file, mime = li.attachment(tmp_path, "video", cfg, tmp_path)
+    assert (kind, file.name, mime) == ("video", "reel.mp4", "video/mp4")
+
+
 def test_no_webhook_skips_quietly(tmp_path, monkeypatch, capsys):
-    (tmp_path / "description.txt").write_text(series_description("2026-11-24"), encoding="utf-8")
+    (tmp_path / "daily-jobs.json").write_text(json.dumps(JOBS), encoding="utf-8")
     assert run_main(monkeypatch, tmp_path, {}) == []
     assert "not set" in capsys.readouterr().out
     assert not (tmp_path / "posted.json").exists()

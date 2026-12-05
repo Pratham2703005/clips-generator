@@ -1,9 +1,9 @@
-# Roast week (2-8 Dec 2026, EXPERIMENTS.md), roast #4: "Tell me about yourself", the niche's biggest interview Short
-# (Apna College 25.9M) and our own best reel (3.1k). Riya recites her family details, Verma Sir asks if this is a job
-# interview or a rishta, then the three-part answer (abhi, banaya, kyun) on Riya's own story.
-# Verma + Riya (far apart in pitch). Written for the ear. Value episode (no promotion).
-# The old 8 Dec episode (HR ko 5 line ka email, a promo) moved to 28 Dec.
-title: Interview Roast #4 | Tell me about yourself
+# Roast week (2-8 Dec 2026, EXPERIMENTS.md), roast #6: "Tell me about yourself", the niche's biggest interview Short
+# (Apna College 25.9M) and our own best reel (3.1k). Rewritten 5 Dec on the story loop: stakes in line 1 (get the
+# first question wrong and it's over), head fake (job interview or rishta?), re-hook (three things), payoff and joke.
+# Verma + Riya (far apart in pitch). Value episode (no promotion). The old 8 Dec episode (HR ko 5 line ka email)
+# moved to 28 Dec earlier.
+title: Interview Roast #6 | Tell me about yourself
 cast: verma, riya
 jobs: india-freshers, 0
 funnel: top
@@ -12,25 +12,23 @@ trial_hook: "Tell me about yourself" is not your family introduction. Say three 
 trial_card: RESUME ≠ JAWAB
 threads: "Tell me about yourself" ki pehli line tum kya bolte ho?
 yt_last: Subscribe karo. Ye bhi resume mein nahi hai.
-Verma (strict): Riya. Tell me about yourself.
-Riya (fast, reciting): Sir, my name is Riya, from Lucknow, father bank manager, mother homemaker, hobbies...
-Verma (deadpan, interrupting): Ruko. Main job ka interview le raha hoon, ya rishta dekh raha hoon?
+Verma (strict): Riya, tell me about yourself. Galat gaya, toh bas.
+Riya (fast, reciting): Sir, my name is Riya, Lucknow se, papa bank manager, hobbies...
+Verma (deadpan, interrupting): Ruko. Job ka interview hai, ya rishta dekh rahe hain?
 Riya (embarrassed): Sir... sab yahi bolte hain.
-Verma (dry): Isliye sab yahin atak jaate hain.
-Riya (worried): Toh kya bolun?
-Verma (calm, explaining): Teen cheez. Abhi kya kar rahi ho. Kya banaya. Aur ye role kyun.
-Riya (thinking, slow): Abhi final year, B.Com. Banaya... college canteen ka Excel, roz ka hisaab.
+Verma (dry): Ek mauka. Teen cheez: abhi kya, kya banaya, ye role kyun.
+Riya (nervous, fast): Abhi final year B.Com. Maine canteen ka roz ka hisaab Excel pe banaya.
 Verma (interested): Aur ye role kyun?
-Riya (confident): Kyunki data analyst mein wahi kaam hai. Bas bada.
-Verma (pleasantly surprised): Ye hua. Abhi, banaya, kyun.
-Riya (relieved, teasing): Aur papa ki job, sir?
+Riya (confident): Data analyst mein wahi kaam hai. Bas bada.
+Verma (slow): ...Ye hua jawab. Abhi, banaya, kyun.
+Riya (cheeky): Aur papa ki job, sir?
 Verma (dry, smiling): Woh rishte wale interview mein. Kal: final round ke baad ghost.
-Verma: Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon. Yourself ke baare mein nahi.
+Verma: Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon.
 
 --- description
 Tell me about yourself best answer for freshers | Self introduction in interview | HR interview tips
 Family details nahi, teen cheez: abhi kya kar rahe ho, kya banaya, ye role kyun.
-Sample: "Abhi final year B.Com mein hoon. College canteen ka roz ka hisaab Excel mein banaya. Data analyst mein wahi kaam hai, bas bada."
+Sample: "Abhi final year B.Com mein hoon. Maine canteen ka roz ka hisaab Excel pe banaya. Data analyst mein wahi kaam hai, bas bada."
 
 Kal: final round ke baad HR ghost kare toh.
 Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
