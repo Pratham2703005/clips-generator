@@ -27,6 +27,15 @@ getting closer to what we need"):
                    no "people who came" table: those numbers were said twice)
 The two day-1 bar charts went too: the "Each reel" table has the same numbers.
 
+2026-12-06 (user: "16h old, day 1 in the next report" hid yesterday's shares/saves/watch; "goal last 7 days" and "each
+reel - day 1" meant nothing; every platform's posts wanted, and watch % / swiped-away graphs per platform):
+  Each post, last 7 per platform  Instagram reels, YouTube Shorts, Facebook reels, Threads posts, LinkedIn posts, each
+                   post's numbers as they are now (no day-1 wait); posts under 2 h old are in Tonight's posts instead
+  Last reel        % watched and % swiped away at the start, one bar per platform in its followers-chart color, and
+                   YouTube's retention curve (Instagram's skip rate is reels_skip_rate; YouTube's "swiped" is the
+                   views that were not engaged views; Facebook has no swipe number; Threads / LinkedIn are text)
+  This week vs last week  the old "Goals", in plain words; still day-1 numbers, so new and old reels compare fairly
+
 Like with like: a reel is judged by its views at ~24 h (snapshot nearest 24 h, 18-32 h after posting), never by
 totals of reels of different ages. Raw numbers, rates and interpretation are kept apart.
 """
@@ -234,16 +243,18 @@ def goals(rows: list[dict], history: list[dict], cur: dict, yt: dict, now: datet
     def yt_med(vs, key):
         return median(float(v[key]) for v in vs if v.get(key) is not None)
     out = [
-        ("ig_views_24h", "Instagram views per reel", "usual reel, day 1", median(r["v24"] for r in last), median(r["v24"] for r in before), "{:,.0f}"),
-        ("shares_per_1k", "Shares", "per 1,000 views, day 1", rate_24h(last, "shares"), rate_24h(before, "shares"), "{:.1f}"),
-        ("saves_per_1k", "Saves", "per 1,000 views, day 1", rate_24h(last, "saves"), rate_24h(before, "saves"), "{:.1f}"),
-        ("comments_per_1k", "Comments", "per 1,000 views, day 1", rate_24h(last, "comments"), rate_24h(before, "comments"), "{:.1f}"),
-        ("followers_per_1k", "New followers", "per 1,000 views", followers_per_1k(history, cur, week, now),
+        ("ig_views_24h", "Instagram views per reel", "a typical reel after 24 hours", median(r["v24"] for r in last),
+         median(r["v24"] for r in before), "{:,.0f}"),
+        ("shares_per_1k", "Instagram shares", "for every 1,000 views", rate_24h(last, "shares"), rate_24h(before, "shares"), "{:.1f}"),
+        ("saves_per_1k", "Instagram saves", "for every 1,000 views", rate_24h(last, "saves"), rate_24h(before, "saves"), "{:.1f}"),
+        ("comments_per_1k", "Instagram comments", "for every 1,000 views", rate_24h(last, "comments"),
+         rate_24h(before, "comments"), "{:.1f}"),
+        ("followers_per_1k", "Instagram new followers", "for every 1,000 views", followers_per_1k(history, cur, week, now),
          followers_per_1k(history, cur, prev, week), "{:.2f}"),
-        ("watch_s", "Watch time", "usual reel, seconds", median(r["watch_s"] for r in last if r["watch_s"]),
+        ("watch_s", "Instagram watch time", "a typical reel, seconds watched", median(r["watch_s"] for r in last if r["watch_s"]),
          median(r["watch_s"] for r in before if r["watch_s"]), "{:.1f} s"),
-        ("yt_views", "YouTube views per Short", "usual Short", yt_med(ytl, "viewCount"), yt_med(ytb, "viewCount"), "{:,.0f}"),
-        ("yt_percent", "YouTube % watched", "usual Short", yt_med(ytl, "avg_percent"), yt_med(ytb, "avg_percent"), "{:.0f}%"),
+        ("yt_views", "YouTube views per Short", "a typical Short", yt_med(ytl, "viewCount"), yt_med(ytb, "viewCount"), "{:,.0f}"),
+        ("yt_percent", "YouTube % watched", "a typical Short", yt_med(ytl, "avg_percent"), yt_med(ytb, "avg_percent"), "{:.0f}%"),
     ]
     return [{"key": k, "name": n, "how": h, "now": a, "prev": b, "fmt": f, "goal": (targets or {}).get(k)}
             for k, n, h, a, b, f in out]
@@ -557,6 +568,235 @@ def chart_followers(history: list[dict], cur: dict, days: int = 30, now: datetim
     return _png(plt_, fig)
 
 
+# ---------- each post, every platform (user, 2026-12-06: "jese insta ki each reel ke results h, vese hi saare
+# platforms ke each post ke results chahiye of last 7 posts/reels/shorts") ----------
+
+PLATFORM_COLOR = {name: color for name, _, _, color in FOLLOWER_LINES}
+
+
+def li_time(urn: str) -> datetime | None:
+    """When a LinkedIn post went up: the top bits of its share id are milliseconds since 1970 (id >> 22)."""
+    digits = re.sub(r"\D", "", urn or "")
+    if not digits:
+        return None
+    try:
+        return datetime.fromtimestamp((int(digits) >> 22) / 1000, timezone.utc)
+    except (OverflowError, OSError, ValueError):
+        return None
+
+
+def _num(v) -> float | None:
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def c_n(v) -> str:
+    n = _num(v)
+    return "–" if n is None else f"{int(n):,}"
+
+
+def c_s(seconds) -> str:
+    return "–" if seconds is None else f"{seconds:.0f} s"
+
+
+def c_p(percent) -> str:
+    n = _num(percent)
+    return "–" if n is None else f"{n:.0f}%"
+
+
+def _ts(p: dict, *keys: str) -> datetime | None:
+    if isinstance(p.get("ts"), datetime):
+        return p["ts"]
+    for k in keys:
+        t = _when(p.get(k))
+        if t:
+            return t
+    return None
+
+
+def post_tables(ig: dict, yt: dict, others: dict, now: datetime, series_dir: Path | None = None, n: int = 7,
+                min_age_h: float = 2) -> list[dict]:
+    """Per platform its last `n` posts, newest first, with each post's numbers as they are now:
+    [{"name", "cols", "rows": [{"when", "label", "url", "cells": [str, ...]}], "note"}]. Posts younger than `min_age_h`
+    are left out: tonight's, minutes old at the nightly report, are in "Tonight's posts" with their links. A platform
+    without posts gets no table. Numbers a platform does not give are "–", never a guess."""
+    cutoff = now - timedelta(hours=min_age_h)
+    out = []
+
+    def table(name, cols, items, note):
+        items = sorted((x for x in items if x["when"] and x["when"] <= cutoff), key=lambda x: x["when"], reverse=True)[:n]
+        if items:
+            out.append({"name": name, "cols": cols, "rows": items, "note": note})
+
+    rows = []
+    for m in ig.get("posts") or []:
+        if m.get("media_product_type") not in (None, "REELS") or not m.get("ts"):
+            continue
+        fmt_ = reel_format(m["ts"], series_dir)
+        w = _num(m.get("ig_reels_avg_watch_time"))
+        rows.append({"when": m["ts"], "label": fmt_ if fmt_ != "Other" else short_title(m.get("caption"), 24),
+                     "url": m.get("permalink", ""),
+                     "cells": [c_n(m.get("views")), c_n(m.get("like_count")), c_n(m.get("comments_count")), c_n(m.get("shares")),
+                               c_n(m.get("saved")), c_s(w / 1000 if w else None), c_p(m.get("reels_skip_rate"))]})
+    table("Instagram reels", ["Views", "Likes", "Comments", "Shares", "Saves", "Watch", "Swiped"], rows,
+          "Watch: average seconds watched. Swiped: % of plays swiped away in the first 3 seconds.")
+
+    rows = []
+    for v in yt.get("videos") or []:
+        if v.get("public_at"):  # scheduled, not public yet
+            continue
+        av, ev = _num(v.get("analytics_views")), _num((v.get("extra") or {}).get("engagedViews"))
+        rows.append({"when": _when(v.get("publishedAt") or v.get("published")), "label": short_title(v.get("title"), 24),
+                     "url": f"https://youtube.com/shorts/{v['id']}" if v.get("id") else "",
+                     "cells": [c_n(v.get("viewCount")), c_n(v.get("likeCount")), c_n(v.get("commentCount")),
+                               c_p(v.get("avg_percent")), c_p(ev / av * 100 if av and ev is not None else None)]})
+    table("YouTube Shorts", ["Views", "Likes", "Comments", "Watched", "Stayed"], rows,
+          "Watched: average % of the Short seen. Stayed: % of views that kept watching (YouTube's engaged views); "
+          "the rest swiped away. YouTube adds these two 2-3 days late.")
+
+    rows = []
+    for r in (others.get("fb") or {}).get("posts") or []:
+        avg = _num(r.get("avg_ms"))
+        rows.append({"when": _ts(r, "created_time"), "label": short_title(r.get("description"), 24),
+                     "url": r.get("permalink_url", ""),
+                     "cells": [c_n(r.get("plays")), c_n(r.get("likes")), c_n(r.get("comments")), c_n(r.get("shares")),
+                               c_s(avg / 1000 if avg else None)]})
+    table("Facebook reels", ["Plays", "Likes", "Comments", "Shares", "Watch"], rows,
+          "Watch: average seconds watched. Facebook gives no swiped-away number.")
+
+    rows = []
+    for m in (others.get("th") or {}).get("posts") or []:
+        rows.append({"when": _ts(m, "timestamp"), "label": short_title(m.get("text"), 24), "url": m.get("permalink", ""),
+                     "cells": [c_n(m.get("views")), c_n(m.get("likes")), c_n(m.get("replies")), c_n(m.get("reposts")),
+                               c_n(m.get("shares"))]})
+    table("Threads posts", ["Views", "Likes", "Replies", "Reposts", "Shares"], rows,
+          "Text posts (a list of jobs since 6 Dec), so no watch numbers.")
+
+    li = others.get("li") or {}
+    rows = []
+    for u in li.get("post_ids") or []:
+        if not li.get("posts"):  # the stats call failed: no table rather than a table of dashes
+            break
+        p = li["posts"].get(u) or {}  # a post LinkedIn sent no numbers for still gets its row, with "–"
+        rows.append({"when": li_time(u), "label": "", "url": f"https://www.linkedin.com/feed/update/{u}/",
+                     "cells": [c_n(p.get("impressions")), c_n(p.get("clicks")), c_n(p.get("likes")), c_n(p.get("comments")),
+                               c_n(p.get("shares"))]})
+    table("LinkedIn posts", ["Shown", "Clicks", "Likes", "Comments", "Shares"], rows,
+          "Shown: times the post was on someone's screen. Clicks: taps on the post or its link. –: LinkedIn sent no "
+          "numbers for that post.")
+    return out
+
+
+def last_reel_watch(ig: dict, yt: dict, others: dict, now: datetime, min_age_h: float = 12) -> list[dict]:
+    """The newest reel / Short of each video platform that has watch numbers yet (at least `min_age_h` old, so
+    tonight's few plays don't stand for the reel): [{"name", "color", "when", "watched": % of the reel seen on average,
+    "swiped": % swiped away at the start}], None where the platform gives no such number. Threads and LinkedIn posts
+    are text, no watch numbers. The reel's length comes from YouTube (the same video goes up everywhere that day)."""
+    cut = now - timedelta(hours=min_age_h)
+
+    def yt_when(v):
+        return _when(v.get("publishedAt") or v.get("published"))
+
+    def length_on(t: datetime) -> float | None:
+        day = t.astimezone(IST).date()
+        for v in yt.get("videos") or []:
+            vt = yt_when(v)
+            if vt and vt.astimezone(IST).date() == day and _num(v.get("duration_s")):
+                return _num(v["duration_s"])
+        return None
+    out = []
+    reels_ = sorted((m for m in ig.get("posts") or [] if m.get("media_product_type") in (None, "REELS") and m.get("ts")
+                     and m["ts"] <= cut and (_num(m.get("ig_reels_avg_watch_time")) or _num(m.get("reels_skip_rate")) is not None)),
+                    key=lambda m: m["ts"])
+    if reels_:
+        m = reels_[-1]
+        w, length = _num(m.get("ig_reels_avg_watch_time")), length_on(m["ts"])
+        out.append({"name": "Instagram", "when": m["ts"], "watched": w / 1000 / length * 100 if w and length else None,
+                    "swiped": _num(m.get("reels_skip_rate"))})
+    vs = sorted((v for v in yt.get("videos") or [] if _num(v.get("avg_percent")) is not None and _num(v.get("analytics_views"))
+                 and yt_when(v)), key=yt_when)
+    if vs:
+        v = vs[-1]
+        av, ev = _num(v["analytics_views"]), _num((v.get("extra") or {}).get("engagedViews"))
+        out.append({"name": "YouTube", "when": yt_when(v), "watched": _num(v["avg_percent"]),
+                    "swiped": 100 - ev / av * 100 if ev is not None else None})
+    fbs = sorted((r for r in (others.get("fb") or {}).get("posts") or [] if (t := _ts(r, "created_time")) and t <= cut
+                  and _num(r.get("avg_ms")) and _num(r.get("plays"))), key=lambda r: _ts(r, "created_time"))
+    if fbs:
+        r = fbs[-1]
+        t, length = _ts(r, "created_time"), length_on(_ts(r, "created_time"))
+        out.append({"name": "Facebook", "when": t, "watched": _num(r["avg_ms"]) / 1000 / length * 100 if length else None,
+                    "swiped": None})
+    for o in out:
+        o["color"] = PLATFORM_COLOR[o["name"]]
+    return out
+
+
+def chart_watch(items: list[dict]) -> bytes | None:
+    """Two bar panels, one bar per platform in the platform's own color (as in the followers chart): how much of the
+    last reel people watched on average, and how many swiped it away at the start. A platform without the number gets
+    the words "no number", not a 0."""
+    items = [i for i in items if i["watched"] is not None or i["swiped"] is not None]
+    if not items:
+        return None
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 0.5 * len(items) + 1.2), dpi=150, sharey=True)
+    fig.patch.set_facecolor("white")
+    ys = list(range(len(items)))[::-1]  # the first platform on top
+    labels = [f"{i['name']}, {i['when'].astimezone(IST):%d %b}".replace(", 0", ", ") for i in items]
+    for ax, key, title in ((axes[0], "watched", "Watched (average % of the reel)"),
+                           (axes[1], "swiped", "Swiped away at the start (%)")):
+        for side in ("top", "right", "bottom"):
+            ax.spines[side].set_visible(False)
+        ax.spines["left"].set_color(AXIS)
+        ax.tick_params(colors=INK2, labelsize=8, length=0)
+        ax.xaxis.grid(True, color=GRID, linewidth=0.8)
+        ax.set_axisbelow(True)
+        vals = [i[key] for i in items]
+        top = max([v for v in vals if v is not None] + [100])
+        ax.set_xlim(0, top * 1.18)
+        for y, i, v in zip(ys, items, vals):
+            if v is None:
+                ax.text(2, y, "no number", va="center", ha="left", fontsize=7.5, color=INK2)
+                continue
+            ax.barh(y, v, height=0.6, color=i["color"], edgecolor="white", linewidth=1)
+            ax.text(v + top * 0.02, y, f"{v:.0f}%", va="center", ha="left", fontsize=8, color=INK)
+        ax.set_title(title, fontsize=9, color=INK, loc="left")
+        ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f"{x:.0f}%"))
+    axes[0].set_yticks(ys, labels, fontsize=8, color=INK)
+    return _png(plt, fig)
+
+
+def chart_retention(ret: dict | None) -> bytes | None:
+    """YouTube's audience retention of one Short: % of the viewers still watching at each point of it (Instagram and
+    Facebook give no such curve through their APIs)."""
+    pts = (ret or {}).get("points") or []
+    if len(pts) < 10:
+        return None
+    plt, fig, ax = _fig(h=2.6)
+    xs, ys = [p[0] * 100 for p in pts], [p[1] * 100 for p in pts]
+    color = PLATFORM_COLOR["YouTube"]
+    ax.plot(xs, ys, color=color, linewidth=2, solid_capstyle="round")
+    ax.plot([xs[-1]], [ys[-1]], "o", color=color, markersize=6, markeredgecolor="white", markeredgewidth=1.5)
+    mid = min(range(len(xs)), key=lambda k: abs(xs[k] - 50))
+    for k, words in ((mid, "half way"), (len(xs) - 1, "at the end")):
+        ax.annotate(f"{ys[k]:.0f}% {words}", (xs[k], ys[k]), xytext=(4, 8), textcoords="offset points", fontsize=7.5,
+                    color=INK)
+    ax.set_xlim(0, 104)
+    ax.set_ylim(0, max(105, max(ys) * 1.1))
+    ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f"{x:.0f}%"))
+    ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f"{x:.0f}%"))
+    ax.set_xlabel("how far into the Short", fontsize=8, color=INK2)
+    when = _when(ret.get("published"))
+    day = f"{when.astimezone(IST):%d %b}".lstrip("0") if when else ""
+    ax.set_title(f"YouTube Short of {day}: % of viewers still watching", fontsize=10, color=INK, loc="left")
+    return _png(plt, fig)
+
+
 # ---------- every platform, its own numbers (user, 2026-11-29: "I can't see how many views on insta, yt, threads, fb,
 # linkedin individually, telegram visits and joins, link taps") ----------
 
@@ -834,59 +1074,71 @@ def render(folder: Path, day: str, ig: dict, yt: dict, history: list[dict], cur:
     sm = f'style="color:{INK2};font-size:11px"'
     tbl = '<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:13px;width:100%">'
 
-    # Goals: are we getting closer to what we need (2026-12-01)
+    # Each post, every platform: the last 7, with their numbers as they are now (user, 2026-12-06). Replaces the
+    # Instagram-only "Each reel - day 1" table, which hid a reel younger than 18 h behind "day 1 in the next report".
+    tables = post_tables(ig, yt, others, now, series_dir)
+    if tables:
+        h.append(h2("Each post, last 7 per platform"))
+        t += ["", "EACH POST, LAST 7 PER PLATFORM"]
+        ths = f'style="text-align:right;padding:5px 0 5px 6px;border-bottom:2px solid {AXIS};font-size:10px;color:{INK2}"'
+        tds = f'style="text-align:right;padding:5px 0 5px 6px;border-bottom:1px solid {GRID};vertical-align:top;white-space:nowrap"'
+    for tb in tables:
+        h.append(f'<p style="font-size:13px;font-weight:bold;margin:14px 0 4px;color:{INK}">{html.escape(tb["name"])}</p>')
+        h.append('<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:12px;width:100%">'
+                 f"<tr><th {thl}>Post</th>" + "".join(f"<th {ths}>{c}</th>" for c in tb["cols"]) + "</tr>")
+        t += ["", f"{tb['name']} (" + " | ".join(tb["cols"]) + ")"]
+        for r in tb["rows"]:
+            day = f"{r['when'].astimezone(IST):%d %b}"
+            link = (f'<a href="{html.escape(r["url"])}" style="color:{BLUE_DARK}">{day}</a>' if r["url"] else day)
+            label = f'<br><span {sm}>{html.escape(r["label"])}</span>' if r["label"] else ""
+            h.append(f"<tr><td {tdl}>{link}{label}</td>" + "".join(f"<td {tds}>{c}</td>" for c in r["cells"]) + "</tr>")
+            t.append(f"{day}" + (f" {r['label']}" if r["label"] else "") + ": " + " | ".join(r["cells"]))
+        h.append("</table>")
+        h.append(small(html.escape(tb["note"])))
+
+    # The last reel: how much people watched and how many swiped away, per platform in its own color, and YouTube's
+    # retention curve (the one platform whose API gives the curve)
+    images: dict[str, bytes] = {}
+    if charts:
+        try:
+            watch_png = chart_watch(last_reel_watch(ig, yt, others, now))
+            ret_png = chart_retention(yt.get("retention"))
+            if watch_png or ret_png:
+                h.append(h2("Last reel: how long people watched"))
+            for cid, png in (("watch", watch_png), ("retention", ret_png)):
+                if png:
+                    images[cid] = png
+                    h.append(f'<p style="margin:0 0 10px"><img src="cid:{cid}" width="600" '
+                             f'style="max-width:100%;height:auto;display:block" alt="{cid}"></p>')
+            if watch_png or ret_png:
+                h.append(small("Each platform's newest reel that is at least 12 hours old and has its numbers (YouTube "
+                               "sends them 2-3 days late). Swiped, Instagram: gone in the first 3 seconds. Swiped, "
+                               "YouTube: views that did not become engaged views. Facebook gives no swipe number; "
+                               "Threads and LinkedIn posts are text. Only YouTube gives the curve."))
+        except ImportError:
+            t.append("(charts need matplotlib)")
+
+    # This week vs last week, Instagram first (was "Goals - last 7 days"; user, 2026-12-06: the meaning wasn't clear)
     gl = goals(rows, history, cur, yt, now, targets)
-    h.append(h2("Goals - last 7 days"))
-    h.append(tbl + f"<tr><th {thl}>Number</th><th {th}>7 days</th><th {th}>Week before</th><th {th}>Goal</th></tr>")
-    t += ["", "GOALS - LAST 7 DAYS (now | week before | goal)"]
+    h.append(h2("This week vs last week"))
+    h.append(tbl + f"<tr><th {thl}>Number</th><th {th}>This week</th><th {th}>Last week</th><th {th}>Target</th></tr>")
+    t += ["", "THIS WEEK VS LAST WEEK (this week | last week | target)"]
     for m in gl:
         h.append(f'<tr><td {tdl}><b>{html.escape(m["name"])}</b><br><span {sm}>{html.escape(m["how"])}</span></td>'
                  f'<td {td}><b style="color:{goal_color(m)}">{fmt(m, m["now"])}</b></td><td {td}>{fmt(m, m["prev"])}</td>'
                  f'<td {td}>{fmt(m, m["goal"]) if m.get("goal") else "–"}</td></tr>')
         t.append(f"{m['name']}: {fmt(m, m['now'])} | {fmt(m, m['prev'])} | {fmt(m, m['goal']) if m.get('goal') else '–'}")
     h.append("</table>")
-    h.append(small("Green: at the goal. Amber: past half. Red: under half."))
-
-    # Each reel: the last 7 at ~24 h
-    last7 = [r for r in rows if r["v24"] is not None][-7:]
-    # a reel too young for its day-1 numbers (2026-12-03: posted by hand at noon, 14 h old at the report): views so far
-    young = [r for r in rows if r["v24"] is None and 2 <= r["age_h"] < 18 and r["views"] is not None]
-    if last7 or young:
-        h.append(h2("Each reel - day 1"))
-        h.append(tbl + f"<tr><th {thl}>Reel</th><th {th}>Views</th><th {th}>Shares /1k</th><th {th}>Saves /1k</th>"
-                 f"<th {th}>Watch</th></tr>")
-        t += ["", "EACH REEL - DAY 1 (views | shares /1k | saves /1k | watch | YouTube)"]
-        for r in reversed(young):
-            name = f"{r['ts'].astimezone(IST):%d %b} · {reel_format(r['ts'], series_dir)}"
-            note = f"{r['age_h']:.0f} h old, day 1 in the next report"
-            title = (f'<a href="{html.escape(r["permalink"])}" style="color:{BLUE_DARK}">{html.escape(r["title"])}</a>'
-                     if r.get("permalink") else html.escape(r["title"]))
-            h.append(f'<tr><td {tdl}>{title}<br><span {sm}>{html.escape(name + " · " + note)}</span></td>'
-                     f'<td {td}>{_n(r["views"])} so far</td><td {td}>–</td><td {td}>–</td><td {td}>–</td></tr>')
-            t.append(f"{name} {r['title']}: {_n(r['views'])} so far ({note})")
-        for r in reversed(last7):
-            c = r.get("c24") or {}
-            sh, sv = per_1k(c.get("shares"), c.get("views")), per_1k(c.get("saves"), c.get("views"))
-            v = yt_for(r, yt)
-            ytv = f' · YT {int(v["viewCount"]):,}' if v and v.get("viewCount") is not None else ""
-            name = f"{r['ts'].astimezone(IST):%d %b} · {reel_format(r['ts'], series_dir)}"
-            title = (f'<a href="{html.escape(r["permalink"])}" style="color:{BLUE_DARK}">{html.escape(r["title"])}</a>'
-                     if r.get("permalink") else html.escape(r["title"]))
-            shs = "–" if sh is None else "%.1f" % sh
-            svs = "–" if sv is None else "%.1f" % sv
-            ws = "–" if not r["watch_s"] else "%.0f s" % r["watch_s"]
-            h.append(f'<tr><td {tdl}>{title}<br><span {sm}>{html.escape(name + ytv)}</span></td>'
-                     f'<td {td}>{_n(r["v24"])}</td><td {td}>{shs}</td><td {td}>{svs}</td><td {td}>{ws}</td></tr>')
-            t.append(f"{name} {r['title']}: {_n(r['v24'])} | {shs} | {svs} | {ws}{ytv}")
-        h.append("</table>")
+    h.append(small("Reels posted in the last 7 days against the 7 before, each counted when it was 24 hours old so new "
+                   "and old reels compare fairly. Green: at the target. Amber: past half of it. Red: under half."))
 
     # By format: roasts vs tips vs skits, 14 days
     bf = by_format(rows, now, series_dir)
     if len(bf) > 1:
-        h.append(h2("By format - 14 days"))
+        h.append(h2("Which format works best (14 days)"))
         h.append(tbl + f"<tr><th {thl}>Format</th><th {th}>Views</th><th {th}>Shares /1k</th><th {th}>Saves /1k</th>"
                  f"<th {th}>Watch</th></tr>")
-        t += ["", "BY FORMAT - 14 DAYS (reels | views | shares /1k | saves /1k | watch)"]
+        t += ["", "WHICH FORMAT WORKS BEST, 14 DAYS (reels | views | shares /1k | saves /1k | watch)"]
         for g in bf:
             cells = [_n(None if g["views"] is None else round(g["views"])), "–" if g["shares"] is None else f"{g['shares']:.1f}",
                      "–" if g["saves"] is None else f"{g['saves']:.1f}", "–" if g["watch"] is None else f"{g['watch']:.0f} s"]
@@ -894,28 +1146,23 @@ def render(folder: Path, day: str, ig: dict, yt: dict, history: list[dict], cur:
                      + "".join(f"<td {td}>{c}</td>" for c in cells) + "</tr>")
             t.append(f"{g['format']}: {g['reels']} | " + " | ".join(cells))
         h.append("</table>")
+        h.append(small("Instagram, each reel at 24 hours old. Shares and saves per 1,000 views."))
 
-    # Followers per platform, dated (yesterday's when tonight's posts have no views yet)
+    # Followers per platform, dated (yesterday's when tonight's posts have no views yet), then the 30-day chart
     prow, of = every_platform(ig, yt, others, history, cur, now)
     ph, pt = platform_html(prow, [])
-    h.append(h2(f"Followers - {of}"))
+    h.append(h2(f"Followers (as of {of})"))
     h.append(ph)
-    t += ["", f"FOLLOWERS - {of}"] + pt
-
-    # Charts
-    images: dict[str, bytes] = {}
+    t += ["", f"FOLLOWERS (as of {of})"] + pt
     if charts:
         try:
-            for cid, png in (("followers", chart_followers(history, cur)),):
-                if png:
-                    images[cid] = png
+            png = chart_followers(history, cur)
+            if png:
+                images["followers"] = png
+                h.append(f'<p style="margin:12px 0"><img src="cid:followers" width="600" '
+                         f'style="max-width:100%;height:auto;display:block" alt="followers"></p>')
         except ImportError:
-            t.append("(charts need matplotlib)")
-    if images:
-        h.append(h2("Followers over 30 days"))
-        for cid in images:
-            h.append(f'<p style="margin:0 0 12px"><img src="cid:{cid}" width="600" '
-                     f'style="max-width:100%;height:auto;display:block" alt="{cid}"></p>')
+            pass
 
     # Drop-off: one line of arrows per path (a 0 is a number, not an error)
     lines = []
@@ -924,9 +1171,9 @@ def render(folder: Path, day: str, ig: dict, yt: dict, history: list[dict], cur:
         if got:
             lines.append(" → ".join(f"<b>{v:,}</b> {html.escape(SHORT_STEP.get(n, n))}" for n, v in got))
     if lines:
-        h.append(h2("Where people drop off (7 days)"))
+        h.append(h2("From viewer to follower (7 days)"))
         h += [f'<p style="font-size:13px;margin:4px 0">{ln}</p>' for ln in lines]
-        t += ["", "DROP-OFF (7 days)"] + [re.sub(r"<[^>]+>", "", ln) for ln in lines]
+        t += ["", "FROM VIEWER TO FOLLOWER (7 days)"] + [re.sub(r"<[^>]+>", "", ln) for ln in lines]
 
     # (no "Changed lately": user, 2026-11-30)
     h.append(small("All numbers and every post: the attached file."))

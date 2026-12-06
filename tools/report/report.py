@@ -718,6 +718,14 @@ def growth_rows(cur: dict, bases: list[dict | None]) -> list[tuple[str, str, lis
 
 # ---------- YouTube ----------
 
+def iso_seconds(d: str | None) -> int | None:
+    """'PT1M7S' -> 67 (a video's length, YouTube's contentDetails.duration)."""
+    m = re.fullmatch(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", d or "")
+    if not m or not d:
+        return None
+    dd, h, mi, s = (int(x or 0) for x in m.groups())
+    return dd * 86400 + h * 3600 + mi * 60 + s
+
 def youtube_stats(cfg: dict, since: datetime, extra: list[str] | None = None) -> dict:
     """`extra`: video ids to include even if the channel's uploads list doesn't show them yet (it lags after an upload)."""
     ids = {k: os.environ.get(cfg[f"{k}_env"], "") for k in ("client_id", "client_secret", "refresh_token")}
@@ -738,8 +746,11 @@ def youtube_stats(cfg: dict, since: datetime, extra: list[str] | None = None) ->
         recent += [v for v in (extra or []) if v and v not in recent]
         videos = []
         if recent:
-            got = get_json(f"{api}/videos?part=snippet,statistics,status&id={','.join(recent)}", headers=auth).get("items", [])
+            got = get_json(f"{api}/videos?part=snippet,statistics,status,contentDetails&id={','.join(recent)}",
+                           headers=auth).get("items", [])
             videos = [{"id": v["id"], "title": v["snippet"]["title"], "published": v["snippet"]["publishedAt"][:10],
+                       "publishedAt": v["snippet"]["publishedAt"],
+                       "duration_s": iso_seconds((v.get("contentDetails") or {}).get("duration")),
                        "public_at": v.get("status", {}).get("publishAt", "") if v.get("status", {}).get("privacyStatus") == "private" else "",
                        **{k: v["statistics"].get(k) for k in ("viewCount", "likeCount", "commentCount")}} for v in got]
         out["videos"] = videos
@@ -778,16 +789,35 @@ def youtube_analytics(auth: dict, since: datetime, videos: list[dict], cfg: dict
     rows = {r[0]: r for r in per.get("rows") or []}
     for v in videos:
         if v["id"] in rows:
-            v["avg_seconds"], v["avg_percent"] = rows[v["id"]][2], rows[v["id"]][3]
+            v["analytics_views"], v["avg_seconds"], v["avg_percent"] = rows[v["id"]][1], rows[v["id"]][2], rows[v["id"]][3]
     total = sum(r[1] for r in src.get("rows") or []) or 0
     sources = [(SOURCES.get(r[0], r[0].replace("_", " ").lower()), r[1], 100 * r[1] / total) for r in src.get("rows") or [] if total]
     out: dict = {"sources": sources}
     cfg = cfg or {}
 
+    # the newest Short's audience retention (user, 2026-12-06: "watch % graph for the last reel"): share of the viewers
+    # still watching at each 1% of the Short. YouTube draws it only once a Short has enough views and 2-3 days later,
+    # so the newest Short that has one is taken (its date goes on the chart).
+    def when(v):
+        return v.get("publishedAt") or v.get("published") or ""
+    for v in sorted((v for v in videos if v.get("analytics_views")), key=when, reverse=True)[:4]:
+        try:
+            cur = get_json(base + "&filters=" + urllib.parse.quote(f"video=={v['id']}")
+                           + "&metrics=audienceWatchRatio&dimensions=elapsedVideoTimeRatio",
+                           headers=auth)
+        except RuntimeError:
+            break
+        pts = [[float(r[0]), float(r[1])] for r in cur.get("rows") or []]
+        if len(pts) >= 10:
+            out["retention"] = {"id": v["id"], "published": when(v), "title": v.get("title", ""), "points": pts}
+            break
+
     # more per Short ([youtube] video_metrics: subscribers gained, shares...), one call per metric when the set is refused
     extra, refused = {}, {}
     def per_video(ms: list[str]) -> dict:
-        d = get_json(base + f"&metrics={','.join(ms)}&dimensions=video&maxResults=50", headers=auth)
+        # dimensions=video needs a sort (2026-12-06: without one every metric came back "HTTP 400 The query is not
+        # supported", so engagedViews / shares / subscribersGained were never in a report)
+        d = get_json(base + f"&metrics={','.join(ms)}&dimensions=video&sort=-{ms[0]}&maxResults=50", headers=auth)
         names = [h["name"] for h in d.get("columnHeaders", [])][1:]
         return {r[0]: dict(zip(names, r[1:])) for r in d.get("rows") or []}
     ms = list(cfg.get("video_metrics", []))

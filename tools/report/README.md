@@ -20,6 +20,22 @@ If the dashboard fails, the plain report still goes out.
 Second pass (same day, user: "less text, simple words"): the mail is only the short part (Tonight chips, Fix, This week
 tiles + "Do this week", charts, drop-off lines, Changed lately); every old table goes to `all-numbers-<day>.html`.
 
+## Each post, every platform (2026-12-06)
+
+The mail now shows the last 7 posts of each platform with their numbers as they are now (Instagram reels, YouTube
+Shorts, Facebook reels, Threads posts, LinkedIn posts), then "Last reel: how long people watched": % watched and %
+swiped away per platform in its own color, and YouTube's retention curve.
+
+- Instagram's swipe number is the media insight `reels_skip_rate` (swiped in the first 3 s), added to `media_metrics`.
+- YouTube's "Stayed" is engagedViews / views. The per-video Analytics query (`video_metrics`) needs `sort` with
+  `dimensions=video`; without it every metric came back HTTP 400, so engagedViews / shares / subscribersGained were
+  never in a report before this fix. The retention curve is `audienceWatchRatio` by `elapsedVideoTimeRatio` for the
+  newest Short that has one (YouTube draws it 2-3 days late, and only with enough views).
+- The reel's length (for Instagram / Facebook % watched) comes from the same day's Short (`contentDetails.duration`).
+- A LinkedIn post's date is read from its share id (`id >> 22` = ms since 1970). A post LinkedIn sends no numbers for
+  still gets its row, with "–".
+- Facebook gives no swipe number; Threads and LinkedIn posts are text, so no watch numbers.
+
 ## LinkedIn per post (2026-11-27)
 
 The report now sends `{"organization": "...", "shares": ["urn:li:share:...", ...]}` (newest first, up to 20) to the

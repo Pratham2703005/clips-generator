@@ -138,6 +138,59 @@ def test_followers_chart_one_axis_every_platform(dash):
     assert dash.chart_followers([], {"fb": {"followers": 0}}, now=NOW) is None
 
 
+def test_post_tables_every_platform(dash):
+    # 2026-12-06 (user): each post's results for every platform, last 7, numbers as they are now; tonight's
+    # minutes-old posts are left out (they're in "Tonight's posts")
+    now = datetime(2026, 12, 6, 6, 0, tzinfo=timezone.utc)
+    ig = {"posts": [{**post(i, 0, 1000 + i, saves=3, shares=2), "ts": now - timedelta(hours=24 * i + 16), "like_count": 9,
+                     "comments_count": 1, "reels_skip_rate": 26.4} for i in range(9)]
+          + [{**post(99, 0, 0), "ts": now - timedelta(minutes=6)}]}
+    yt = {"videos": [{"id": "a", "title": "Short A | x", "publishedAt": (now - timedelta(hours=40)).isoformat(),
+                      "viewCount": "150", "likeCount": "3", "commentCount": "0", "avg_percent": 47.0, "analytics_views": 100,
+                      "extra": {"engagedViews": 26}},
+                     {"id": "b", "title": "Later", "published": "2026-11-28", "public_at": "2026-11-28T00:00:00Z"}]}
+    others = {"fb": {"posts": [{"created_time": "2026-11-26T10:00:00+0000", "plays": 15, "avg_ms": 4200, "likes": 1,
+                                "description": "Reel", "permalink_url": "https://facebook.com/reel/1"}]},
+              "th": {"posts": [{"timestamp": "2026-11-26T10:00:00+0000", "views": 8, "likes": 0, "replies": 1,
+                                "text": "Aaj ki 5 fresher jobs", "permalink": "https://threads.com/p/1"}]},
+              "li": {"post_ids": ["urn:li:share:7535136296026087424", "urn:li:share:7531900869987012609"],
+                     "posts": {"urn:li:share:7531900869987012609": {"impressions": 142, "clicks": 3}}}}
+    tables = {t["name"]: t for t in dash.post_tables(ig, yt, others, now)}
+    assert list(tables) == ["Instagram reels", "YouTube Shorts", "Facebook reels", "Threads posts", "LinkedIn posts"]
+    igt = tables["Instagram reels"]
+    assert len(igt["rows"]) == 7 and igt["rows"][0]["when"] > igt["rows"][1]["when"]  # newest first, 7 at most
+    assert igt["rows"][0]["cells"] == ["1,000", "9", "1", "2", "3", "12 s", "26%"]
+    assert [r["cells"] for r in tables["YouTube Shorts"]["rows"]] == [["150", "3", "0", "47%", "26%"]]  # scheduled one left out
+    assert tables["Facebook reels"]["rows"][0]["cells"] == ["15", "1", "–", "–", "4 s"]
+    li = tables["LinkedIn posts"]["rows"]
+    assert [r["cells"][0] for r in li] == ["–", "142"] and li[0]["when"].date().isoformat() == "2026-12-06"
+    assert dash.post_tables({"posts": [post(1, 0.5, 0)]}, {}, {}, NOW) == []
+
+
+def test_last_reel_watch_and_charts(dash):
+    # % watched (average watch / the reel's length from YouTube) and % swiped away, newest reel at least 12 h old
+    ig = {"posts": [{**post(1, 30, 4000, watch_ms=18400), "reels_skip_rate": 26.1}, {**post(2, 3, 50), "reels_skip_rate": 40}]}
+    yt = {"videos": [{"id": "a", "publishedAt": (NOW - timedelta(hours=30)).isoformat(), "duration_s": 33},
+                     {"id": "b", "publishedAt": (NOW - timedelta(days=3)).isoformat(), "duration_s": 37, "avg_percent": 47.0,
+                      "analytics_views": 100, "extra": {"engagedViews": 26}}],
+          "retention": {"published": (NOW - timedelta(days=3)).isoformat(), "points": [[k / 100, 1 - k / 120] for k in range(1, 101)]}}
+    got = {i["name"]: i for i in dash.last_reel_watch(ig, yt, {}, NOW)}
+    assert set(got) == {"Instagram", "YouTube"}
+    assert round(got["Instagram"]["watched"]) == 56 and got["Instagram"]["swiped"] == 26.1
+    assert got["YouTube"]["watched"] == 47.0 and got["YouTube"]["swiped"] == 74.0
+    assert got["Instagram"]["color"] == "#257de0" and got["YouTube"]["color"] == "#f47230"
+    assert dash.li_time("urn:li:share:7535136296026087424").isoformat().startswith("2026-12-06T00:21")
+    pytest.importorskip("matplotlib")
+    assert dash.chart_watch(list(got.values()))[:8] == b"\x89PNG\r\n\x1a\n"
+    assert dash.chart_retention(yt["retention"])[:8] == b"\x89PNG\r\n\x1a\n"
+    assert dash.chart_watch([]) is None and dash.chart_retention(None) is None
+
+
+def test_iso_seconds():
+    report = load("tools/report/report.py")
+    assert report.iso_seconds("PT37S") == 37 and report.iso_seconds("PT1M7S") == 67 and report.iso_seconds(None) is None
+
+
 def test_five_numbers(dash):
     ig, history = daily()
     ig["account"] = {"values": {"reach": 9000, "profile_links_taps": 0}}
@@ -169,8 +222,10 @@ def test_render_has_charts_and_verdict(dash, tmp_path):
     assert "views24" not in out["images"] and "saves24" not in out["images"]
     for cid in out["images"]:
         assert f"cid:{cid}" in out["html"] and out["images"][cid][:8] == b"\x89PNG\r\n\x1a\n"
-    assert "Where people drop off" in out["html"] and "Followers - " in out["html"] and "Do this week" not in out["html"]
-    assert "Goals - last 7 days" in out["html"] and "Each reel - day 1" in out["html"] and "❌" not in out["html"]
+    assert "From viewer to follower" in out["html"] and "Followers (as of " in out["html"] and "Do this week" not in out["html"]
+    # 2026-12-06: plain headings, every platform's posts, no "day 1 in the next report"
+    assert "This week vs last week" in out["html"] and "Each post, last 7 per platform" in out["html"] and "❌" not in out["html"]
+    assert "Instagram reels" in out["html"] and "Goals" not in out["html"] and "day 1 in the next report" not in out["html"]
     # Instagram's numbers once: no "Instagram this week" tiles, no newest-post column, no people table
     assert "Instagram this week" not in out["html"] and "Newest post" not in out["html"]
     assert "People who came to us" not in out["html"]
