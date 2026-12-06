@@ -1,35 +1,27 @@
-# Roast week 2 (9-15 Dec 2026), written 5 Dec on the story loop (the user: "next week ki reels bhi recreate krdo",
-# roasts only). Replaces "Final round ke baad ghost" (git history).
-# Stakes: prove the resume's "Advanced Excel" now. Head fake: last week's "expert" opened the calculator. Re-hook: say
-# only what you really know. Payoff: VLOOKUP tomorrow. Verma + Bunty: every Bunty line high-energy (voice check).
+# Roast week 2 (9-15 Dec 2026), roast #7. Rewritten 6 Dec on the question loop (see 7 Dec): no CTA, the last line
+# answers line 1. Verma + Bunty: every Bunty line high-energy (voice check).
 title: Interview Roast #7 | Resume pe Advanced Excel
 cast: verma, bunty
 jobs: india-freshers, 0
 funnel: top
-hook: 'ADVANCED EXCEL' LIKHA HAI?
-trial_hook: You wrote "Advanced Excel" on your resume. Now the interviewer says: show me.
+hook: RESUME PE 'ADVANCED EXCEL'?
+trial_hook: Should you write "Advanced Excel" on your resume? Watch what happens.
 trial_card: RESUME = TEST
 threads: Resume pe aisi kaunsi skill likhi hai jo interview mein dikha nahi paoge? Sach bolo.
-yt_last: Subscribe karo. Ye skill sach hai.
-Verma (strict): Resume pe Advanced Excel likha hai. Karke dikhao, Bunty.
-Bunty (confident, loud): Haan sir! Excel mein main expert hoon!
-Verma (dry): VLOOKUP lagao.
+Verma (strict): Resume pe Advanced Excel likhna chahiye? Bunty ne likha hai. VLOOKUP lagao.
 Bunty (panicking, high): Sir... woh... Ctrl C, Ctrl V chalega?
 Verma (deadpan): [sfx: scratch] Pichhle hafte ek "expert" ne calculator khola tha.
-Bunty (shocked): Sir, main bhi?!
+Bunty (shocked, high): Sir, main bhi?!
 Verma (dry): Ek mauka. Jo sach mein aata hai, wahi bolo.
-Bunty (nervous, quick, high): Sum, average, if aata hai. Maine class ki attendance sheet banayi thi!
-Verma (slow): ...Ab sach hai. Jo likho, woh dikha sako.
+Bunty (nervous, quick, high): Sum, average, if aata hai. Class ki attendance sheet banayi thi!
+Verma (slow): ...Ab sach hai.
 Bunty (excited, loud): Toh VLOOKUP nahi poochoge?
 Verma (dry): [sfx: rimshot] Poochunga. Kal tak seekh ke aana.
-Verma: Kal: humein hi kyun join karna hai. Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon.
+Verma (calm): Toh jawab: wahi likho jo karke dikha sako. Advanced tab, jab sach mein ho.
 
 --- description
 Resume mein skills kaise likhein | Fresher resume tips | Interview comedy
 Jo skill resume pe likhi hai, interview mein wahi test hoti hai.
 "Advanced" tab likho jab karke dikha sako. Jo aata hai, sach likho.
-
-Kal: "Why do you want to join us?" ka roast.
-Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
 #resumetips #fresherjobs #interviewcomedy #excel #hrinterview

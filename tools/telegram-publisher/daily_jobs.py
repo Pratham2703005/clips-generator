@@ -138,7 +138,7 @@ def main() -> None:
         record.update({"telegram_jobs_message_id": msg["message_id"], "telegram_jobs_url": link, "telegram_jobs_count": len(jobs)})
         record_path.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
         # the same jobs for the LinkedIn post (linkedin-publisher takes the first 5), so both say the same thing
-        keep = ("title", "company", "where", "posted", "apply_url", "tag")
+        keep = ("title", "company", "where", "posted", "apply_url", "tag", "category", "subcategory")  # category: the posts' "Hiring for"
         (folder / "daily-jobs.json").write_text(json.dumps([{k: j.get(k) for k in keep} for j in jobs], indent=1,
                                                            ensure_ascii=False) + "\n", encoding="utf-8")
 

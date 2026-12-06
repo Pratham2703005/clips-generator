@@ -36,9 +36,14 @@ speed = 1.25
 # user liked; gemini-3.8-flash-tts talks slower, so it gets more speed-up), kept within min/max.
 # 2026-12-01: 3.4 w/s (~204 wpm) on top of a "1.4x" direction was a double speed-up: rushed, flat, no pauses (the user:
 # "vo feel nahi aa rahi"). Natural lively Hinglish is ~2.7-3 w/s, so the voice is now barely touched after Gemini.
-target_wps = 2.9
+# 2026-12-06: the 5 and 6 Dec reels came out at 3.0 w/s with no speed-up, plus a 0.26-0.5 s pause after every line
+# (3-4.4 s of a 33 s reel). The user: "pace thoda slow". Now ~1.1x and pauses cut to max_gap, ~3.5 w/s finished.
+target_wps = 3.3
 min_speed = 1.0
 max_speed = 1.15
+# Pauses longer than this (s) are cut down to it; quieter than gap_threshold_db counts as a pause.
+max_gap = 0.12
+gap_threshold_db = -35
 # Loudness-normalise to Instagram's level (integrated LUFS); set to 0 to skip.
 loudness_lufs = -14
 sample_rate = 48000

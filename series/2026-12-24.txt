@@ -1,43 +1,27 @@
-# "Interview prep" (standalone episodes, written 2026-11-10 with the ig-reel skill): one interview step per reel, a
-# searchable title, no "Din N" and no story to follow. Why: the general interview reels held best (Tell me about yourself
-# 3.1k views, Jab answer na aaye 2.0k, Apply early 2.4k) while Din 1 / Din 2 got 271 / 505.
-# Opening: a Hinglish scene that names the topic (the user: the reel that held best scored 79 on hookscore, a 93 did
-# worse). The English stake line is the trial_hook, so a trial reel tests the other kind of opening.
-# Ep 20/30 - promo episode (jobs + the website). Length test: long (short ~25-30 s, long ~35 s; alternating, to compare in the reports).
-# 2026-11-20: dialogue rewritten as a conversation (playbook rule: the teacher reacts, the example is the learner's own story).
-title: Interview prep | Non-CS se tech job
+# Roast #22 on the question loop (model: 2026-12-07). Rewritten 6 Dec from the "Interview prep" promo episode (git
+# history): no CTA, no job slot.
+title: Interview Roast #22 | Non-CS se tech job
 cast: arjun, riya
-jobs: india-freshers|bangalore-tech, 1
-funnel: bottom
-hook: NON-CS? SKILL + PROJECT + KAHANI
-trial_hook: Don't skip a tech job because of your degree. Read the skills first.
-trial_card: NON-CS? TECH JOB POSSIBLE
-yt_last: Subscribe karo. Branch koi bhi ho.
-Riya: Mechanical se hoon. Har tech job mein likha hai, B Tech CS. Main toh gayi.
-Arjun: Poora padha, ya CS dekhte hi tab band? Kai jagah likha hota hai, CS or related, ya sirf skills.
-Riya: Haan, neeche lambi list hai. SQL, Python, Excel.
-Arjun: Inmein se kya aata hai?
-Riya: Excel aur thoda SQL. Plant internship mein machine ka data Excel mein dekhti thi.
-Arjun: Wahi tumhari kahani hai. Mechanical se data tak, aur kyun.
-Arjun: Ek SQL project jod do, toh skill, project, kahani teeno.
-Arjun: Aisi jobs ke liye, ek website roz fresh jobs ek jagah laati hai, link bio mein. Aaj: {job1}. [job: 1]
-Arjun: Skill, project, kahani. Kal interview ke pehle tees second.
-Arjun: Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon. Branch nahi poochunga.
+jobs: india-freshers, 0
+funnel: top
+hook: NON-CS SE TECH JOB?
+trial_hook: Not from CS. Can you still get a tech job?
+trial_card: SKILL > BRANCH
+threads: Tum kis branch se ho, aur kaunsi job ke liye try kar rahe ho?
+Arjun (strict): Non-CS branch se tech job mil sakti hai? Riya, tum mechanical se ho na?
+Riya (dramatic, sad): Sir, har job mein likha hai B Tech CS. Main toh gayi.
+Arjun (deadpan): [sfx: scratch] Poori JD padhi, ya CS dekhte hi tab band?
+Riya (embarrassed): ...Tab band.
+Arjun (dry): Neeche padho. Kya maanga hai?
+Riya (thinking, quick): SQL, Python, Excel. Excel aata hai! Plant internship mein machine ka data Excel mein dekhti thi.
+Arjun (interested): Wahi tumhari kahani hai.
+Riya (cheeky): Toh mechanical chhupa doon?
+Arjun (dry): [sfx: rimshot] Nahi. Machine ka data bhi data hai.
+Arjun (calm): Toh haan: JD ki ek skill, uska ek project, aur ek line ki kahani, branch se tech tak kyun.
 
 --- description
 Non CS student tech job | Mechanical to IT job for freshers | Career switch to tech
-Interview prep 🔧➡️💻
-Degree CS nahi? Job description padho, skills ki list degree se lambi hoti hai.
-1. Ek skill jo job maange
-2. Us skill ka ek project
-3. 1 line ki kahani: branch se tech tak kyun
+Degree CS nahi? Poori job description padho: kai jagah "CS or related" ya sirf skills likhi hoti hain.
+Ek skill jo job maange, us skill ka ek project, aur ek line ki kahani: branch se tech tak kyun.
 
-Job in this episode:
-{jobs}
-
-Fresh jobs from company career pages, every day: link in bio.
-
-Kal: interview ke pehle 30 second.
-Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
-
-#careerswitch #techjobs #fresherjobs #noncs #jobsearchtips
+#noncs #careerswitch #fresherjobs #interviewcomedy #techjobs

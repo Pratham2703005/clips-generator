@@ -1,34 +1,26 @@
-# Roast week 2 (9-15 Dec 2026), written 5 Dec on the story loop (roasts only). Replaces "Background verification"
-# (git history). Stakes: last round. Head fake: "good company, growth" is what she told the last company too. Re-hook:
-# one thing about us you saw yourself. Payoff: keep the growth line for the next company. Arjun + Riya.
+# Roast week 2, roast #8. Rewritten 6 Dec on the question loop (see 7 Dec): no CTA, the last line answers line 1.
 title: Interview Roast #8 | Why do you want to join us?
 cast: arjun, riya
 jobs: india-freshers, 0
 funnel: top
-hook: 'ACHHI COMPANY HAI' = REJECT
-trial_hook: "Good company, good growth" is what you told the last company too.
-trial_card: 'GOOD COMPANY' = COPY PASTE
+hook: 'WHY JOIN US?' KYA BOLEIN?
+trial_hook: "Why do you want to join us?" Everyone says growth. What should you say?
+trial_card: GROWTH ≠ JAWAB
 threads: "Why do you want to join us?" pe tum kya bolte ho? Ek line likho.
-yt_last: Subscribe karo. Achha channel hai, growth hai.
-Arjun (strict): Last round, Riya. Humein hi kyun join karna hai?
+Arjun (strict): "Humein hi kyun join karna hai?" Sahi jawab kya hai? Riya?
 Riya (sweet, fast): Sir, achhi company hai, growth hai, learning hai!
 Arjun (deadpan): [sfx: scratch] Yahi pichhli company ko bhi bola tha na?
 Riya (shocked): Sir, aapko kaise pata?!
-Arjun (dry): Ek mauka. Humare baare mein kuch jo khud dekha.
-Riya (nervous, fast): Aapka app use kiya. Payment fail hua, toh paisa turant wapas aaya.
-Arjun (interested): Aur?
-Riya (confident, bright): Wahi system samajhna hai. Isliye backend role.
+Arjun (dry): Ek mauka. Kuch jo khud dekha ho.
+Riya (nervous, fast): Aapka app use kiya. Payment fail hua, toh paisa turant wapas aaya. Wahi system samajhna hai.
 Arjun (slow): ...Pehli baar kisi ne humara app khola.
 Riya (cheeky): Aur growth wali line?
 Arjun (dry): [sfx: rimshot] Woh agli company ke liye bacha ke rakho.
-Arjun: Kal: sell me this pen. Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon.
+Arjun (calm): Toh jawab: unki ek cheez jo khud dekhi, aur tumhare role se uska link.
 
 --- description
 Why do you want to join our company best answer for freshers | HR interview question | Interview comedy
 "Achhi company, growth, learning" har company ko bola jaata hai.
 Unke baare mein ek cheez batao jo tumne khud dekhi: unka product, app ya kaam. Phir bolo woh tumhare role se kaise judti hai.
 
-Kal: "Sell me this pen" ka roast.
-Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
-
-#whyjoinus #hrinterview #fresherjobs #interviewcomedy #interviewtips
+#interviewquestions #hrinterview #fresherjobs #interviewcomedy #interviewtips

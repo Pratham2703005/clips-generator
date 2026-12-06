@@ -1,45 +1,28 @@
-# 2026-11-23: one day earlier (low CGPA went back to 23 Nov). 2026-11-22: moved here from 2026-11-27 (user: 23-30 Nov is a week of the most viral topics). The lead-magnet
-# and Opener test notes below were written for its old date.
-# "Interview prep" (standalone episodes, written 2026-11-10 with the ig-reel skill): one interview step per reel, a
-# searchable title, no "Din N" and no story to follow. Why: the general interview reels held best (Tell me about yourself
-# 3.1k views, Jab answer na aaye 2.0k, Apply early 2.4k) while Din 1 / Din 2 got 271 / 505.
-# Opening: a Hinglish scene that names the topic (the user: the reel that held best scored 79 on hookscore, a 93 did
-# worse). The English stake line is the trial_hook, so a trial reel tests the other kind of opening.
-# Ep 13/30 - value episode (no promotion). Length test: short (short ~25-30 s, long ~35 s; alternating, to compare in the reports).
-# 2026-11-20: dialogue rewritten as a conversation (playbook rule: the teacher reacts, the example is the learner's own story).
-# 2026-11-21: lead-magnet week (22-28 Nov, EXPERIMENTS.md): line 2 says what the viewer gets (lock-in), one
-# rehook at ~10-13 s (where the average watch ends), and the CTA asks for this topic's word; the Worker DMs the
-# template (the description's tips block) for it. Line 1 unchanged (Opener test B).
-title: Interview prep | Coding round mein chup mat raho
+# Roast #16 on the question loop (model: 2026-12-07). Rewritten 6 Dec from the "Interview prep" lecture episode (git
+# history): no CTA, no fixed length.
+title: Interview Roast #16 | Coding round mein chup mat raho
 cast: arjun, riya
 jobs: india-freshers, 0
-funnel: middle
-hook: CODING ROUND: BOLTE RAHO
-trial_hook: Don't stay silent in a coding round. Repeat the question first.
-trial_card: CHUP = BLANK SCREEN
-yt_last: Subscribe karo. Ek click, koi coding nahi.
-Riya: Live coding mein main bilkul chup rehti hoon. Focus ke liye.
-Arjun: Yahi chup round haara deti hai. Chaar step hain. Pichli baar kya hua tha?
-Riya: Duplicate dhoondhne wala sawaal. Das minute chup rahi, phir answer diya.
-Arjun: Un das minute mein unhe pata hi nahi chala, tum soch rahi thi ya so rahi thi.
-Riya: Toh kya bolti?
-Arjun: Chaar step, aur chautha sabse kaam ka. Pehle sawaal apne shabdon mein. Ek example input.
-Arjun: Phir simple tareeka, chahe slow ho. Phir better.
-Riya: Aur atak jaati toh?
-Arjun: Yahi chautha step. Bolo kahan atki ho. Hint aksar wahin se aata hai.
-Arjun: Bolte raho. Kal why this company ka jawab.
-Arjun: Follow karke CODING comment karo, chaar step ki list DM mein bhejta hoon.
+funnel: top
+hook: CODING ROUND: CHUP YA BOLO?
+trial_hook: In a live coding round, should you stay quiet and focus?
+trial_card: CHUP = FAIL
+threads: Live coding round mein tum bolte ho ya chup rehte ho?
+Arjun (strict): Coding round mein chup rehna chahiye ya bolna? Riya, list mein duplicate dhoondho.
+Riya (quiet, focused): Sir, focus kar rahi hoon. Das minute dijiye.
+Arjun (deadpan): [sfx: scratch] Das minute mein mujhe kaise pata, soch rahi ho ya so rahi ho?
+Riya (shocked): Sir, main jaag rahi hoon!
+Arjun (dry): Toh bolke socho. Ek mauka.
+Riya (nervous, fast): Jaise one, two, two. Pehle simple: har number ko baaki sab se milaati hoon.
+Arjun (interested): Slow hai. Phir?
+Riya (bright, quick): Phir set mein daalti hoon. Pehle se hai, toh wahi duplicate.
+Riya (cheeky): Aur chup rehti toh?
+Arjun (dry): [sfx: rimshot] Toh screensaver tumse zyada bolta.
+Arjun (calm): Toh jawab: bolo. Sawaal apne shabdon mein, ek example, pehle simple phir better, aur atko toh bolo kahan.
 
 --- description
-Live coding interview tips for freshers | Technical interview think aloud | Coding round tips
-Interview prep ⌨️
-Chup rehke code karoge toh interviewer ko sirf blank screen dikhegi:
-1. Sawaal apne shabdon mein dohrao
-2. Ek example input lo
-3. Pehle simple (brute force), phir better
-4. Atke? Bolo kahan atke ho, hint wahin se aata hai
+Live coding interview tips for freshers | Think aloud in coding round | Interview comedy
+Chup rehke code karoge toh interviewer ko sirf blank screen dikhegi.
+Sawaal apne shabdon mein dohrao, ek example input lo, pehle simple tareeka phir better, aur atko toh bolo kahan atke ho: hint wahin se aata hai.
 
-Kal: "Why this company?" ka jawab.
-"CODING" comment karo: Coding round ke 4 step + roz ki fresher jobs, DM mein bhej denge.
-
-#codinginterview #technicalinterview #fresherjobs #placementpreparation #interviewtips
+#codinginterview #technicalinterview #fresherjobs #interviewcomedy #interviewtips

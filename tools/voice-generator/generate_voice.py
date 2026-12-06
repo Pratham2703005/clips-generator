@@ -343,8 +343,12 @@ def pick_speed(v: dict, words: int, raw_seconds: float) -> float:
 
 
 def finish_audio(ffmpeg: str, raw: Path, out: Path, v: dict, speed: float | None = None) -> None:
-    """Speed-up with the pitch kept, then loudness normalisation."""
+    """Pauses longer than max_gap cut down to it, speed-up with the pitch kept, then loudness normalisation."""
     filters = []
+    if v.get("max_gap"):
+        g = v["max_gap"]
+        filters.append(f"silenceremove=stop_periods=-1:stop_duration={g}:stop_threshold={v.get('gap_threshold_db', -35)}dB:"
+                       f"stop_silence={g}:detection=rms:window=0.02")
     speed = speed or v["speed"]
     if speed != 1:
         filters.append(f"atempo={speed}")

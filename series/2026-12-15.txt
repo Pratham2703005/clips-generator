@@ -1,35 +1,26 @@
-# Roast week 2 (9-15 Dec 2026), written 5 Dec on the story loop (roasts only). Replaces "Group discussion ke 3 rule"
-# (git history) with the same topic as a roast. Stakes: GD round, Riya opens. Head fake: three people talked at once,
-# she only turned the volume up. Re-hook: take someone's point, then add yours. Payoff: shouting is for the canteen.
-# Arjun + Riya.
+# Roast week 2, roast #13. Rewritten 6 Dec on the question loop (see 7 Dec): no CTA, the last line answers line 1.
 title: Interview Roast #13 | Group discussion
 cast: arjun, riya
 jobs: india-freshers, 0
 funnel: top
-hook: GD MEIN CHILLANA = OUT
-trial_hook: In a group discussion, the loudest one rarely gets picked.
+hook: GD MEIN SELECT KAUN HOTA HAI?
+trial_hook: In a group discussion, who actually gets picked?
 trial_card: GD: LOUD ≠ WIN
 threads: GD mein tumhari pehli line kya hoti hai?
-yt_last: Subscribe karo. Shaanti se.
-Arjun (strict): GD round. Topic: work from home. Riya, shuru karo.
+Arjun (strict): GD mein select kaun hota hai? Topic: work from home. Riya, shuru.
 Riya (loud, fast): WFH best hai! Traffic nahi, ghar ka khana, aur...
 Arjun (deadpan): [sfx: scratch] Teen log ek saath bol rahe the. Tumne bas volume badhaya.
 Riya (shocked): Par zor se bolne wala hi select hota hai na?
-Arjun (dry): Nahi, sunne wala. Ek mauka. Kisi ka point pakdo, phir apna jodo.
-Riya (thinking, quick): Rahul ne kaha traffic bachta hai. Haan, par team se baat dheemi hoti hai.
-Arjun (interested): Toh?
-Riya (confident): Toh hafte mein do din office. Dono fayde.
-Arjun (slow): ...Ye GD hai. Suna, joda, beech ka raasta.
+Arjun (dry): Ek mauka. Doosron ko bhi suno.
+Riya (thinking, quick): Rahul ne kaha traffic bachta hai. Haan, par team se baat dheemi hoti hai. Toh hafte mein do din office.
+Arjun (slow): ...Ye GD hai.
 Riya (cheeky): Aur chillana?
 Arjun (amused): [sfx: rimshot] Woh canteen mein.
-Arjun: Kal: paanch saal baad kahan dekhte ho. Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon.
+Arjun (calm): Toh select wahi hota hai jo kisi ka point pakde, apna jode, aur beech ka raasta de.
 
 --- description
 Group discussion tips for freshers | GD round | Interview comedy
 GD mein sabse zor se bolne wala nahi, sunke jodne wala yaad rehta hai.
 Kisi ka point pakdo, apna jodo, aur beech ka raasta do.
-
-Kal: "5 saal baad kahan dekhte ho?"
-Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
 #groupdiscussion #gdround #fresherjobs #interviewcomedy #interviewtips

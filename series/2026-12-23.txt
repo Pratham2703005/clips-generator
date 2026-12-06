@@ -1,40 +1,28 @@
-# "Interview prep" (standalone episodes, written 2026-11-10 with the ig-reel skill): one interview step per reel, a
-# searchable title, no "Din N" and no story to follow. Why: the general interview reels held best (Tell me about yourself
-# 3.1k views, Jab answer na aaye 2.0k, Apply early 2.4k) while Din 1 / Din 2 got 271 / 505.
-# Opening: a Hinglish scene that names the topic (the user: the reel that held best scored 79 on hookscore, a 93 did
-# worse). The English stake line is the trial_hook, so a trial reel tests the other kind of opening.
-# Ep 19/30 - value episode (no promotion). Length test: short (short ~25-30 s, long ~35 s; alternating, to compare in the reports).
-# 2026-11-20: dialogue rewritten as a conversation (playbook rule: the teacher reacts, the example is the learner's own story).
-title: Interview prep | Relocate karoge? Sach bolo
-cast: malhotra, riya
+# Roast #21 on the question loop (model: 2026-12-07). Rewritten 6 Dec from the "Interview prep" lecture episode (git
+# history): no CTA, no fixed length.
+title: Interview Roast #21 | Relocate karoge?
+cast: verma, riya
 jobs: india-freshers, 0
 funnel: top
-hook: 'DEKHTE HAIN' MAT BOLO
-trial_hook: Never say let's see when they ask about relocation. Say yes or no.
-trial_card: 'DEKHTE HAIN' = NO
-yt_last: Subscribe karo. 'Dekhte hain' mat bolna.
-Riya: HR ne poocha, relocate karogi? Maine bola, dekhte hain.
-Malhotra: HR ke liye dekhte hain ka matlab hai, na.
-Riya: Par seedha na bola toh reject?
-Malhotra: Kabhi kabhi. Isliye interview se pehle khud decide karo. Kya nahi kar sakti?
-Riya: Raat ki shift. Wo nahi.
-Malhotra: Toh saaf bolo, reason ke saath. Jhooth bolke join kiya, toh jaldi chhodogi.
-Riya: Shehar badalna theek hai. Toh bolun, haan, relocate kar sakti hoon?
-Malhotra: Haan. Bina dekhte hain ke.
-Riya: Matlab dekhte hain ab sirf mummy ke liye.
-Malhotra: Haan ho ya na, saaf bolo. Kal non-CS se tech job.
-Malhotra: Follow karke JOBS comment karo, channel ka link DM mein bhejti hoon. Aur main 'dekhte hain' nahi bolti.
+hook: RELOCATE KAROGE? KYA BOLEIN?
+trial_hook: "Are you willing to relocate?" What should you answer?
+trial_card: 'DEKHTE HAIN' = NA
+threads: "Relocate karoge?" pe tum kya bolte ho?
+Verma (strict): "Relocate karogi?" Iska sahi jawab kya hai? Riya?
+Riya (sweet, unsure): Sir... dekhte hain.
+Verma (deadpan): [sfx: scratch] HR ki dictionary mein "dekhte hain" ka matlab hai, na.
+Riya (shocked): Par seedha na bola toh reject?
+Verma (dry): Ek mauka. Ghar pe kya decide karke aayi ho?
+Riya (nervous, fast): Shehar badalna theek hai. Raat ki shift nahi, ghar ki zimmedari hai.
+Verma (interested): ...Saaf hai. Ye chalega.
+Riya (cheeky): Toh "dekhte hain" kab bolun?
+Verma (dry, smiling): [sfx: rimshot] Jab mummy rishte ka poochein.
+Verma (calm): Toh jawab: interview se pehle decide karo, phir saaf haan ya saaf na, reason ke saath.
 
 --- description
 Are you willing to relocate answer | Night shift interview question | HR interview tips for freshers
-Interview prep 🧳
-"Dekhte hain" = na jaisa lagta hai.
-1. Interview se pehle khud decide karo: shehar, shift
-2. Haan hai toh saaf haan
-3. Na hai toh saaf na, reason ke saath
+"Dekhte hain" HR ko na jaisa lagta hai.
+Interview se pehle khud decide karo: shehar, shift. Haan hai toh saaf haan, na hai toh saaf na, reason ke saath.
 Jhooth bolke join kiya toh jaldi chhodna padega.
 
-Kal: non-CS branch se tech job.
-Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
-
-#hrinterview #relocation #fresherjobs #interviewtips #interviewquestions
+#relocation #hrinterview #fresherjobs #interviewcomedy #interviewtips

@@ -70,18 +70,33 @@ def day_jobs(folder: Path, n: int) -> list[dict]:
     return [j for j in jobs if j.get("title") and j.get("company") and j.get("apply_url")][:n]
 
 
+def hiring_for(j: dict) -> str:
+    """'Hiring for Data & AI - Machine learning & AI' from the job's category and subcategory (user, 2026-12-06)."""
+    cat, sub = (j.get("category") or "").strip(), (j.get("subcategory") or "").strip()
+    what = f"{cat} - {sub}" if cat and sub and sub.lower() != cat.lower() else cat or sub or "freshers"
+    return f"Hiring for {what}"
+
+
+def job_block(j: dict, link: bool = True) -> str:
+    """One job in the user's order (2026-12-06): Hiring for ..., Role, Company, Apply link, Location."""
+    rows = [hiring_for(j), f"Role: {j['title']}", f"Company: {j['company']}"]
+    if link and j.get("apply_url"):
+        rows.append(f"Apply link: {j['apply_url']}")
+    if j.get("where"):
+        rows.append(f"Location: {j['where']}")
+    return "\n".join(rows)
+
+
 def build_text(jobs: list[dict], cfg: dict) -> str:
-    """Only the day's jobs (user, 2026-12-05: "only post daily 5 jobs, no content regarding video or image")."""
-    parts = []
-    if jobs:
-        rows = [f"Aaj ki {len(jobs)} fresher jobs (company career page se):"]
-        for j in jobs:
-            where = f", {j['where']}" if j.get("where") else ""
-            rows.append(f"• {j['title']} at {j['company']}{where}: {j['apply_url']}")
-        parts.append("\n".join(rows))
-    parts.append(f"Aaj ki aur jobs: {cfg['telegram_url']}")
-    text = "\n\n".join(parts)
-    return text if len(text) <= cfg["text_max"] else text[: cfg["text_max"] - 1].rsplit("\n", 1)[0]
+    """Only the day's jobs (user, 2026-12-05: "only post daily 5 jobs, no content regarding video or image"), written
+    the way a professional HR would post them, in English, with hashtags (user, 2026-12-06)."""
+    tags = " ".join(cfg.get("hashtags", []))
+    tail = [cfg.get("note", ""), f"More openings are shared every day here: {cfg['telegram_url']}", tags]
+    for k in range(len(jobs), -1, -1):  # whole jobs are dropped from the end until the post fits, never cut mid-line
+        text = "\n\n".join([job_block(j) for j in jobs[:k]] + [t for t in tail if t])
+        if len(text) <= cfg["text_max"]:
+            return text
+    return text[: cfg["text_max"]]
 
 
 LITTLE = re.compile(r"[\\|{}@\[\]()<>#*_~]")  # LinkedIn's reserved characters, backslash included

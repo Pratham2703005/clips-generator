@@ -1,41 +1,27 @@
-# 2026-11-23: one day earlier (low CGPA went back to 23 Nov). 2026-11-22: moved here from 2026-11-29 (user: 23-30 Nov is a week of the most viral topics). The lead-magnet
-# and Opener test notes below were written for its old date.
-# "Interview prep" (standalone episodes, written 2026-11-10 with the ig-reel skill): one interview step per reel, a
-# searchable title, no "Din N" and no story to follow. Why: the general interview reels held best (Tell me about yourself
-# 3.1k views, Jab answer na aaye 2.0k, Apply early 2.4k) while Din 1 / Din 2 got 271 / 505.
-# Opening: a Hinglish scene that names the topic (the user: the reel that held best scored 79 on hookscore, a 93 did
-# worse). The English stake line is the trial_hook, so a trial reel tests the other kind of opening.
-# Ep 15/30 - value episode (no promotion). Length test: short (short ~25-30 s, long ~35 s; alternating, to compare in the reports).
-# 2026-11-20: dialogue rewritten as a conversation (playbook rule: the teacher reacts, the example is the learner's own story).
-title: Interview prep | Interview ke baad 3 line ka mail
+# Roast #18 on the question loop (model: 2026-12-07). Rewritten 6 Dec from the "Interview prep" lecture episode (git
+# history): no CTA, no fixed length.
+title: Interview Roast #18 | Interview ke baad thank you mail
 cast: arjun, riya
 jobs: india-freshers, 0
-funnel: middle
-hook: INTERVIEW KE BAAD 3 LINE
-trial_hook: Send three lines after every interview. Same day, never longer.
-trial_card: 3 LINE, SAME DAY
-yt_last: Subscribe karo. Mail se fast.
-Riya: Interview achha gaya. Ab bas result ka wait.
-Arjun: Wait se pehle ek kaam. Aaj hi teen line ka mail.
-Riya: Thank you mail? Ye toh chamchagiri lagegi.
-Arjun: Lambi ho toh haan. Teen line ho toh professional. Interview mein kya yaad raha?
-Riya: Unka naya payments project. Mujhe usme interest aaya.
-Arjun: Wahi doosri line. Pehli mein dhanyavaad, role ke naam ke saath. Teesri mein, is role ka intezaar.
-Riya: Aur end mein, please select me, I am hardworking?
-Arjun: Phir mail bhi spam mein, aur tum bhi.
-Arjun: Teen line, same din. Kal remote jobs ka sach.
-Arjun: Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon. Teen line bhi nahi, ek word.
+funnel: top
+hook: INTERVIEW KE BAAD MAIL?
+trial_hook: Should you email after the interview? And what should it say?
+trial_card: 3 LINE, SAME DIN
+threads: Interview ke baad tum thank you mail bhejte ho? Kya likhte ho?
+Arjun (strict): Interview ke baad mail bhejna chahiye? Aur likhna kya hai? Riya, padho.
+Riya (sweet, fast): Respected sir, wonderful experience tha, main hardworking hoon, please select me...
+Arjun (deadpan): [sfx: scratch] Ye mail hai ya bhajan?
+Riya (shocked): Sir, emotional touch!
+Arjun (dry): Ek mauka. Teen line. Interview ki ek baat jo yaad rahi.
+Riya (bright, quick): Data analyst interview ke liye thank you. Aapke payments project mein interest aaya. Is role ka intezaar hai.
+Arjun (slow): ...Teen line. Aur maine padh bhi li.
+Riya (cheeky): Aur please select me?
+Arjun (dry): [sfx: rimshot] Woh spam folder ki favourite line hai.
+Arjun (calm): Toh haan, same din. Dhanyavaad role ke naam ke saath, interview ki ek baat, aur role ka intezaar.
 
 --- description
-Thank you email after interview for freshers | Follow up email after interview | Interview tips
-Interview prep ✉️
-Same din, 3 line:
-1. Dhanyavaad + role ka naam
-2. Interview ki ek baat jo yaad rahi
-3. "Is role mein kaam karne ka intezaar hai."
+Thank you email after interview for freshers | Follow up email after interview | Interview comedy
+Same din, teen line: dhanyavaad + role ka naam, interview ki ek baat jo yaad rahi, aur "Is role mein kaam karne ka intezaar hai."
 Na resume dobara, na "please select me".
 
-Kal: remote job ka scam kaise pehchanein.
-Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
-
-#interviewtips #emailtips #fresherjobs #jobsearchtips #hrinterview
+#thankyouemail #followupemail #fresherjobs #interviewcomedy #interviewtips

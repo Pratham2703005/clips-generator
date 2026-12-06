@@ -126,3 +126,22 @@ def test_script_sfx_cues_replace_whoosh_and_shock(tmp_path):
     # no script: the old sounds
     old = sorted((f.stem, round(t, 2)) for f, t, _ in cp.sound_inputs(cfg, tmp_path, turns, [], 8.0, print))
     assert old == [("shock", 2.3), ("shock", 6.3), ("whoosh", 2.2), ("whoosh", 4.2), ("whoosh", 6.2)]
+
+
+def test_opener_and_music_bed(tmp_path):
+    # 2026-12-06: one pattern-break sound 0.6 s in, varying with the reel; the music bed loops (start -1).
+    for name in ("open_a", "open_b"):
+        (tmp_path / f"{name}.wav").write_bytes(b"x")
+    (tmp_path / "music").mkdir()
+    (tmp_path / "music" / "bed.wav").write_bytes(b"x")
+    cfg = {"audio": {"sfx_dir": ".", "music_dir": "music", "openers": ["open_a.wav", "open_b.wav"], "opener_at": 0.6,
+                     "opener_gain_db": -6, "music_gain_db": -13}}
+    turns = [{"in": 0.0, "lines": []}]
+    picked = set()
+    for total in (20.0, 21.0, 25.3, 31.7):
+        got = {f.stem: (t, g) for f, t, g in cp.sound_inputs(cfg, tmp_path, turns, [], total, print)}
+        assert got["bed"] == (-1.0, -13)
+        opener = [k for k in got if k.startswith("open_")]
+        assert len(opener) == 1 and got[opener[0]] == (0.6, -6)
+        picked.add(opener[0])
+    assert picked == {"open_a", "open_b"}

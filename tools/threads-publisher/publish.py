@@ -126,16 +126,24 @@ def day_jobs(folder: Path, n: int) -> list[dict]:
     return [j for j in jobs if j.get("title") and j.get("company")][:n]
 
 
+def job_block(j: dict) -> str:
+    """One job like the LinkedIn post (user, 2026-12-06): Hiring for <category - subcategory>, Role, Company, Location.
+    No apply link: 500 characters hold only one or two of them; the post's link card goes to the Telegram channel."""
+    cat, sub = (j.get("category") or "").strip(), (j.get("subcategory") or "").strip()
+    what = f"{cat} - {sub}" if cat and sub and sub.lower() != cat.lower() else cat or sub or "freshers"
+    rows = [f"Hiring for {what}", f"Role: {j['title']}", f"Company: {j['company']}"]
+    if j.get("where"):
+        rows.append(f"Location: {j['where']}")
+    return "\n".join(rows)
+
+
 def jobs_text(jobs: list[dict], telegram_url: str, limit: int, tag: str = "") -> str:
     """The hiring post: one line per job (title, company, place), then where to apply. Jobs are dropped from the end,
-    never cut mid-line, until it fits `limit`; the topic tag goes only when there is room."""
-    tail = f"Apply links + roz ki fresher jobs: {telegram_url}"
+    never cut mid-line, until it fits `limit`; the topic tag goes only when there is room. Professional HR tone, in
+    English (user, 2026-12-06)."""
+    tail = f"Apply links and new openings every day: {telegram_url}"
     for k in range(len(jobs), 0, -1):
-        rows = [f"Aaj ki {k} fresher job{'s' if k > 1 else ''} (company career page se):"]
-        for j in jobs[:k]:
-            where = f", {j['where']}" if j.get("where") else ""
-            rows.append(f"• {j['title']} at {j['company']}{where}")
-        text = "\n".join(rows) + "\n\n" + tail
+        text = "\n\n".join([job_block(j) for j in jobs[:k]] + [tail])
         if len(text) <= limit:
             return text + (f"\n\n{tag}" if tag and len(text) + len(tag) + 2 <= limit else "")
     return tail[:limit]

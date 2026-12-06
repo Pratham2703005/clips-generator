@@ -1,39 +1,27 @@
-# Roast week 2 (9-15 Dec 2026), written 5 Dec on the story loop (roasts only). The week's promo episode (bottom):
-# one real job after the punch, before the CTA. Replaces "Doosre shehar ki job: pehle ye math" (git history) and takes
-# the old 13 Dec topic. Stakes: the offer hangs on the internship. Head fake: "learned a lot, team achhi thi". Re-hook:
-# one thing that came from your hands. Payoff: "learned a lot" is ours to say. Arjun + Bunty: Bunty lines high-energy.
+# Roast week 2, roast #10. Rewritten 6 Dec on the question loop (see 7 Dec). Was the week's promo (bottom, one job);
+# now a value episode: the user wants no CTA for now, only value (2026-12-06).
 title: Interview Roast #10 | Internship mein kya kiya?
 cast: arjun, bunty
-jobs: india-freshers|bangalore-tech, 1
-funnel: bottom
-hook: 'LEARNED A LOT' = KUCH NAHI
-trial_hook: "I learned a lot" tells the interviewer nothing. Say one thing you did.
+jobs: india-freshers, 0
+funnel: top
+hook: INTERNSHIP MEIN KYA KIYA?
+trial_hook: "What did you do in your internship?" "I learned a lot" is not the answer. What is?
 trial_card: 'LEARNED A LOT' = ?
 threads: Internship mein tumhara sabse kaam ka ek kaam kya tha? Ek line mein.
-yt_last: Subscribe karo. Ye bhi learned a lot hai.
-Arjun (strict): Teen mahine ki internship. Bunty, wahan kya kiya?
+Arjun (strict): "Internship mein kya kiya?" Isme kya bolna chahiye? Bunty?
 Bunty (excited, loud): Sir, learned a lot! Team bahut achhi thi!
 Arjun (deadpan): [sfx: scratch] Team ka interview baad mein. Tumne kya kiya?
 Bunty (panicking, high): Sir... meetings join ki?
 Arjun (dry): Ek mauka. Ek kaam jo tumhare haath se nikla.
 Bunty (nervous, fast, high): Support wale roz same jawab type karte the. Maine ready replies ki list banayi! Ab sab wahi use karte hain.
-Arjun (slow): ...Ye hai internship. Ek kaam, aur kya badla.
-Bunty (excited, loud): Aur learned a lot?
+Arjun (slow): ...Ye hai internship.
+Bunty (excited, loud): Aur learned a lot bhi bol doon?
 Arjun (dry): [sfx: rimshot] Woh tum nahi, hum bolenge.
-Arjun: Aaj ki fresh job, company ke career page se: {job1}. Aur jobs, link bio mein. [job: 1]
-Arjun: Kal: gap year kyun. Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon.
+Arjun (calm): Toh jawab: ek kaam jo tumne kiya, aur usse kya badla.
 
 --- description
 Internship experience interview answer for freshers | HR interview question | Interview comedy
 "Learned a lot, team achhi thi" se interviewer ko kuch nahi pata chalta.
 Ek kaam batao jo tumne khud kiya, aur usse kya badla.
-
-Job in this episode:
-{jobs}
-
-Fresh jobs from company career pages, every day: link in bio.
-
-Kal: "Gap year kyun?" ka roast.
-Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
 #internship #hrinterview #fresherjobs #interviewcomedy #interviewtips

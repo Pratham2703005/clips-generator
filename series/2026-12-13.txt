@@ -1,35 +1,26 @@
-# Roast week 2 (9-15 Dec 2026), written 5 Dec on the story loop (roasts only). Replaces "Internship mein kya kiya?"
-# (Malhotra + Bunty, a voice pair the check holds back; the topic moved to 12 Dec). Stakes: a blank year on the resume.
-# Head fake: "self discovery" / "mil gayi khud ko?". Re-hook: the truth in one line, then what the year gave you.
-# Payoff: self discovery goes in the diary. Verma + Riya.
+# Roast week 2, roast #11. Rewritten 6 Dec on the question loop (see 7 Dec): no CTA, the last line answers line 1.
 title: Interview Roast #11 | Gap year kyun?
 cast: verma, riya
 jobs: india-freshers, 0
 funnel: top
-hook: GAP YEAR? 'SELF DISCOVERY' MAT BOLO
-trial_hook: "Why the gap year?" Don't hide it. Say what you did in it.
+hook: GAP YEAR PE KYA BOLEIN?
+trial_hook: "Why the gap year?" Hide it, or explain it?
 trial_card: GAP YEAR ≠ CHHUPAO
 threads: Gap year ke sawaal pe tum kya bologe? Ek line likho.
-yt_last: Subscribe karo. Isme koi gap nahi.
-Verma (strict): Resume mein ek saal khaali hai. Riya, kyun?
+Verma (strict): Resume mein ek saal khaali. Gap year pe kya bolna chahiye? Riya?
 Riya (sweet, unsure): Sir... woh saal self discovery mein gaya.
 Verma (deadpan): [sfx: scratch] Mil gayi khud ko?
 Riya (embarrassed): Abhi dhoondh rahi hoon.
-Verma (dry): Ek mauka. Sach, ek line mein. Phir us saal kya mila.
-Riya (nervous, fast): Ek saal CA ki taiyari ki. Clear nahi hua.
-Verma (interested): Aur?
-Riya (confident): Par accounts pakke ho gaye. Isliye accounts executive ka role.
-Verma (slow): ...Ye jawab hai. Sach, aur usse kya mila.
+Verma (dry): Ek mauka. Sach bolo.
+Riya (nervous, fast): Ek saal CA ki taiyari ki. Clear nahi hua. Par accounts pakke ho gaye.
+Verma (interested): ...Ye kaam ka hai.
 Riya (cheeky): Aur self discovery, sir?
 Verma (dry, smiling): [sfx: rimshot] Woh resume mein nahi, diary mein.
-Verma: Kal: pressure handle kar loge? Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon.
+Verma (calm): Toh jawab: sach ek line mein, phir us saal se kya mila jo is role mein kaam aaye.
 
 --- description
 Gap year explanation in interview for freshers | Why gap in education | HR interview question
 Gap year chhupao mat. Sach ek line mein bolo.
 Phir batao us saal se kya mila, aur woh is role se kaise judta hai.
-
-Kal: "Pressure handle kar loge?" ka roast.
-Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
 #gapyear #hrinterview #fresherjobs #interviewcomedy #interviewtips

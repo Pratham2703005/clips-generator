@@ -12,18 +12,31 @@ from conftest import ROOT, load
 li = load("tools/linkedin-publisher/publish.py")
 rp = load("tools/report/report.py")
 CFG = tomllib.loads((ROOT / "tools/linkedin-publisher/config.toml").read_text(encoding="utf-8"))["linkedin"]
-JOBS = [{"title": "Data Analyst", "company": "Acme", "where": "Pune", "apply_url": "https://example.com/1"},
+JOBS = [{"title": "Data Analyst", "company": "Acme", "where": "Pune", "apply_url": "https://example.com/1",
+         "category": "Data & AI", "subcategory": "Data analytics"},
         {"title": "QA Intern", "company": "Beta", "where": "Noida", "apply_url": "https://example.com/2"},
         {"title": "Third", "company": "Gamma", "where": "Delhi", "apply_url": "https://example.com/3"}]
 
 
 def test_text_is_only_the_jobs_and_telegram():
+    # 2026-12-06 (user): a professional HR's post, in English, with hashtags; each job as "Hiring for <category -
+    # subcategory>", Role, Company, Apply link, Location (no "N new openings" line)
     text = li.build_text(JOBS, CFG)
-    assert text.startswith("Aaj ki 3 fresher jobs (company career page se):")
-    assert "• Data Analyst at Acme, Pune: https://example.com/1" in text and "• Third at Gamma, Delhi" in text
-    assert text.endswith("Aaj ki aur jobs: https://t.me/fresherjobs_isha")
-    assert "youtube" not in text.lower() and "#" not in text  # no reel, no video link, no hashtags
+    assert text.startswith("Hiring for Data & AI - Data analytics\nRole: Data Analyst\nCompany: Acme\n"
+                           "Apply link: https://example.com/1\nLocation: Pune\n\n")
+    assert "Hiring for freshers\nRole: Third\nCompany: Gamma" in text  # no category: a plain fallback
+    assert "openings for" not in text and "https://t.me/fresherjobs_isha" in text and "never asks for a fee" in text
+    assert text.endswith("#hiring #freshers #fresherjobs #jobsinindia #careers")
+    assert "youtube" not in text.lower() and "aaj" not in text.lower()  # no reel, no video link, no Hinglish
+    assert li.hiring_for({"category": "Sales", "subcategory": "sales"}) == "Hiring for Sales"
     assert CFG["jobs"] == 5
+
+
+def test_text_drops_whole_jobs_to_fit():
+    long = [{**j, "apply_url": j["apply_url"] + "x" * 900} for j in JOBS]
+    text = li.build_text(long, {**CFG, "text_max": 1500})
+    assert len(text) <= 1500 and "Role: Data Analyst" in text and "Role: Third" not in text and text.endswith("#careers")
+    assert "#" in li.little_text("#hiring") and li.little_text("#hiring").startswith("{hashtag|")
 
 
 def test_day_jobs_prefers_the_telegram_list(tmp_path):
@@ -63,8 +76,8 @@ def test_posts_through_the_webhook_and_records_it(tmp_path, monkeypatch):
     (tmp_path / "daily-jobs.json").write_text(json.dumps(JOBS), encoding="utf-8")
     sent = run_main(monkeypatch, tmp_path, {"MAKE_LINKEDIN_POST_WEBHOOK": "https://hook.example/abc"},
                     {"post_id": "urn:li:share:123"})
-    assert len(sent) == 1 and "Data Analyst at Acme" in sent[0]["text"] and "image_base64" not in sent[0]
-    assert r"\(company career page se\)" in sent[0]["text"]
+    assert len(sent) == 1 and "Role: Data Analyst" in sent[0]["text"] and "image_base64" not in sent[0]
+    assert r"{hashtag|\#|hiring}" in sent[0]["text"]  # sent in LinkedIn's little text format: real hashtags
     rec = json.loads((tmp_path / "posted.json").read_text(encoding="utf-8"))
     assert rec["linkedin_post_id"] == "urn:li:share:123"
     assert rec["linkedin_url"] == "https://www.linkedin.com/feed/update/urn:li:share:123/"

@@ -16,4 +16,7 @@ max_file_mb = 5                     # Make's free plan file limit: a bigger vide
 cover_seconds = 0.3                 # cover frame when compose.json has no cover_seconds
 image_width = 1080
 text_max = 3000                     # LinkedIn's limit for a post's text
+# The post reads like a professional HR's hiring update, in English, with hashtags (user, 2026-12-06).
+note = "Every role above is listed on the employer's own careers page. Please apply only through the official link: a genuine employer never asks for a fee to apply."
+hashtags = ["#hiring", "#freshers", "#fresherjobs", "#jobsinindia", "#careers"]
 timeout = 120

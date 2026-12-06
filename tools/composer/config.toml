@@ -147,8 +147,15 @@ hold = 1.5
 sfx_dir = "../../public/sfx"
 music_dir = "../../public/music"
 sfx_gain_db = -8
-# A music bed (any file in music_dir, looped) far under the voice.
-music_gain_db = -24
+# A music bed (any file in music_dir, looped) under the voice. The beds (make_music.py) sit at ~-16 LUFS, so -13 puts
+# them ~15 dB under the -14 LUFS voice (2026-12-06: -24 was inaudible on a phone).
+music_gain_db = -13
+
+# A pattern break this many seconds into the reel (2026-12-06, user: a coin-like sound 0.5-1 s in keeps people
+# watching). One of these per reel, picked by the reel's length so it varies; made by make_music.py.
+openers = ["open_coin.wav", "open_ding.wav", "open_kaching.wav", "open_pop.wav", "open_swishding.wav"]
+opener_at = 0.6
+opener_gain_db = -6
 
 # Shocked lines get the "shock" sound, at most this many times per reel and this far apart (s), or it gets annoying.
 shock_max = 2

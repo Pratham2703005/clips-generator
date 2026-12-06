@@ -488,6 +488,13 @@ def sound_inputs(cfg: dict, base: Path, turns: list[dict], cues: list[tuple[str,
         else:
             missing.add(name)
     own = script_cues(script, turns, a.get("at", {}))
+    openers = a.get("openers", [])
+    if openers:  # the pattern break just after the reel starts, a different one per reel
+        f = sfx_dir / openers[int(total * 997) % len(openers)]
+        if f.is_file():
+            out.append((f, a.get("opener_at", 0.6), a.get("opener_gain_db", -6)))
+        else:
+            missing.add(f.name)
     for t in turns[1:]:
         first = own.get(t["lines"][0].get("index")) if t["lines"] else None
         if not (first and a.get("at", {}).get(first[0], "start") == "start"):  # a script cue replaces this whoosh

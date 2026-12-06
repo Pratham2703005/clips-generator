@@ -1,34 +1,26 @@
-# Roast week 2 (9-15 Dec 2026), written 5 Dec on the story loop (roasts only). Replaces "2 offers mein se kaunsa?"
-# (git history). Stakes: sales round. Head fake: Riya lists the pen's features, Verma uses a pencil. Re-hook: ask before
-# you sell. Payoff: the pen is sold, the job is "kal batata hoon". Verma + Riya.
+# Roast week 2, roast #9. Rewritten 6 Dec on the question loop (see 7 Dec): no CTA, the last line answers line 1.
 title: Interview Roast #9 | Sell me this pen
 cast: verma, riya
 jobs: india-freshers, 0
 funnel: top
-hook: SELL ME THIS PEN
-trial_hook: "Sell me this pen" is not about the pen. Most freshers start with its features.
+hook: SELL ME THIS PEN: KAHAN SE?
+trial_hook: "Sell me this pen." Most freshers start with the pen. Where should you start?
 trial_card: PEN NAHI, ZAROORAT
 threads: "Sell me this pen" pe tumhari pehli line kya hogi?
-yt_last: Subscribe karo. Ye free hai, bechna nahi padega.
-Verma (strict): Sales round. Riya, sell me this pen.
+Verma (strict): "Sell me this pen." Shuru kahan se karte hain? Riya, becho.
 Riya (confident, fast): Sir, ye pen bahut smooth hai, blue ink, sasta, aur lamba chalta hai!
 Verma (deadpan): [sfx: scratch] Main pencil use karta hoon.
 Riya (shocked): Toh pen diya kyun?!
 Verma (dry): Dekhne ke liye ki tum bechti ho ya poochti ho. Ek mauka.
-Riya (nervous, quick): Sir... aakhri baar kab likhna tha, aur pen nahi mila?
+Riya (nervous, quick): Sir... aakhri baar kab pen chahiye tha, aur mila nahi?
 Verma (interested): ...Kal. Bank ka form.
-Riya (bright, cheeky): Toh ye jeb mein rakhiye. Agle form pe kisi se maangna nahi padega.
-Verma (slow): ...Bik gaya. Pehle zaroorat, phir pen.
-Riya (cheeky): Toh job pakki?
-Verma (dry, smiling): [sfx: rimshot] Pen pakka. Job ka kal batata hoon.
-Verma: Kal: internship mein kya kiya. Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon.
+Riya (bright, cheeky): Toh ye jeb mein rakhiye. Agli baar kisi se maangna nahi padega.
+Verma (dry, smiling): [sfx: rimshot] Bik gaya. Pencil wale ko bhi.
+Verma (calm): Toh shuru zaroorat se: pehle poocho kab chahiye tha, phir pen.
 
 --- description
 Sell me this pen best answer | Sales interview for freshers | Interview comedy
 Pen ki khoobiyan mat gino. Pehle poocho: kab zaroorat padi thi?
 Phir wahi zaroorat pen se jodo. Pehle zaroorat, phir pen.
-
-Kal: "Internship mein kya kiya?" ka roast.
-Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
 #sellmethispen #salesinterview #fresherjobs #interviewcomedy #interviewtips

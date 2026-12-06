@@ -1,51 +1,28 @@
-# 2026-11-23: one day earlier (low CGPA went back to 23 Nov). 2026-11-22: moved here from 2026-11-26 (user: 23-30 Nov is a week of the most viral topics). The lead-magnet
-# and Opener test notes below were written for its old date.
-# "Interview prep" (standalone episodes, written 2026-11-10 with the ig-reel skill): one interview step per reel, a
-# searchable title, no "Din N" and no story to follow. Why: the general interview reels held best (Tell me about yourself
-# 3.1k views, Jab answer na aaye 2.0k, Apply early 2.4k) while Din 1 / Din 2 got 271 / 505.
-# Opening: a Hinglish scene that names the topic (the user: the reel that held best scored 79 on hookscore, a 93 did
-# worse). The English stake line is the trial_hook, so a trial reel tests the other kind of opening.
-# Ep 12/30 - promo episode (jobs + the website). Length test: long (short ~25-30 s, long ~35 s; alternating, to compare in the reports).
-# 2026-11-20: dialogue rewritten as a conversation (playbook rule: the teacher reacts, the example is the learner's own story).
-# 2026-11-21: lead-magnet week (22-28 Nov, EXPERIMENTS.md): line 2 says what the viewer gets (lock-in), one
-# rehook at ~10-13 s (where the average watch ends), and the CTA asks for this topic's word; the Worker DMs the
-# template (the description's tips block) for it. Line 1 unchanged (Opener test B).
-title: Interview prep | Internship se full-time offer
+# Roast #15 on the question loop (model: 2026-12-07). Rewritten 6 Dec from the "Interview prep" promo episode (git
+# history): no CTA, no job slot (user, 2026-12-06: value only for now). Arjun + Bunty: every Bunty line high-energy.
+title: Interview Roast #15 | Internship se full-time offer
 cast: arjun, bunty
-jobs: india-freshers, 1
-funnel: bottom
-hook: INTERNSHIP = 2 MAHINE KA INTERVIEW
-trial_hook: Don't waste your internship. Three habits turn it into an offer.
+jobs: india-freshers, 0
+funnel: top
+hook: INTERNSHIP SE OFFER KAISE?
+trial_hook: How do you turn an internship into a full-time offer?
 trial_card: INTERNSHIP = INTERVIEW
-yt_last: Subscribe karo. Iska koi interview nahi.
-Bunty: Internship mil gayi! Do mahine kaam karo, certificate lo, bas.
-Arjun: Bas? Ye do mahine ka interview hai. Teen aadatein isse offer banati hain.
-Bunty: Main toh chupchaap kaam karne wala tha.
-Arjun: Chupchaap kaam ka kisi ko pata nahi chalta. Pehli aadat: har hafte manager ko teen line. Kya kiya, kahan atka, aage kya.
-Bunty: Par mujhe toh chhote kaam milenge.
-Arjun: Doosri aadat yahin kaam aati hai. Ek chhota kaam poora apne naam ka.
-Bunty: Aur full-time ka wo khud bolenge.
-Arjun: Zaroori nahi. Teesri: last do hafte mein seedha poocho.
-Bunty: Ye toh ChatGPT ne bhi nahi bataya.
-Arjun: Aur jinko abhi internship chahiye: ek website roz fresh roles ek jagah laati hai, link bio mein. Aaj: {job1}. [job: 1]
-Arjun: Do mahine ka interview. Kal coding round.
-Arjun: Follow karke INTERN comment karo, hafte wala teen line ka template DM mein bhejta hoon.
+threads: Internship ko full-time offer banane ke liye tum kya karoge?
+Arjun (strict): Internship ko full-time offer kaise banate hain? Bunty, tumhara plan?
+Bunty (excited, loud, high): Sir! Chupchaap kaam, certificate lo, bas!
+Arjun (deadpan): [sfx: scratch] Chupchaap kaam ka pata kisko chalega? Tumhe bhi nahi.
+Bunty (panicking, high): Toh roz manager ke paas jaake baithun?
+Arjun (dry): Roz nahi. Hafte mein ek baar, teen line.
+Bunty (nervous, quick, high): Kya kiya, kahan atka, aage kya?
+Arjun (interested): Haan. Aur ek chhota kaam, poora apne naam ka.
+Bunty (excited, fast, high): Aur offer woh khud de denge!
+Arjun (dry): [sfx: rimshot] Khud toh woh chai bhi nahi dete.
+Arjun (calm): Toh jawab: har hafte teen line ka update, ek kaam apne naam ka, aur last do hafte mein seedha poocho.
 
 --- description
-How to convert internship into full time job | PPO tips for interns | Fresher jobs India
-Interview prep 🧑‍💻
-Internship asal mein 2 mahine ka interview hai. 3 kaam:
-1. Har hafte manager ko 3 line: kya kiya, kahan atka, aage kya
-2. Ek kaam poora apne naam ka
-3. Last 2 hafte mein seedha poocho: full-time ka chance hai?
+How to convert internship into full time job | PPO tips for interns | Interview comedy
+Internship asal mein do mahine ka interview hai:
+Har hafte manager ko teen line (kya kiya, kahan atka, aage kya), ek kaam poora apne naam ka, aur last do hafte mein seedha poocho: full-time ka chance hai?
 Template: "Is hafte: ___ kiya. Yahan atka: ___. Agle hafte: ___."
 
-Job in this episode:
-{jobs}
-
-Fresh jobs from company career pages, every day: link in bio.
-
-Kal: coding round mein chup kyun nahi rehna.
-"INTERN" comment karo: Internship ka weekly update template + roz ki fresher jobs, DM mein bhej denge.
-
-#internship #ppo #fresherjobs #jobsearchtips #careeradvice
+#internship #ppo #fresherjobs #interviewcomedy #careeradvice

@@ -1,44 +1,28 @@
-# 2026-11-23: one day earlier (low CGPA went back to 23 Nov). 2026-11-22: moved here from 2026-11-25 (user: 23-30 Nov is a week of the most viral topics). The lead-magnet
-# and Opener test notes below were written for its old date.
-# "Interview prep" (standalone episodes, written 2026-11-10 with the ig-reel skill): one interview step per reel, a
-# searchable title, no "Din N" and no story to follow. Why: the general interview reels held best (Tell me about yourself
-# 3.1k views, Jab answer na aaye 2.0k, Apply early 2.4k) while Din 1 / Din 2 got 271 / 505.
-# Opening: a Hinglish scene that names the topic (the user: the reel that held best scored 79 on hookscore, a 93 did
-# worse). The English stake line is the trial_hook, so a trial reel tests the other kind of opening.
-# Ep 11/30 - value episode (no promotion). Length test: short (short ~25-30 s, long ~35 s; alternating, to compare in the reports).
-# 2026-11-20: dialogue rewritten as a conversation (playbook rule: the teacher reacts, the example is the learner's own story).
-# 2026-11-21: lead-magnet week (22-28 Nov, EXPERIMENTS.md): line 2 says what the viewer gets (lock-in), one
-# rehook at ~10-13 s (where the average watch ends), and the CTA asks for this topic's word; the Worker DMs the
-# template (the description's tips block) for it. Line 1 unchanged (Opener test B).
-title: Interview prep | 5 saal baad kahan dekhte ho?
-cast: malhotra, riya
+# Roast #14 on the question loop (model: 2026-12-07). Rewritten 6 Dec from the "Interview prep" lecture episode (git
+# history), user 2026-12-06: question in line 1, fun in the middle, the last line answers it; no CTA, no fixed length.
+title: Interview Roast #14 | 5 saal baad kahan dekhte ho?
+cast: verma, riya
 jobs: india-freshers, 0
 funnel: top
-hook: 5 SAAL BAAD? YE BOLO
-trial_hook: Don't joke about five years. Say a two-year plan instead.
-trial_card: 'AAPKI KURSI' = NO
-yt_last: Subscribe karo. Paanch saal baad bhi kaam aayega.
-Riya: Five years mein kahan dekhti ho, iska jawab ready hai. Aapki kursi pe!
-Malhotra: Joke hai, aur risky joke. Do saal ka plan isse kahin behtar hai. Sach mein kya chahti ho?
-Riya: Sach? Pata nahi. Shayad data mein, shayad MBA.
-Malhotra: Kisi ko nahi pata, aur interviewer ye jaanta hai. Ye sawaal plan dekhta hai. Is role mein pehle kya seekhna hai?
-Riya: SQL aur dashboards. Do saal mein inmein strong, phir team mein badi zimmedari.
-Riya: Aur yahin grow karna hai.
-Malhotra: Agar sach hai, toh bolo. MBA wali baat abhi mat bolo, plan badal sakta hai.
-Riya: Kursi wala joke doston ke liye bacha ke rakhti hoon.
-Malhotra: Paanch saal ka plan, kursi nahi. Kal internship ka asli game.
-Malhotra: Follow karke PLAN comment karo, poora sample answer DM mein bhejti hoon.
+hook: 5 SAAL BAAD? KYA BOLEIN?
+trial_hook: "Where do you see yourself in five years?" What is the right answer?
+trial_card: KURSI NAHI, PLAN
+threads: "Five years mein kahan dekhte ho?" pe tum kya bolte ho?
+Verma (strict): "Paanch saal baad kahan dekhti ho?" Sahi jawab kya hai? Riya?
+Riya (confident, cheeky): Sir, aapki kursi pe!
+Verma (deadpan): [sfx: scratch] Kursi ki EMI abhi baaki hai.
+Riya (embarrassed): Sir... sab yahi bolte hain. Confident lagta hai.
+Verma (dry): Ek mauka. Is role mein pehle kya seekhna hai?
+Riya (thinking, quick): SQL aur dashboards. Do saal mein inmein strong, phir team mein badi zimmedari.
+Verma (interested): ...Ab plan lag raha hai.
+Riya (cheeky): Aur kursi, sir?
+Verma (dry, smiling): [sfx: rimshot] Kursi doston ke liye. Plan humare liye.
+Verma (calm): Toh jawab: do saal mein is role mein strong, phir badi zimmedari. Aur yahin grow, agar sach hai.
 
 --- description
-Where do you see yourself in 5 years answer for freshers | HR interview questions
-Interview prep 🔭
-"Aapki kursi" = joke, aur risky joke. Ye sawaal plan dekhta hai:
-1. 2 saal: is role mein strong
-2. Phir: team mein badi zimmedari
-3. "Yahin grow karna chahta/chahti hoon" (agar sach hai)
-Sample: "Do saal mein is role ke skills mein strong banna hai, jaise SQL aur dashboards. Phir team mein badi zimmedari. Aur yahin grow karna chahti hoon."
+Where do you see yourself in 5 years answer for freshers | HR interview questions | Interview comedy
+"Aapki kursi" joke hai, aur risky joke. Ye sawaal plan dekhta hai:
+Do saal mein is role mein strong, phir team mein badi zimmedari, aur "yahin grow karna hai" (agar sach hai).
+Sample: "Do saal mein SQL aur dashboards mein strong banna hai. Phir team mein badi zimmedari."
 
-Kal: internship ko full-time offer mein kaise badlein.
-"PLAN" comment karo: 5 saal wala sample answer + roz ki fresher jobs, DM mein bhej denge.
-
-#hrinterview #interviewquestions #fresherjobs #interviewtips #careergoals
+#hrinterview #interviewquestions #fresherjobs #interviewcomedy #careergoals

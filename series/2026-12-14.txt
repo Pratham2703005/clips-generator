@@ -1,35 +1,27 @@
-# Roast week 2 (9-15 Dec 2026), written 5 Dec on the story loop (roasts only). Replaces "Job ka pehla hafta: 3 kaam"
-# (git history). Stakes: a deadline job. Head fake: the all-nighter "example" means he makes his own pressure. Re-hook:
-# a time when work was more and time was less. Payoff: all-nighters are missing planning. Arjun + Bunty: Bunty lines
-# high-energy (voice check).
+# Roast week 2, roast #12. Rewritten 6 Dec on the question loop (see 7 Dec): no CTA, the last line answers line 1.
+# Arjun + Bunty: every Bunty line high-energy (voice check).
 title: Interview Roast #12 | Pressure handle kar loge?
 cast: arjun, bunty
 jobs: india-freshers, 0
 funnel: top
-hook: PRESSURE? 'RAAT BHAR PADHA' NAHI
-trial_hook: "Can you handle pressure?" An all-nighter before the exam is not the answer.
+hook: 'PRESSURE HANDLE KAR LOGE?'
+trial_hook: "Can you handle pressure?" What example should you give?
 trial_card: PRESSURE = PRIORITY
 threads: Interview mein "pressure handle kar loge?" pe tumhara example kya hoga?
-yt_last: Subscribe karo. No pressure.
-Arjun (strict): Deadline wali job hai. Bunty, pressure handle kar loge?
-Bunty (excited, loud): Haan sir! Pressure mein toh main best hoon!
-Arjun (dry): Example?
-Bunty (excited, fast, high): Exam se ek raat pehle poora syllabus khatam!
+Arjun (strict): "Pressure handle kar loge?" Iska example kya do? Bunty?
+Bunty (excited, fast, high): Haan sir! Exam se ek raat pehle poora syllabus khatam!
 Arjun (deadpan): [sfx: scratch] Matlab pressure tum khud banate ho.
-Bunty (shocked): Sir?!
-Arjun (dry): Ek mauka. Jab kaam zyada tha aur time kam, tab kya kiya?
-Bunty (nervous, fast, high): Demo se ek din pehle code toot gaya! Maine pehle wahi theek kiya jo demo mein dikhna tha. Baaki baad mein.
-Arjun (slow): ...Ye hai pressure handle karna. Pehle zaroori, phir baaki.
+Bunty (shocked, high): Sir?!
+Arjun (dry): Ek mauka. Jab kaam zyada tha aur time kam.
+Bunty (nervous, fast, high): Demo se ek din pehle code toot gaya! Pehle wahi theek kiya jo demo mein dikhna tha. Baaki baad mein.
+Arjun (slow): ...Ye hai pressure.
 Bunty (excited, loud): Toh raat bhar padhai?
 Arjun (dry): [sfx: rimshot] Woh pressure nahi, planning ki kami hai.
-Arjun: Kal: group discussion. Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon.
+Arjun (calm): Toh example: kaam zyada, time kam. Tumne pehle kya chuna, aur baaki kab kiya.
 
 --- description
 Can you handle pressure interview answer for freshers | HR interview question | Interview comedy
 "Exam se ek raat pehle padha" pressure handle karna nahi hai.
 Ek waqt batao jab kaam zyada tha aur time kam: tumne pehle kya chuna, aur baaki kab kiya.
 
-Kal: group discussion ka roast.
-Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
-
-#workpressure #hrinterview #fresherjobs #interviewcomedy #interviewtips
+#pressure #hrinterview #fresherjobs #interviewcomedy #interviewtips
