@@ -305,7 +305,10 @@ def main() -> None:
     model = load_model(w, log)
     # Plain first; with the script as a hint too when enabled, keeping whichever matches the script better.
     # The hint can make Whisper skip the opening lines (2026-10-29: it started at 3.96 s), so it never runs alone.
-    prompts = [None] + ([" ".join(ln["text"] for ln in script["lines"])] if w["try_script_prompt"] else [])
+    # 2026-12-07: the hint alone let Whisper translate the Hinglish into English (35% matched, the reel was held back);
+    # a short Hinglish line in front of it (style_prompt) keeps it writing what was said: 99-100% on 5, 6 and 7 Dec.
+    hint = " ".join(x for x in [w.get("style_prompt", ""), " ".join(ln["text"] for ln in script["lines"])] if x)
+    prompts = [None] + ([hint] if w["try_script_prompt"] else [])
     best = None
     for prompt in prompts:
         if prompt and best[1] >= w["good_match"]:  # the plain pass is good enough; the hint pass once took 139 s

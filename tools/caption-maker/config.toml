@@ -22,6 +22,9 @@ compute_type = "int8"
 # Also try with the script as a hint (helps with names) and keep whichever run matches the script better.
 # Never used alone: with the hint, Whisper skipped the first 4 s on 2026-10-29.
 try_script_prompt = true
+# Put in front of that hint: Hinglish in Roman script, so Whisper writes what is said instead of translating it into
+# English (2026-12-07: the 7 Dec reel was held back at 39% matched; with this line, 100%).
+style_prompt = "Haan yaar, main bhi soch raha tha. Toh jawab kya hai? Achha, theek hai, bolo."
 # Skip the hint pass when the plain pass already matches this much of the script.
 good_match = 0.85
 # Below this share of script words matched to what Whisper heard, the timing is suspect: warn.
