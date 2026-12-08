@@ -1,0 +1,14 @@
+# jobs-post: the one format of the day's hiring post, used by Telegram (daily_jobs.py), Threads and LinkedIn.
+# 2026-12-08 (user): one category - subcategory a day with its 5 jobs (never one job each from many), India + remote,
+# then where to find more (Apify), the Telegram channel and the Instagram page.
+
+[links]
+telegram_url = "https://t.me/fresherjobs_isha"
+instagram_url = "https://www.instagram.com/isha.07007/"
+apify_url = "https://apify.com/pk07007/ats-jobs-api"
+
+[text]
+heading = "🚨 Hiring for {category} - {subcategory}:"
+more = "Need more {subcategory} jobs? {apify_url}"
+channel = "Join the channel so you never miss daily jobs: {telegram_url}"
+prep = "Follow here for interview prep: {instagram_url}"

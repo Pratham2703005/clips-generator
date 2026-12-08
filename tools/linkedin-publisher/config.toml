@@ -9,14 +9,13 @@ webhook_env = "MAKE_LINKEDIN_POST_WEBHOOK"
 api_key_env = "MAKE_LINKEDIN_API_KEY"  # the webhook's API key (sent as x-make-apikey); "" = none
 env_files = ["../../.env"]          # for runs on the PC; the workflow passes repository secrets instead
 page_url = "https://www.linkedin.com/company/144151724/"
-telegram_url = "https://t.me/fresherjobs_isha"
-jobs = 5                            # the day's first jobs (user, 2026-12-05: 5 a day) (daily-jobs.json from the Telegram jobs step, else the reel's)
+jobs = 5                            # the day's jobs (user, 2026-12-05: 5 a day), from daily-jobs.json (the Telegram jobs step)
 post_as = "text"                    # text | image (the reel's cover frame) | video (reel.mp4); user, 2026-12-05: text for now
 max_file_mb = 5                     # Make's free plan file limit: a bigger video falls back to the image, then text
 cover_seconds = 0.3                 # cover frame when compose.json has no cover_seconds
 image_width = 1080
 text_max = 3000                     # LinkedIn's limit for a post's text
-# The post reads like a professional HR's hiring update, in English, with hashtags (user, 2026-12-06).
-note = "Every role above is listed on the employer's own careers page. Please apply only through the official link: a genuine employer never asks for a fee to apply."
+# The text is tools/jobs-post's format, the same as Telegram and Threads (user, 2026-12-08), then these hashtags
+# (user, 2026-12-06: a professional HR's post, in English, with hashtags).
 hashtags = ["#hiring", "#freshers", "#fresherjobs", "#jobsinindia", "#careers"]
 timeout = 120

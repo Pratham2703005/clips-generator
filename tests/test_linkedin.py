@@ -12,39 +12,38 @@ from conftest import ROOT, load
 li = load("tools/linkedin-publisher/publish.py")
 rp = load("tools/report/report.py")
 CFG = tomllib.loads((ROOT / "tools/linkedin-publisher/config.toml").read_text(encoding="utf-8"))["linkedin"]
-JOBS = [{"title": "Data Analyst", "company": "Acme", "where": "Pune", "apply_url": "https://example.com/1",
-         "category": "Data & AI", "subcategory": "Data analytics"},
-        {"title": "QA Intern", "company": "Beta", "where": "Noida", "apply_url": "https://example.com/2"},
-        {"title": "Third", "company": "Gamma", "where": "Delhi", "apply_url": "https://example.com/3"}]
+JOBS = [{"title": "Data Analyst", "company": "Acme", "where": "Pune, India", "work_mode": "onsite", "apply_url": "https://example.com/1",
+         "category": "Data & AI", "subcategory": "Analytics & BI", "posted": "yesterday"},
+        {"title": "QA Intern", "company": "Beta", "where": "Remote", "work_mode": "remote", "apply_url": "https://example.com/2",
+         "category": "Data & AI", "subcategory": "Analytics & BI"},
+        {"title": "Third", "company": "Gamma", "where": "Delhi, India", "apply_url": "https://example.com/3",
+         "category": "Data & AI", "subcategory": "Analytics & BI"}]
 
 
-def test_text_is_only_the_jobs_and_telegram():
-    # 2026-12-06 (user): a professional HR's post, in English, with hashtags; each job as "Hiring for <category -
-    # subcategory>", Role, Company, Apply link, Location (no "N new openings" line)
+def test_text_is_the_shared_format_with_hashtags():
+    # 2026-12-08 (user): "on linkedin we gonna have same format" as Telegram: one category - subcategory, numbered jobs
     text = li.build_text(JOBS, CFG)
-    assert text.startswith("Hiring for Data & AI - Data analytics\nRole: Data Analyst\nCompany: Acme\n"
-                           "Apply link: https://example.com/1\nLocation: Pune\n\n")
-    assert "Hiring for freshers\nRole: Third\nCompany: Gamma" in text  # no category: a plain fallback
-    assert "openings for" not in text and "https://t.me/fresherjobs_isha" in text and "never asks for a fee" in text
+    assert text.startswith("🚨 Hiring for Data & AI - Analytics & BI:\n\n1. Data Analyst\nPune, India · On-site\nAcme\n"
+                           "https://example.com/1\n\n2. QA Intern\nAnywhere · Remote\nBeta\nhttps://example.com/2\n\n3. Third\nDelhi, India\nGamma")
+    assert "https://t.me/fresherjobs_isha" in text and "instagram.com/isha.07007" in text and "apify.com" in text
     assert text.endswith("#hiring #freshers #fresherjobs #jobsinindia #careers")
-    assert "youtube" not in text.lower() and "aaj" not in text.lower()  # no reel, no video link, no Hinglish
-    assert li.hiring_for({"category": "Sales", "subcategory": "sales"}) == "Hiring for Sales"
+    assert "yesterday" not in text and "youtube" not in text.lower() and "aaj" not in text.lower()
     assert CFG["jobs"] == 5
 
 
 def test_text_drops_whole_jobs_to_fit():
     long = [{**j, "apply_url": j["apply_url"] + "x" * 900} for j in JOBS]
     text = li.build_text(long, {**CFG, "text_max": 1500})
-    assert len(text) <= 1500 and "Role: Data Analyst" in text and "Role: Third" not in text and text.endswith("#careers")
+    assert len(text) <= 1500 and "1. Data Analyst" in text and "3. Third" not in text and text.endswith("#careers")
     assert "#" in li.little_text("#hiring") and li.little_text("#hiring").startswith("{hashtag|")
 
 
-def test_day_jobs_prefers_the_telegram_list(tmp_path):
+def test_day_jobs_only_from_the_telegram_list(tmp_path):
     (tmp_path / "daily-jobs.json").write_text(json.dumps(JOBS), encoding="utf-8")
     (tmp_path / "brief.json").write_text(json.dumps({"jobs": [{"title": "X", "company": "Y", "apply_url": "u"}]}), encoding="utf-8")
     assert [j["company"] for j in li.day_jobs(tmp_path, 2)] == ["Acme", "Beta"]
     (tmp_path / "daily-jobs.json").unlink()
-    assert [j["company"] for j in li.day_jobs(tmp_path, 2)] == ["Y"]
+    assert li.day_jobs(tmp_path, 2) == []  # 2026-12-08: the reel's mixed jobs never stand in for the day's subcategory
 
 
 def run_main(monkeypatch, folder, env: dict, answer: dict | None = None):
@@ -76,7 +75,7 @@ def test_posts_through_the_webhook_and_records_it(tmp_path, monkeypatch):
     (tmp_path / "daily-jobs.json").write_text(json.dumps(JOBS), encoding="utf-8")
     sent = run_main(monkeypatch, tmp_path, {"MAKE_LINKEDIN_POST_WEBHOOK": "https://hook.example/abc"},
                     {"post_id": "urn:li:share:123"})
-    assert len(sent) == 1 and "Role: Data Analyst" in sent[0]["text"] and "image_base64" not in sent[0]
+    assert len(sent) == 1 and "1. Data Analyst" in sent[0]["text"] and "image_base64" not in sent[0]
     assert r"{hashtag|\#|hiring}" in sent[0]["text"]  # sent in LinkedIn's little text format: real hashtags
     rec = json.loads((tmp_path / "posted.json").read_text(encoding="utf-8"))
     assert rec["linkedin_post_id"] == "urn:li:share:123"
@@ -134,4 +133,4 @@ def test_report_reads_linkedin_stats_and_tracks_growth(monkeypatch):
 
 
 def test_little_text_escapes_and_keeps_hashtags():
-    assert li.little_text("Fix (3 step) a_b #fresherjobs") == "Fix \(3 step\) a\_b {hashtag|\#|fresherjobs}"
+    assert li.little_text("Fix (3 step) a_b #fresherjobs") == r"Fix \(3 step\) a\_b {hashtag|\#|fresherjobs}"

@@ -6,8 +6,8 @@ telegram-publisher: posts the day's reel to the Telegram channel (@fresherjobs_i
 Needs TELEGRAM_BOT_TOKEN (BotFather; the bot is an admin of the channel with "Post Messages") and TELEGRAM_CHANNEL
 (@fresherjobs_isha), from repository secrets in the workflow or .env on the PC.
 sendVideo with the reel (vertical, streamable, with a cover thumbnail cut at compose.json's cover_seconds when ffmpeg is
-there). The caption is only the episode's title, the jobs in the reel and the app link, when the reel has them
-(channel_text). A caption is capped at 1024 characters, so a longer one is split at a line break and the rest
+there). The caption is only the episode's title, the jobs in the reel and the app link, when the reel has them, and the
+same reel's Instagram link once the Instagram step has posted it (channel_text). A caption is capped at 1024 characters, so a longer one is split at a line break and the rest
 follows as a text message (no link previews).
 Writes telegram_message_id / telegram_url / telegram_posted_at into posted.json and skips when they are already there.
 The bot token is part of every Bot API URL, so no URL is ever printed.
@@ -33,7 +33,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 DEFAULT_CONFIG = Path(__file__).resolve().parent / "config.toml"
-JOBS_IN_DAILY_POST = True  # daily_jobs.py posts the reel's jobs with the day's others
 
 
 def load_env_files(paths: list[Path]) -> None:
@@ -122,15 +121,19 @@ def channel_text(folder: Path) -> str:
     tips = reel_tips(desc)
     if tips:
         parts.append(tips)
-    # the reel's jobs go in the day's jobs post now (daily_jobs.py, user 2026-11-18: less text, more links), not here
+    # a promo reel's own jobs go with it: the day's jobs post is one subcategory now (2026-12-08) and no longer adds them
     jobs = re.findall(r"^- (.+?)\s*\n\s+Apply: (\S+)", desc, flags=re.M)
-    if jobs and not JOBS_IN_DAILY_POST:
+    if jobs:
         head = "Job in this reel:" if len(jobs) == 1 else "Jobs in this reel:"
         parts.append(head + "\n" + "\n".join(f"- {what}\n  Apply: {url}" for what, url in jobs))
     platform = brief.get("platform") or {}
     if platform.get("url") and platform.get("id") != "landing" and platform["url"] in desc:
         name = platform.get("name") or platform.get("id", "App")
         parts.append(f"{name[:1].upper() + name[1:]}: {platform['url']}")
+    # the same reel on Instagram (user, 2026-12-08); the Instagram step runs first and writes its permalink
+    ig = read_json(folder / "posted.json").get("permalink")
+    if ig:
+        parts.append(f"Watch it on Instagram: {ig}")
     return "\n\n".join(parts)
 
 

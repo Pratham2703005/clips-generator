@@ -4,9 +4,10 @@ threads-publisher: the day's post on Threads (@isha.07007): the day's jobs as a 
     python tools/threads-publisher/publish.py --folder content/<date> [--as jobs|reel] [--dry-run]
 
 Jobs (user, 2026-12-05: "threads me bhi reel post ki jagah linkedin jesi hiring post"): `post_as = "jobs"` posts the
-first `jobs` jobs (daily-jobs.json from the Telegram jobs step, else the reel's own in brief.json) as a text post:
-title, company and place per job, then the Telegram channel, which also goes in as the post's link card. No apply
-links: five career-page links (~80-120 characters each) don't fit Threads' 500 characters; the channel has them.
+first `jobs` jobs (daily-jobs.json from the Telegram jobs step; nothing without it) in tools/jobs-post's
+format, the same as Telegram and LinkedIn (2026-12-08): one category - subcategory, numbered jobs with their apply
+links, then the Apify / channel / Instagram links. That is more than Threads' 500 characters, so it goes up as a
+thread: the first post, then replies, each answering the one before.
 It needs no reel, so it posts on a day the reel fails. Without any jobs it posts nothing and says so.
 
 Reel (`post_as = "reel"`, the old way):
@@ -27,6 +28,7 @@ and by the report.
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import os
 import re
@@ -43,6 +45,9 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 DEFAULT_CONFIG = Path(__file__).resolve().parent / "config.toml"
+_spec = importlib.util.spec_from_file_location("jobs_post", Path(__file__).resolve().parents[1] / "jobs-post" / "jobs_post.py")
+jobs_post = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(jobs_post)
 API = "https://graph.threads.net/v1.0"
 
 
@@ -118,42 +123,26 @@ def read_json(path: Path) -> dict | list:
 
 
 def day_jobs(folder: Path, n: int) -> list[dict]:
-    """The day's first n jobs: daily-jobs.json (the Telegram jobs step), else the reel's own (brief.json)."""
+    """The day's first n jobs from the Telegram jobs step (daily-jobs.json) only: the reel's own (brief.json) mix
+    categories, and a post is one category - subcategory (2026-12-08)."""
     jobs = read_json(folder / "daily-jobs.json")
-    if not isinstance(jobs, list) or not jobs:
-        brief = read_json(folder / "brief.json")
-        jobs = brief.get("jobs", []) if isinstance(brief, dict) else []
+    jobs = jobs if isinstance(jobs, list) else []
     return [j for j in jobs if j.get("title") and j.get("company")][:n]
 
 
-def job_block(j: dict) -> str:
-    """One job like the LinkedIn post (user, 2026-12-06): Hiring for <category - subcategory>, Role, Company, Location.
-    No apply link: 500 characters hold only one or two of them; the post's link card goes to the Telegram channel."""
-    cat, sub = (j.get("category") or "").strip(), (j.get("subcategory") or "").strip()
-    what = f"{cat} - {sub}" if cat and sub and sub.lower() != cat.lower() else cat or sub or "freshers"
-    rows = [f"Hiring for {what}", f"Role: {j['title']}", f"Company: {j['company']}"]
-    if j.get("where"):
-        rows.append(f"Location: {j['where']}")
-    return "\n".join(rows)
+def jobs_thread(jobs: list[dict], limit: int, tag: str = "") -> list[str]:
+    """The day's hiring post in tools/jobs-post's format (user, 2026-12-08: the same as Telegram and LinkedIn, apply links
+    included). Five jobs with their links don't fit 500 characters, so it goes up as a thread: the first post and replies."""
+    return jobs_post.thread(jobs, limit, tag)
 
 
-def jobs_text(jobs: list[dict], telegram_url: str, limit: int, tag: str = "") -> str:
-    """The hiring post: one line per job (title, company, place), then where to apply. Jobs are dropped from the end,
-    never cut mid-line, until it fits `limit`; the topic tag goes only when there is room. Professional HR tone, in
-    English (user, 2026-12-06)."""
-    tail = f"Apply links and new openings every day: {telegram_url}"
-    for k in range(len(jobs), 0, -1):
-        text = "\n\n".join([job_block(j) for j in jobs[:k]] + [tail])
-        if len(text) <= limit:
-            return text + (f"\n\n{tag}" if tag and len(text) + len(tag) + 2 <= limit else "")
-    return tail[:limit]
-
-
-def post_text(user: str, token: str, text: str, link: str, poll: dict) -> str:
-    """A text post with a link card; returns the published media id."""
+def post_text(user: str, token: str, text: str, link: str, poll: dict, reply_to: str = "") -> str:
+    """A text post (a reply when `reply_to` is set) with an optional link card; returns the published media id."""
     fields = {"media_type": "TEXT", "text": text}
     if link:
         fields["link_attachment"] = link
+    if reply_to:
+        fields["reply_to_id"] = reply_to
     c = call("POST", f"{user}/threads", token, fields)["id"]
     deadline = time.time() + poll["max_minutes"] * 60
     while True:  # text containers are usually ready at once; Meta still asks to check before publishing
@@ -238,7 +227,7 @@ def main() -> None:
     video = folder / "reel.mp4"
     jobs = day_jobs(folder, th.get("jobs", 5)) if kind == "jobs" else []
     if kind == "jobs" and not jobs:
-        print(f"no jobs for {folder.name} (no daily-jobs.json or brief.json jobs): nothing posted on Threads")
+        print(f"no jobs for {folder.name} (no daily-jobs.json from the Telegram jobs step): nothing posted on Threads")
         return
     if kind == "reel" and not video.is_file():
         sys.exit(f"no reel at {video}")
@@ -251,8 +240,9 @@ def main() -> None:
     if left is not None and left < 14:
         print("::warning::Threads token expires soon: generate a new one and run tools/threads-publisher/get_token.py --long")
     if kind == "jobs":
-        text = jobs_text(jobs, th["telegram_url"], th["text_max"], th.get("jobs_tag", ""))
-        print(f"jobs post: {len(jobs)} jobs, text {len(text)} characters, link card {th['telegram_url']}")
+        pieces = jobs_thread(jobs, th["text_max"], th.get("jobs_tag", ""))
+        text = "\n\n--- reply ---\n\n".join(pieces)
+        print(f"jobs post: {len(jobs)} jobs in {len(pieces)} posts ({', '.join(str(len(x)) for x in pieces)} characters)")
     else:
         text = threads_text(folder, th["text_max"], th.get("site_url", ""), th.get("question_topic_tag", True))
         print(f"reel: {video} ({video.stat().st_size / 1e6:.1f} MB), text {len(text)} characters")
@@ -266,9 +256,13 @@ def main() -> None:
         print(f"Threads post already up: {record.get('threads_url') or record['threads_id']}")
         return
     if kind == "jobs":
-        media = post_text(user, token, text, th["telegram_url"], cfg["poll"])
+        media = post_text(user, token, pieces[0], "", cfg["poll"])
+        replies, last = [], media
+        for piece in pieces[1:]:   # each reply answers the one before, so they read in order
+            last = post_text(user, token, piece, "", cfg["poll"], reply_to=last)
+            replies.append(last)
         link = call("GET", media, token, {"fields": "permalink"}).get("permalink", "")
-        record.update({"threads_id": media, "threads_url": link, "threads_kind": "jobs",
+        record.update({"threads_id": media, "threads_url": link, "threads_kind": "jobs", "threads_reply_ids": replies,
                        "threads_posted_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
         record_path.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
         print(f"Threads post up: {link or media}")

@@ -127,19 +127,20 @@ def test_threads_falls_back_to_the_description(reel_folder):
 
 
 def test_threads_jobs_post(tmp_path):
-    # 2026-12-05 (user: "threads me bhi reel post ki jagah linkedin jesi hiring post"): the day's jobs, no apply links
-    jobs = [{"title": f"Graduate Engineer {i}", "company": f"Company{i}", "where": "Bengaluru", "category": "Software Engineering",
-             "subcategory": "General software", "apply_url": f"https://careers.example.com/jobs/{i}" + "x" * 80} for i in range(5)]
+    # 2026-12-08 (user): the same format as Telegram and LinkedIn, apply links included, so it goes up as a thread
+    jobs = [{"title": f"Graduate Engineer {i}", "company": f"Company{i}", "where": "Bengaluru, India", "work_mode": "onsite",
+             "category": "Software Engineering", "subcategory": "Backend",
+             "apply_url": f"https://careers.example.com/jobs/{i}" + "x" * 80} for i in range(5)]
     (tmp_path / "daily-jobs.json").write_text(json.dumps(jobs + [{"title": "No company"}]), encoding="utf-8")
     got = th.day_jobs(tmp_path, 5)
     assert [j["company"] for j in got] == [f"Company{i}" for i in range(5)]
-    text = th.jobs_text(got, "https://t.me/fresherjobs_isha", 500, "#fresherjobs")
-    # 2026-12-06 (user): each job as "Hiring for <category - subcategory>", Role, Company, Location; jobs that don't fit are dropped
-    assert text.startswith("Hiring for Software Engineering - General software\nRole: Graduate Engineer 0\nCompany: Company0\nLocation: Bengaluru")
-    assert "careers.example.com" not in text and "https://t.me/fresherjobs_isha" in text
-    assert text.endswith("#fresherjobs") and len(text) <= 500
-    short = th.jobs_text(got, "https://t.me/fresherjobs_isha", 200, "#fresherjobs")  # whole jobs dropped, never cut
-    assert len(short) <= 200 and short.startswith("Hiring for Software Engineering") and "Company1" not in short
+    pieces = th.jobs_thread(got, 500, "#fresherjobs")
+    assert len(pieces) > 1 and all(len(p) <= 500 for p in pieces)
+    assert pieces[0].startswith("🚨 Hiring for Software Engineering - Backend:\n\n1. Graduate Engineer 0\nBengaluru, India · On-site\nCompany0\nhttps://careers.example.com/jobs/0")
+    whole = "\n\n".join(pieces)
+    assert all(f"{i + 1}. Graduate Engineer {i}" in whole and f"jobs/{i}" in whole for i in range(5))  # every job, whole
+    assert "https://t.me/fresherjobs_isha" in pieces[-1] and "instagram.com/isha.07007" in pieces[-1]
+    assert "apify.com" in pieces[-1] and pieces[-1].endswith("#fresherjobs")
     assert th.day_jobs(tmp_path / "missing", 5) == []
 
 
@@ -165,7 +166,8 @@ def test_telegram_channel_text(reel_folder):
                                             encoding="utf-8")
     t = tg.channel_text(reel_folder)
     assert t.startswith("Interview prep | Test")
-    assert "Apply:" not in t  # the reel's jobs go in the day's jobs post (daily_jobs.py), 2026-11-18
+    # a promo reel's own jobs go with it again (2026-12-08): the day's jobs post is one subcategory and leaves them out
+    assert ("Apply:" in t) == ("Apply:" in (reel_folder / "description.txt").read_text(encoding="utf-8"))
     assert t.endswith("N8n: https://n8n.io/workflows/1")
     cap, rest = tg.caption_parts(reel_folder, 20, 4096)
     assert len(cap) <= 20 and rest
@@ -175,13 +177,46 @@ dj = load("tools/telegram-publisher/daily_jobs.py")
 
 
 def test_daily_jobs_message():
+    # 2026-12-08 (user): "🚨 Hiring for category - subcategory:", numbered title / place · mode / company / link, no "yesterday"
+    jobs = [{"title": "Data Analyst <Fresher> " + "x" * 80, "company": "A&B", "where": "Pune, India", "work_mode": "hybrid",
+             "posted": "yesterday", "apply_url": "https://x.com/a?b=1&c=2", "category": "Data & AI", "subcategory": "Analytics & BI"},
+            {"title": "BI Intern", "company": "C", "where": "Remote (India)", "work_mode": "remote", "apply_url": "https://c.io/1",
+             "category": "Data & AI", "subcategory": "Analytics & BI"}]
+    m = dj.message(jobs)
+    assert m.startswith("🚨 Hiring for Data &amp; AI - Analytics &amp; BI:\n\n1. Data Analyst &lt;Fresher&gt;")
+    assert "\nPune, India · Hybrid\nA&amp;B\nhttps://x.com/a?b=1&amp;c=2\n\n2. BI Intern\nIndia · Remote\nC\nhttps://c.io/1" in m
+    assert "yesterday" not in m and "…" in m
+    assert "Need more Analytics &amp; BI jobs? https://apify.com/pk07007/ats-jobs-api" in m
+    assert m.endswith("Follow here for interview prep: https://www.instagram.com/isha.07007/")
+
+
+def test_daily_jobs_one_subcategory(monkeypatch):
+    # 2026-12-08 (user): 5 jobs of ONE subcategory, never one job each from many; a short one is passed over
     from datetime import date
-    jobs = [{"title": "Data Analyst <Fresher> " + "x" * 80, "company": "A&B", "where": "Pune, India", "posted": "today",
-             "apply_url": "https://x.com/a?b=1&c=2", "tag": "data"}]
-    m = dj.message(jobs, date(2026, 11, 18), "Doston ko bhejo")
-    assert m.startswith("🔥 <b>Aaj ki 1 fresher jobs</b> · 18 Nov")
-    assert "&lt;Fresher&gt;" in m and "A&amp;B" in m and 'href="https://x.com/a?b=1&amp;c=2"' in m and "#data" in m
-    assert "…" in m and m.endswith("Doston ko bhejo")
+
+    def job(i, sub, co=None):
+        return {"title": f"Role {i}", "company": co or f"Co{i}", "where": "Pune, India", "apply_url": f"https://j/{i}",
+                "category": "Data & AI", "subcategory": sub}
+    feed = {"Data & AI › Analytics & BI": [job(1, "Analytics & BI"), job(2, "Analytics & BI")],
+            "Data & AI › Data engineering": [job(i, "Data engineering") for i in range(3, 6)] + [job(6, "Analytics & BI")]
+            + [job(7, "Data engineering", co="Co3")] + [job(i, "Data engineering") for i in range(8, 10)]}
+    asked = []
+    monkeypatch.setenv("JOB_FEED_API_KEY", "k")
+    monkeypatch.setattr(dj.prep, "choose_jobs", lambda cfg, key, f, *a, **k: (asked.append(f), ([], feed[f["subcategories"]]))[1])
+    monkeypatch.setattr(dj.prep, "link_is_live", lambda url: True)
+    subs = list(feed)
+    day = date.fromordinal(len(subs) * 1000)               # starts at the first subcategory
+    got = dj.pick_jobs(5, subs, {"countries": "India", "includeWorldwideRemote": "true"}, day, log=lambda *_: None)
+    assert [j["title"] for j in got] == ["Role 3", "Role 4", "Role 5", "Role 8", "Role 9"]  # other subcategory and repeat company out
+    assert {j["subcategory"] for j in got} == {"Data engineering"}
+    assert asked[0] == {"countries": "India", "includeWorldwideRemote": "true", "subcategories": "Data & AI › Analytics & BI"}
+    feed["Data & AI › Data engineering"] = feed["Data & AI › Data engineering"][:2]
+    assert len(dj.pick_jobs(5, subs, {}, day, log=lambda *_: None)) == 2  # none has 5: the fullest one, still one subcategory
+
+
+def test_telegram_reel_has_the_instagram_link(reel_folder):
+    (reel_folder / "posted.json").write_text(json.dumps({"permalink": "https://www.instagram.com/reel/abc/"}), encoding="utf-8")
+    assert tg.channel_text(reel_folder).endswith("Watch it on Instagram: https://www.instagram.com/reel/abc/")
 
 
 def test_telegram_value_episode_has_no_jobs(reel_folder):

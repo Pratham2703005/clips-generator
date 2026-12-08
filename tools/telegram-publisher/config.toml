@@ -11,20 +11,37 @@ width = 1080                      # the reel's size, so the player shows it vert
 height = 1920
 cover_seconds = 2.2               # thumbnail frame when compose.json has no cover_seconds
 
-# daily_jobs.py (user, 2026-11-18): one short message of fresh jobs a day, whatever the reel is about. The reel's own jobs
-# go first, then one per niche (the niche names are content-data-preparation's [niches]), starting at a different niche
-# each day. One channel with a hashtag per job, not a channel per niche (2 subscribers today; revisit at ~500).
+# daily_jobs.py: one message of fresh jobs a day, whatever the reel is about (user, 2026-11-18). Since 2026-12-08 (user):
+# all `count` jobs from ONE category - subcategory ("single category/subcategory's 5 jobs, not 1 of many"), India +
+# remote; the text format is tools/jobs-post (also used by Threads and LinkedIn).
 [daily_jobs]
 count = 5
 # never in the daily post: gig, freelance, volunteer and commission-only work
 exclude_titles = '\b(gig|freelance|volunteer|unpaid|commission only|mystery)\b'
-footer = "Roz 5 nayi fresher jobs, seedha company ki site se. Doston ko bhejo 🙌"
-niches = [
-  { niche = "india-freshers", tag = "freshers" },
-  { niche = "data-ai", tag = "data" },
-  { niche = "bangalore-tech", tag = "software" },
-  { niche = "remote-india", tag = "remote" },
-  { niche = "support-india", tag = "support" },
-  { niche = "sales-sdr", tag = "sales" },
-  { niche = "marketing", tag = "marketing" },
+# India + remote: jobs in India (onsite, hybrid, remote-in-India) and remote jobs open worldwide (/jobs query parameters)
+filters = { countries = "India", includeWorldwideRemote = "true" }
+# One a day, in this order from a different start each day ("Category › Subcategory", the feed's /categories names);
+# a subcategory without `count` usable jobs today is skipped for the next. Roles a fresher can get.
+subcategories = [
+  "Software Engineering › Backend",
+  "Data & AI › Analytics & BI",
+  "Customer Support & Success › Customer support & service",
+  "Software Engineering › Frontend",
+  "Sales & Business Development › Sales development (SDR / BDR)",
+  "Software Engineering › QA & Test",
+  "Marketing & Content › Content, writing & editing",
+  "Data & AI › Data engineering",
+  "Customer Support & Success › Technical support",
+  "Software Engineering › Full-stack",
+  "Finance & Accounting › Accounting & bookkeeping",
+  "HR & Recruiting › Recruiting & talent acquisition",
+  "Data & AI › Machine learning & AI",
+  "Marketing & Content › SEO, paid & growth",
+  "Software Engineering › Mobile",
+  "IT & Support › Helpdesk & desktop support",
+  "Operations & Admin › Business analysis & strategy",
+  "DevOps, Cloud & Infrastructure › DevOps / SRE / Cloud",
+  "Product & Design › Design & UX",
+  "Sales & Business Development › Business development & partnerships",
+  "Software Engineering › General software",
 ]

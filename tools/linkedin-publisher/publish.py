@@ -4,8 +4,9 @@ linkedin-publisher: the day's post on the LinkedIn Page "Isha - Job Shorts" (use
     python tools/linkedin-publisher/publish.py --folder content/<date> [--as text|image|video] [--dry-run]
 
 Only the day's jobs (user, 2026-12-05: "only post daily 5 jobs, no content regarding video or image"): the first
-`jobs` jobs (daily-jobs.json from the Telegram jobs step, else the reel's own in brief.json) and "Aaj ki aur jobs" + the
-Telegram channel. No reel text, no video link, so it posts even on a day the reel fails.
+`jobs` jobs (daily-jobs.json from the Telegram jobs step; nothing without it) in tools/jobs-post's format,
+the same as Telegram and Threads (2026-12-08), plus the hashtags. No reel text, no video link, so it posts even on a day
+the reel fails.
 
 What goes with the text is `post_as` in config.toml (or --as), one Make scenario for all three (user, 2026-12-05:
 "flexible ... image, reel or only text"):
@@ -24,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import importlib.util
 import json
 import os
 import re
@@ -39,6 +41,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_CONFIG = HERE / "config.toml"
+_spec = importlib.util.spec_from_file_location("jobs_post", HERE.parent / "jobs-post" / "jobs_post.py")
+jobs_post = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(jobs_post)
 
 
 def load_env_files(paths: list[Path]) -> None:
@@ -58,45 +63,18 @@ def read_json(path: Path) -> dict | list:
         return {}
 
 
-# lines that belong to Instagram only (the DM ask, the bio link) or to another section
-SKIP = re.compile(r"link in bio|\bcomment karo\b|\bDM mein\b|^#|^kal\b|^job in this episode|^- .+ at .+|^\s*apply:", re.I)
-
-
 def day_jobs(folder: Path, n: int) -> list[dict]:
+    """The day's jobs from the Telegram jobs step only: the reel's own (brief.json) mix categories, and a post is one
+    category - subcategory (2026-12-08). No daily-jobs.json: nothing to post."""
     jobs = read_json(folder / "daily-jobs.json")
-    if not isinstance(jobs, list) or not jobs:
-        brief = read_json(folder / "brief.json")
-        jobs = brief.get("jobs", []) if isinstance(brief, dict) else []
+    jobs = jobs if isinstance(jobs, list) else []
     return [j for j in jobs if j.get("title") and j.get("company") and j.get("apply_url")][:n]
 
 
-def hiring_for(j: dict) -> str:
-    """'Hiring for Data & AI - Machine learning & AI' from the job's category and subcategory (user, 2026-12-06)."""
-    cat, sub = (j.get("category") or "").strip(), (j.get("subcategory") or "").strip()
-    what = f"{cat} - {sub}" if cat and sub and sub.lower() != cat.lower() else cat or sub or "freshers"
-    return f"Hiring for {what}"
-
-
-def job_block(j: dict, link: bool = True) -> str:
-    """One job in the user's order (2026-12-06): Hiring for ..., Role, Company, Apply link, Location."""
-    rows = [hiring_for(j), f"Role: {j['title']}", f"Company: {j['company']}"]
-    if link and j.get("apply_url"):
-        rows.append(f"Apply link: {j['apply_url']}")
-    if j.get("where"):
-        rows.append(f"Location: {j['where']}")
-    return "\n".join(rows)
-
-
 def build_text(jobs: list[dict], cfg: dict) -> str:
-    """Only the day's jobs (user, 2026-12-05: "only post daily 5 jobs, no content regarding video or image"), written
-    the way a professional HR would post them, in English, with hashtags (user, 2026-12-06)."""
-    tags = " ".join(cfg.get("hashtags", []))
-    tail = [cfg.get("note", ""), f"More openings are shared every day here: {cfg['telegram_url']}", tags]
-    for k in range(len(jobs), -1, -1):  # whole jobs are dropped from the end until the post fits, never cut mid-line
-        text = "\n\n".join([job_block(j) for j in jobs[:k]] + [t for t in tail if t])
-        if len(text) <= cfg["text_max"]:
-            return text
-    return text[: cfg["text_max"]]
+    """tools/jobs-post's format, the same as Telegram and Threads (user, 2026-12-08: "on linkedin we gonna have same
+    format"), with the hashtags at the end; whole jobs are dropped from the end if it is over `text_max`."""
+    return jobs_post.post(jobs, limit=cfg["text_max"], tail=" ".join(cfg.get("hashtags", [])))
 
 
 LITTLE = re.compile(r"[\\|{}@\[\]()<>#*_~]")  # LinkedIn's reserved characters, backslash included
@@ -185,7 +163,7 @@ def main() -> None:
         return
     jobs = day_jobs(folder, cfg["jobs"])
     if not jobs:
-        sys.exit("no jobs for today (daily-jobs.json / brief.json): LinkedIn not posted")
+        sys.exit("no jobs for today (no daily-jobs.json from the Telegram jobs step): LinkedIn not posted")
     text = build_text(jobs, cfg)
     kind = a.kind or cfg.get("post_as", "text")
     if kind not in KINDS:
