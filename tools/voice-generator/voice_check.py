@@ -135,24 +135,50 @@ def check_take(script: dict, timeline: dict, pitches: list[tuple[float | None, i
     known = [spk for spk in speakers if spk in cast]
     gaps = [abs(semitones(cast[a], cast[b])) for i, a in enumerate(known) for b in known[i + 1:]]
     testable = len(known) >= 2 and len(known) == len(speakers) and min(gaps) >= s["min_gap_semitones"]
+    def nearer_other(hz: float, spk: str, ref: dict[str, float]) -> str | None:
+        """The other speaker this pitch is nearer to by the margin, against the reference pitches `ref`."""
+        own = abs(semitones(hz, ref[spk]))
+        near_spk, near = min(((o, abs(semitones(hz, ref[o]))) for o in known if o != spk), key=lambda t: t[1])
+        gap = abs(semitones(ref[spk], ref[near_spk]))
+        return near_spk if near + max(s["margin_semitones"], s["margin_share"] * gap) <= own else None
+
     rows, wrong_words, total_words = [], 0, 0
     for i, ln in enumerate(script["lines"]):
         hz, voiced = pitches[i] if i < len(pitches) else (None, 0)
-        w = words(ln["text"])
-        total_words += w
         row = {"line": i + 1, "speaker": ln["speaker"], "hz": round(hz, 1) if hz else None, "voiced": voiced, "verdict": "ok"}
         if not testable:
             row["verdict"] = "not tested"
         elif hz is None or voiced < s["min_voiced_frames"]:
             row["verdict"] = "too short"
         else:
-            own = abs(semitones(hz, cast[ln["speaker"]]))
-            near_spk, near = min(((o, abs(semitones(hz, cast[o]))) for o in known if o != ln["speaker"]), key=lambda t: t[1])
-            gap = abs(semitones(cast[ln["speaker"]], cast[near_spk]))
-            if near + max(s["margin_semitones"], s["margin_share"] * gap) <= own:
-                row["verdict"] = f"sounds like {near_spk}"
-                wrong_words += w
+            other = nearer_other(hz, ln["speaker"], cast)
+            if other:
+                row["verdict"] = f"sounds like {other}"
         rows.append(row)
+
+    # 2026-12-09: Gemini can move a whole take's pitch. That morning Verma (Charon, 123 Hz in the audition) spoke at
+    # 94-106 Hz and Bunty (Sadachbia, 168 Hz) at ~166 Hz, so two of Bunty's lines at 111 and 130 Hz sat nearer Charon's
+    # audition pitch. Both takes were held back, though a timbre comparison put line 2 at 83-90% Bunty and line 6 at
+    # 50/50 (a swapped line sits with the other speaker). So a line is wrong only when it is also nearer the other speaker
+    # as that speaker sounds in this take (the median of their lines that passed). A speaker with no passed line (every
+    # line swapped, as on 27 Nov) has no take pitch, and the audition verdict stands.
+    if testable:
+        take_ref = {}
+        for spk in known:
+            ok_hz = [r["hz"] for r in rows if r["speaker"] == spk and r["verdict"] == "ok"]
+            if ok_hz:
+                take_ref[spk] = float(np.median(ok_hz))
+        if len(take_ref) == len(known) and min(abs(semitones(take_ref[a], take_ref[b])) for i, a in enumerate(known)
+                                               for b in known[i + 1:]) >= s["min_gap_semitones"]:
+            for r in rows:
+                if r["verdict"].startswith("sounds like") and not nearer_other(r["hz"], r["speaker"], take_ref):
+                    r["verdict"] = "ok"
+                    r["note"] = "nearer another voice's audition pitch, not as the voices sound in this take"
+    for ln, r in zip(script["lines"], rows):
+        w = words(ln["text"])
+        total_words += w
+        if r["verdict"].startswith("sounds like"):
+            wrong_words += w
     share = wrong_words / total_words if total_words else 0.0
     if share > s["max_wrong_share"]:
         bad = [f"{r['line']} ({r['speaker']}, {r['hz']:.0f} Hz)" for r in rows if r["verdict"].startswith("sounds like")]

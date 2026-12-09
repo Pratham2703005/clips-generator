@@ -294,6 +294,41 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
+      # A second run on the same day (by hand after a failed one, 2026-12-09) starts from a fresh checkout without the
+      # first run's posted.json, so the Telegram jobs, LinkedIn and Threads would go up twice. Today's earlier post
+      # records (the "Keep the post record" artifacts) are merged in first, oldest to newest, with daily-jobs.json; every
+      # publisher skips what its record already has, and Threads finishes a thread an earlier run left halfway.
+      - name: Restore today's post record
+        if: always() && env.DAY != '' && env.NAME == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tmp=$(mktemp -d)
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" \
+            --jq ".artifacts[] | select(.name | startswith(\"posted-$DAY-run\")) | select(.expired | not) | \"\(.id) \(.workflow_run.id) \(.name)\"" \
+            | sort -n | while read -r id run name; do
+              [ "$run" = "$GITHUB_RUN_ID" ] && continue
+              gh run download "$run" -R "$GITHUB_REPOSITORY" -n "$name" -D "$tmp/$id" && echo "found $name"
+            done
+          mkdir -p "content/$DAY"
+          python - "$tmp" "content/$DAY" <<'EOF'
+          import json, shutil, sys
+          from pathlib import Path
+          tmp, day = Path(sys.argv[1]), Path(sys.argv[2])
+          merged = {}
+          for d in sorted((p for p in tmp.iterdir() if p.is_dir()), key=lambda p: int(p.name)):
+              for f in d.rglob("posted.json"):
+                  merged.update(json.loads(f.read_text(encoding="utf-8")))
+              for f in d.rglob("daily-jobs.json"):
+                  shutil.copyfile(f, day / "daily-jobs.json")
+          here = day / "posted.json"
+          if here.is_file():
+              merged.update(json.loads(here.read_text(encoding="utf-8")))
+          if merged:
+              here.write_text(json.dumps(merged, indent=2) + "\n", encoding="utf-8")
+          print("restored:", ", ".join(sorted(merged)) or "nothing (first run today)")
+          EOF
+
       # after the artifact is kept, so a failed post never loses the reel
       - name: Post to Instagram
         id: instagram

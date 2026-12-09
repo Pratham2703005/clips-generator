@@ -12,6 +12,9 @@ user_env = "THREADS_USER_ID"
 env_files = ["../../.env"]           # for runs on the PC; the workflow passes repository secrets instead
 token_expires = "2027-01-08"         # written by get_token.py (60 days from 2026-11-09); the report warns 14 days before
 text_max = 500                       # Threads' limit for a post's text
+# 9 Dec 2026: a reply made a second after the first post was refused as spam (code 1, subcode 2207051)
+reply_wait_seconds = 20              # pause before each reply of the jobs thread
+reply_retry_seconds = 90             # a refused reply is tried once more after this
 site_url = "https://ats-jobs-api.pk2732004.workers.dev"  # replaces "link in bio" ("" = keep the text)
 # An episode with a 'threads:' line posts only that question (folder/threads.txt) with the video, no description.
 # true adds the description's first hashtag as the topic tag (how Threads files a post under a topic); false = question only.

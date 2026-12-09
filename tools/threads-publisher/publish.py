@@ -157,6 +157,42 @@ def post_text(user: str, token: str, text: str, link: str, poll: dict, reply_to:
     return call("POST", f"{user}/threads_publish", token, {"creation_id": c})["id"]
 
 
+def post_reply(user: str, token: str, text: str, reply_to: str, poll: dict, wait: float, retry_wait: float) -> str:
+    """A reply, `wait` seconds after the post it answers. 9 Dec 2026: the first reply, made a second after the first
+    post, was refused with "An unknown error occurred (code 1, subcode 2207051)", Meta's answer to activity it takes
+    for automated spam. A refused reply is tried once more after `retry_wait` seconds."""
+    time.sleep(wait)
+    try:
+        return post_text(user, token, text, "", poll, reply_to=reply_to)
+    except RuntimeError as e:
+        print(f"  reply refused ({e}); trying again in {retry_wait:.0f} s", flush=True)
+        time.sleep(retry_wait)
+        return post_text(user, token, text, "", poll, reply_to=reply_to)
+
+
+def same_text(a: str, b: str) -> bool:
+    return " ".join(a.split()) == " ".join(b.split())
+
+
+def find_posted(user: str, token: str, text: str, hours: float = 20) -> str:
+    """The id of a post of ours with this text from the last `hours`, or "". On 9 Dec the first post went up, the reply
+    failed and posted.json had no record of it, so a second run would have posted it again."""
+    try:
+        got = call("GET", f"{user}/threads", token, {"fields": "id,text,timestamp", "limit": 10}).get("data", [])
+    except RuntimeError as e:
+        print(f"  could not list recent posts ({e}); posting anew", flush=True)
+        return ""
+    now = datetime.now(timezone.utc)
+    for p in got:
+        try:
+            when = datetime.fromisoformat(p.get("timestamp", "").replace("+0000", "+00:00"))
+        except ValueError:
+            continue
+        if (now - when).total_seconds() <= hours * 3600 and same_text(p.get("text", ""), text):
+            return p["id"]
+    return ""
+
+
 def gh(repo: str, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run(["gh", *args, "-R", repo], capture_output=True, text=True)
 
@@ -252,20 +288,37 @@ def main() -> None:
 
     record_path = folder / "posted.json"
     record = json.loads(record_path.read_text(encoding="utf-8")) if record_path.is_file() else {}
+
+    def save() -> None:
+        record_path.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+
+    if kind == "jobs":
+        # written after every post, so a run that stops halfway (9 Dec 2026) is finished by the next one, not repeated
+        replies = list(record.get("threads_reply_ids") or [])
+        if record.get("threads_id") and len(replies) >= len(pieces) - 1:
+            print(f"Threads post already up: {record.get('threads_url') or record['threads_id']}")
+            return
+        media = record.get("threads_id") or find_posted(user, token, pieces[0])
+        if media and not record.get("threads_id"):
+            print(f"first post already up from an earlier run: {media}", flush=True)
+        if not media:
+            media = post_text(user, token, pieces[0], "", cfg["poll"])
+        if not record.get("threads_id"):
+            link = call("GET", media, token, {"fields": "permalink"}).get("permalink", "")
+            record.update({"threads_id": media, "threads_url": link, "threads_kind": "jobs", "threads_reply_ids": replies,
+                           "threads_posted_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+            save()
+        last = replies[-1] if replies else media
+        for piece in pieces[1 + len(replies):]:   # each reply answers the one before, so they read in order
+            last = post_reply(user, token, piece, last, cfg["poll"], th.get("reply_wait_seconds", 20),
+                              th.get("reply_retry_seconds", 90))
+            replies.append(last)
+            record["threads_reply_ids"] = replies
+            save()
+        print(f"Threads post up: {record.get('threads_url') or media} ({len(replies)} replies)")
+        return
     if record.get("threads_id"):
         print(f"Threads post already up: {record.get('threads_url') or record['threads_id']}")
-        return
-    if kind == "jobs":
-        media = post_text(user, token, pieces[0], "", cfg["poll"])
-        replies, last = [], media
-        for piece in pieces[1:]:   # each reply answers the one before, so they read in order
-            last = post_text(user, token, piece, "", cfg["poll"], reply_to=last)
-            replies.append(last)
-        link = call("GET", media, token, {"fields": "permalink"}).get("permalink", "")
-        record.update({"threads_id": media, "threads_url": link, "threads_kind": "jobs", "threads_reply_ids": replies,
-                       "threads_posted_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
-        record_path.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
-        print(f"Threads post up: {link or media}")
         return
     url, asset = host(video, repo, th["release_tag"])
     try:

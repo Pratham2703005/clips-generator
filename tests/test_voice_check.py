@@ -212,3 +212,30 @@ def test_close_cast_voices_need_a_bigger_shift(vc):
     assert drift["ok"], drift["reasons"]
     swap = vc.check_take(script, tl, [(170.0, 40), (115.0, 30)], cast)
     assert not swap["ok"] and swap["lines"][0]["verdict"] == "sounds like bunty"
+
+
+def test_whole_take_lower_is_judged_against_the_take(vc):
+    # 9 Dec reel (measured): Verma (Charon 123 Hz) spoke at 94-129 Hz, Bunty (Sadachbia 168 Hz) at ~166 Hz, and two of
+    # Bunty's lines at 130 and 111 Hz were called Verma's, holding back both takes (timbre: line 2 was 83-90% Bunty).
+    cast = {"verma": 123.1, "bunty": 168.4}
+    texts = [("verma", "Resume pe Advanced Excel likhna chahiye? Bunty ne likha hai. VLOOKUP lagao."),
+             ("bunty", "Sir... woh... Ctrl C, Ctrl V chalega?"),
+             ("verma", 'Pichhle hafte ek "expert" ne calculator khola tha.'),
+             ("bunty", "Sir, main bhi?!"),
+             ("verma", "Ek mauka. Jo sach mein aata hai, wahi bolo."),
+             ("bunty", "Sum, average, if aata hai. Class ki attendance sheet banayi thi!"),
+             ("verma", "...Ab sach hai."),
+             ("bunty", "Toh VLOOKUP nahi poochoge?"),
+             ("verma", "Poochunga. Kal tak seekh ke aana."),
+             ("verma", "Toh jawab: wahi likho jo karke dikha sako. Advanced tab, jab sach mein ho.")]
+    script = {"lines": [{"speaker": s, "text": t} for s, t in texts]}
+    hz = [(129.0, 223), (129.6, 140), (95.2, 109), (164.9, 51), (93.6, 83), (111.1, 137), (93.6, 22), (166.7, 70),
+          (121.2, 50), (105.6, 148)]
+    res = vc.check_take(script, {"match": 0.987}, hz, cast)
+    assert res["ok"], res["reasons"]
+    assert res["lines"][1]["verdict"] == "ok" and "this take" in res["lines"][1]["note"]
+    assert res["lines"][5]["verdict"] == "sounds like verma"  # 111 Hz is near Verma either way; one line is tolerated
+    # the same take with Bunty's lines really in Verma's voice still fails
+    swapped = [((h, v) if i not in (1, 3, 5, 7) else (97.0, v)) for i, (h, v) in enumerate(hz)]
+    bad = vc.check_take(script, {"match": 0.987}, swapped, cast)
+    assert not bad["ok"] and [r["verdict"] for r in bad["lines"]][1::2][:2] == ["sounds like verma", "sounds like verma"]

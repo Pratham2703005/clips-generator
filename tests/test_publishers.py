@@ -144,6 +144,74 @@ def test_threads_jobs_post(tmp_path):
     assert th.day_jobs(tmp_path / "missing", 5) == []
 
 
+def _threads_run(tmp_path, monkeypatch, record: dict, recent: list[dict], refuse_first_reply: bool = False):
+    """main() for the jobs thread against a fake Threads API; returns (calls, posted.json)."""
+    jobs = [{"title": f"Analyst {i}", "company": f"Co{i}", "where": "Pune, India", "work_mode": "onsite",
+             "category": "Data & AI", "subcategory": "Analytics & BI", "apply_url": f"https://x.example/{i}" + "y" * 90}
+            for i in range(5)]
+    (tmp_path / "daily-jobs.json").write_text(json.dumps(jobs), encoding="utf-8")
+    if record:
+        (tmp_path / "posted.json").write_text(json.dumps(record), encoding="utf-8")
+    calls, n, refused = [], [0], [False]
+
+    def fake(method, path, token, fields=None):
+        fields = fields or {}
+        calls.append((method, path, fields.get("reply_to_id", ""), fields.get("text", "")[:20]))
+        if path == "me":
+            return {"id": "u", "username": "isha.07007"}
+        if method == "GET" and path.endswith("/threads"):
+            return {"data": recent}
+        if method == "GET":
+            return {"status": "FINISHED", "permalink": f"https://threads.net/p/{path}"}
+        if path.endswith("/threads"):
+            if refuse_first_reply and fields.get("reply_to_id") and not refused[0]:
+                refused[0] = True
+                raise RuntimeError("POST threads: HTTP 400: An unknown error occurred (code 1, subcode 2207051)")
+            n[0] += 1
+            return {"id": f"c{n[0]}"}
+        return {"id": "m" + fields["creation_id"][1:]}
+
+    monkeypatch.setattr(th, "call", fake)
+    monkeypatch.setattr(th.time, "sleep", lambda s: None)
+    monkeypatch.setattr(th, "load_env_files", lambda *a, **k: None)
+    monkeypatch.setenv("THREADS_ACCESS_TOKEN", "t")
+    monkeypatch.setenv("THREADS_USER_ID", "u")
+    monkeypatch.setattr("sys.argv", ["publish.py", "--folder", str(tmp_path), "--as", "jobs"])
+    th.main()
+    return calls, json.loads((tmp_path / "posted.json").read_text(encoding="utf-8"))
+
+
+def test_threads_reply_refused_once_is_retried(tmp_path, monkeypatch):
+    # 9 Dec 2026: the first reply was refused (subcode 2207051); it is tried again, and every post is recorded
+    calls, rec = _threads_run(tmp_path, monkeypatch, {}, [], refuse_first_reply=True)
+    posts = [c for c in calls if c[0] == "POST" and c[1].endswith("/threads")]
+    assert rec["threads_id"] == "m1" and len(rec["threads_reply_ids"]) == len(posts) - 2  # one refused try
+    assert [c[2] for c in posts][1:3] == ["m1", "m1"]   # the retry answers the same post
+
+
+def test_threads_finishes_a_half_posted_thread(tmp_path, monkeypatch):
+    # an earlier run posted the first post and one reply, then stopped: only the rest goes up, after that reply
+    calls, rec = _threads_run(tmp_path, monkeypatch, {"threads_id": "m7", "threads_reply_ids": ["m8"]}, [])
+    posts = [c for c in calls if c[0] == "POST" and c[1].endswith("/threads")]
+    pieces = th.jobs_thread(th.day_jobs(tmp_path, 5), 500, "#fresherjobs")
+    assert len(posts) == len(pieces) - 2 and posts[0][2] == "m8"
+    assert rec["threads_id"] == "m7" and rec["threads_reply_ids"][0] == "m8"
+    calls, _ = _threads_run(tmp_path, monkeypatch, rec, [])
+    assert not [c for c in calls if c[0] == "POST"]   # complete: a third run posts nothing
+
+
+def test_threads_reuses_a_first_post_with_no_record(tmp_path, monkeypatch):
+    # 9 Dec 2026: the first post went up but posted.json never said so; the next run finds it by its text
+    jobs = [{"title": f"Analyst {i}", "company": f"Co{i}", "where": "Pune, India", "work_mode": "onsite",
+             "category": "Data & AI", "subcategory": "Analytics & BI", "apply_url": f"https://x.example/{i}" + "y" * 90}
+            for i in range(5)]
+    first = th.jobs_thread(jobs, 500, "#fresherjobs")[0]
+    now = th.datetime.now(th.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+0000")
+    calls, rec = _threads_run(tmp_path, monkeypatch, {}, [{"id": "old1", "text": first, "timestamp": now}])
+    posts = [c for c in calls if c[0] == "POST" and c[1].endswith("/threads")]
+    assert rec["threads_id"] == "old1" and posts[0][2] == "old1" and all(c[2] for c in posts)  # replies only
+
+
 # ---------- Facebook ----------
 
 def test_facebook_without_links(reel_folder):
