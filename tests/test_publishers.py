@@ -144,8 +144,10 @@ def test_threads_jobs_post(tmp_path):
     assert th.day_jobs(tmp_path / "missing", 5) == []
 
 
-def _threads_run(tmp_path, monkeypatch, record: dict, recent: list[dict], refuse_first_reply: bool = False):
-    """main() for the jobs thread against a fake Threads API; returns (calls, posted.json)."""
+def _threads_run(tmp_path, monkeypatch, record: dict, recent: list[dict], refuse_first_reply: bool = False,
+                 refuse: str = ""):
+    """main() for the jobs thread against a fake Threads API; returns (calls, posted.json). `refuse`: replies whose
+    text starts with it are always refused."""
     jobs = [{"title": f"Analyst {i}", "company": f"Co{i}", "where": "Pune, India", "work_mode": "onsite",
              "category": "Data & AI", "subcategory": "Analytics & BI", "apply_url": f"https://x.example/{i}" + "y" * 90}
             for i in range(5)]
@@ -166,6 +168,8 @@ def _threads_run(tmp_path, monkeypatch, record: dict, recent: list[dict], refuse
         if path.endswith("/threads"):
             if refuse_first_reply and fields.get("reply_to_id") and not refused[0]:
                 refused[0] = True
+                raise RuntimeError("POST threads: HTTP 400: An unknown error occurred (code 1, subcode 2207051)")
+            if refuse and fields.get("reply_to_id") and fields.get("text", "").startswith(refuse):
                 raise RuntimeError("POST threads: HTTP 400: An unknown error occurred (code 1, subcode 2207051)")
             n[0] += 1
             return {"id": f"c{n[0]}"}
@@ -198,6 +202,31 @@ def test_threads_finishes_a_half_posted_thread(tmp_path, monkeypatch):
     assert rec["threads_id"] == "m7" and rec["threads_reply_ids"][0] == "m8"
     calls, _ = _threads_run(tmp_path, monkeypatch, rec, [])
     assert not [c for c in calls if c[0] == "POST"]   # complete: a third run posts nothing
+
+
+def _analyst_jobs():
+    return [{"title": f"Analyst {i}", "company": f"Co{i}", "where": "Pune, India", "work_mode": "onsite",
+             "category": "Data & AI", "subcategory": "Analytics & BI", "apply_url": f"https://x.example/{i}" + "y" * 90}
+            for i in range(5)]
+
+
+def test_threads_refused_footer_reply_is_not_a_failure(tmp_path, monkeypatch):
+    # 10 Dec 2026: every job went up, then the footer-only reply (links, no job) was refused and the step failed
+    pieces = th.jobs_thread(_analyst_jobs(), 500, "#fresherjobs")
+    footer = "\n".join(th.jobs_post.footer(_analyst_jobs()))
+    assert len(pieces) == 3 and pieces[-1].startswith(footer[:40])   # the shape the real night had
+    calls, rec = _threads_run(tmp_path, monkeypatch, {}, [], refuse=pieces[-1][:20])
+    assert rec["threads_footer"] == "refused" and len(rec["threads_reply_ids"]) == 1
+    calls, _ = _threads_run(tmp_path, monkeypatch, rec, [], refuse=pieces[-1][:20])
+    assert not [c for c in calls if c[0] == "POST"]   # done: a rerun does not ask again
+
+
+def test_threads_refused_job_reply_still_fails(tmp_path, monkeypatch):
+    pieces = th.jobs_thread(_analyst_jobs(), 500, "#fresherjobs")
+    with pytest.raises(RuntimeError):
+        _threads_run(tmp_path, monkeypatch, {}, [], refuse=pieces[1][:20])
+    rec = json.loads((tmp_path / "posted.json").read_text(encoding="utf-8"))
+    assert "threads_footer" not in rec and rec["threads_reply_ids"] == []
 
 
 def test_threads_reuses_a_first_post_with_no_record(tmp_path, monkeypatch):

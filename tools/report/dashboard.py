@@ -334,10 +334,13 @@ def watch_items(folder: Path, day: str, rows: list[dict], steps: list[tuple[str,
         items.append({"level": level, "title": title, "detail": detail})
 
     # 1. did everything post (the old report's whole table, now one line unless something failed)
-    failed = [(n, st) for n, st, _ in steps if st not in ("success", "skipped", "")]
+    failed = [(n, st) for n, st, _ in steps if st not in ("success", "skipped", "", "partial")]
+    half = [n for n, st, _ in steps if st == "partial"]
     if failed:
         add("bad", "Not posted: " + ", ".join(n for n, _ in failed), "open the run to see why")
-    elif steps:
+    if half:
+        add("bad", "Half posted: " + ", ".join(half), "the first post is up, the rest was refused; open the run to see why")
+    if steps and not failed and not half:
         passed.append("posted")
     # 2. the reel itself: voice check (2026-11-27), TTS fallback (quota)
     if voice_line.get("line"):
@@ -942,6 +945,8 @@ def tonight_rows(steps: list[tuple[str, str, str]]) -> list[tuple[str, str, str,
             word, color = ("Skipped" if st else "Not run"), INK2
         elif st == "cancelled":
             word, color = "Cancelled", LEVEL_TEXT["warn"]
+        elif st == "partial":
+            word, color = "Half posted", LEVEL_TEXT["bad"]
         else:
             word, color = "Failed", LEVEL_TEXT["bad"]
         out.append((short, word, color, detail))

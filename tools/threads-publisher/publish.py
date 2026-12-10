@@ -295,7 +295,12 @@ def main() -> None:
     if kind == "jobs":
         # written after every post, so a run that stops halfway (9 Dec 2026) is finished by the next one, not repeated
         replies = list(record.get("threads_reply_ids") or [])
-        if record.get("threads_id") and len(replies) >= len(pieces) - 1:
+        # 10 Dec 2026: every job went up, then the last reply, the footer alone (links to the Apify feed, Telegram and
+        # Instagram, no job), was refused with subcode 2207051, Meta's "looks automated" answer, and the step failed.
+        # The jobs are the post; a footer-only reply is a bonus: when refused, the thread counts as done.
+        footer_only = len(pieces) > 1 and pieces[-1].startswith("\n".join(jobs_post.footer(jobs))[:40])
+        wanted = len(pieces) - 1 - (1 if footer_only and record.get("threads_footer") == "refused" else 0)
+        if record.get("threads_id") and len(replies) >= wanted:
             print(f"Threads post already up: {record.get('threads_url') or record['threads_id']}")
             return
         media = record.get("threads_id") or find_posted(user, token, pieces[0])
@@ -309,9 +314,17 @@ def main() -> None:
                            "threads_posted_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
             save()
         last = replies[-1] if replies else media
-        for piece in pieces[1 + len(replies):]:   # each reply answers the one before, so they read in order
-            last = post_reply(user, token, piece, last, cfg["poll"], th.get("reply_wait_seconds", 20),
-                              th.get("reply_retry_seconds", 90))
+        for i, piece in enumerate(pieces[1 + len(replies):], 1 + len(replies)):   # each reply answers the one before
+            try:
+                last = post_reply(user, token, piece, last, cfg["poll"], th.get("reply_wait_seconds", 20),
+                                  th.get("reply_retry_seconds", 90))
+            except RuntimeError as e:
+                if not (footer_only and i == len(pieces) - 1):
+                    raise
+                print(f"::warning::Threads refused the footer reply (links only), every job is up: {e}")
+                record["threads_footer"] = "refused"
+                save()
+                break
             replies.append(last)
             record["threads_reply_ids"] = replies
             save()

@@ -253,6 +253,24 @@ def test_tonight_rows(dash):
                    ("Threads", "Skipped", ""), ("LinkedIn", "Posted", "https://linkedin.com/x")]
 
 
+def test_half_posted_thread_is_flagged(dash, tmp_path, monkeypatch):
+    # 2026-12-10: the jobs thread's first post went up, its replies were refused, and the mail said "Posted / all good"
+    rep = load("tools/report/report.py")
+    (tmp_path / "posted.json").write_text('{"threads_id": "m1", "threads_url": "https://threads.com/p/1"}', encoding="utf-8")
+    monkeypatch.setenv("OUT_THREADS", "failure")
+    rows, _, _ = rep.step_rows(tmp_path, {})
+    assert ("Threads post", "partial", "https://threads.com/p/1") in rows
+    assert [(n, w) for n, w, _, _ in dash.tonight_rows(rows) if n == "Threads"] == [("Threads", "Half posted")]
+    ig, history = daily()
+    items, passed = watch(dash, tmp_path, ig, history, steps=rows)
+    assert any(i["level"] == "bad" and i["title"] == "Half posted: Threads post" for i in items)
+    assert "posted" not in passed
+    # the step succeeded: posted as before
+    monkeypatch.setenv("OUT_THREADS", "success")
+    rows, _, _ = rep.step_rows(tmp_path, {})
+    assert ("Threads post", "success", "https://threads.com/p/1") in rows
+
+
 def test_every_platform_uses_yesterday_while_tonight_has_no_views(dash):
     ig = {"posts": [post(1, 0.5, 0), post(2, 24, 1500)]}
     yt = {"videos": [{"published": (NOW - timedelta(hours=1)).isoformat(), "viewCount": "0"},

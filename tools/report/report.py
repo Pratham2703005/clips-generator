@@ -904,7 +904,12 @@ def step_rows(folder: Path, yt: dict) -> tuple[list[tuple[str, str, str]], str, 
                             ("LinkedIn post", "linkedin", ("linkedin_url", "linkedin_post_id"))):
         done = next((str(posted[i]) for i in ids if posted.get(i)), "")
         if out[key] or done:
-            rows.append((label, state(bool(done), out[key]), done))
+            st = state(bool(done), out[key])
+            # 2026-12-10: the first post of a jobs thread went up but its replies were refused, and the mail said
+            # "Posted / all good"; a thread whose step failed after the first post is only half up
+            if key == "threads" and done and out[key] == "failure":
+                st = "partial"
+            rows.append((label, st, done))
     report_only = bool(os.environ.get("REPORT_ONLY"))  # the Report workflow: stats only, no reel was made (2026-11-23)
     return ([] if report_only else rows), title, report_only
 
