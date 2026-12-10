@@ -1,29 +1,33 @@
-# Roast #20 on the question loop (model: 2026-12-07). Rewritten 6 Dec from the "Interview prep" lecture episode (git
-# history). Verma + Bunty: every Bunty line high-energy.
-title: Interview Roast #20 | Manager round mein kya check hota hai
+# Roast #20. Rewritten 11 Dec in simple spoken Hinglish (user: "Push all 4", "humanize"): was manager round, a repeat of 2 Dec (1,441 views). Money topic
+# (CTC vs in-hand did 2,780 on 10 Nov) on the 5 Dec story loop, JOBS CTA last. Verma + Bunty: every Bunty line
+# high-energy (voice check). The 6 lakh offer is the scene's, not a claim of ours.
+title: Interview Roast #20 | 6 lakh ka offer, haath mein kitna?
 cast: verma, bunty
 jobs: india-freshers, 0
-funnel: top
-hook: MANAGER ROUND MEIN KYA CHECK?
-trial_hook: What does a manager actually check in the managerial round?
-trial_card: MANAGER ROUND ≠ CODING
-threads: Manager round mein tumse sabse mushkil sawaal kya poocha gaya?
-Verma (strict): Manager round mein kya check hota hai? Bunty: deadline kal, kaam adhoora. Kya karoge?
-Bunty (excited, loud, high): Raat bhar karunga, sir!
-Verma (dry): Aur senior galat ho toh?
-Bunty (excited, fast, high): Seedha bol dunga! Raat bhar!
-Verma (deadpan): [sfx: scratch] Tumhara har jawab raat bhar hai.
-Bunty (shocked, high): Sir, dedication!
-Verma (dry): Ek mauka. Manager ko surprise pasand nahi.
-Bunty (nervous, quick, high): Toh pehle aapko bataunga, kya hua aur kya bacha. Aur senior ko data ke saath, izzat se.
-Verma (slow): ...Ab team mein kaam aaoge.
-Bunty (excited, loud, high): Toh raat bhar nahi jaagna?
-Verma (dry): [sfx: rimshot] Jaago. Bas mujhe pehle bata ke.
-Verma (calm): Toh check hota hai: buri khabar jaldi batate ho ya nahi, aur disagree izzat se karte ho ya nahi.
+funnel: middle
+hook: 'SAAL KA 6 LAKH' ≠ MAHINE KA 50K
+trial_hook: He got a 6 lakh offer and booked a bike. Then he read the offer letter.
+trial_card: SAAL KA ≠ MAHINE KA
+threads: Offer letter aaye toh sabse pehle kya dekhte ho? Ek line likho.
+Verma (strict): Offer letter aa gaya. Bunty, sign karne se pehle kya dekhoge?
+Bunty (excited, loud, high): Sir, saal ka six lakh! Bike book kar di!
+Verma (deadpan): [sfx: scratch] Six lakh poora haath mein nahi aata, beta.
+Bunty (shocked, high): Toh kahan jaata hai?!
+Verma (dry): Ek mauka. Letter mein neeche dekho. Kya likha hai?
+Bunty (nervous, quick, high): PF kat-ta hai... aur bonus, jo pakka nahi milega!
+Verma (interested): ...Toh har mahine account mein kitna aayega?
+Bunty (excited, fast, high): Yahi HR se poochunga, sir! Mahine ka kitna, aur bonus kab milega!
+Verma (slow): ...Ab sign kar sakte ho.
+Bunty (excited, loud, high): Toh bike?
+Verma (dry, smiling): [sfx: rimshot] Pehli salary account mein aane ke baad.
+Verma (calm): Toh yaad rakho: saal ka number nahi, har mahine haath mein kitna aayega, woh poocho.
+Verma: Follow karke JOBS comment karo, roz ki fresher jobs ka link DM mein bhejta hoon.
 
 --- description
-Managerial round interview questions for freshers | Manager round tips | Interview comedy
-Manager round mein dekhte hain ki tum team mein kaise kaam karoge.
-Deadline miss hone wali hai? Pehle manager ko batao, kya hua aur kya bacha. Senior se disagree? Data ke saath, izzat se, phir team ka decision.
+CTC vs in-hand salary for freshers | Offer letter mein kya dekhein | Interview comedy
+Offer letter ka bada number (CTC) poora haath mein nahi aata. PF katta hai, aur bonus pakka nahi hota.
+Sign se pehle HR se poocho: har mahine account mein kitna aayega, aur bonus kab milega.
 
-#managerround #interviewquestions #fresherjobs #interviewcomedy #interviewtips
+Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#ctcvsinhand #offerletter #fresherjobs #interviewcomedy #interviewtips

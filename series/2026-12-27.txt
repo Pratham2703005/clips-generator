@@ -1,27 +1,33 @@
-# Roast #25 on the question loop (model: 2026-12-07). Rewritten 6 Dec from the "Interview prep" lecture episode (git
-# history). Verma + Bunty: every Bunty line high-energy. Bunty's running gag (ChatGPT) is in line 4.
-title: Interview Roast #25 | Puzzle question: guess mat karo
+# Roast #25. Rewritten 11 Dec in simple spoken Hinglish (user: "Push all 4", "humanize"): was the puzzle question, a repeat of 24 Nov (1,173 views). Proven
+# topic (low CGPA did 2,710 on 23 Nov) on the 5 Dec story loop, JOBS CTA last. Verma + Bunty: every Bunty line
+# high-energy (voice check).
+title: Interview Roast #25 | Marks kam kyun?
 cast: verma, bunty
 jobs: india-freshers, 0
-funnel: top
-hook: PUZZLE AAYE TOH KYA KAREIN?
-trial_hook: A puzzle in your interview. Guess fast, or think out loud?
-trial_card: GUESS NAHI, SOCH
-threads: Interview mein kabhi puzzle aaya? Kaunsa tha?
-Verma (strict): Puzzle aaye toh kya karein? Bunty: das log, sab haath milayein. Kitne handshake?
-Bunty (excited, loud, high): Sau, sir!
-Verma (deadpan): [sfx: scratch] Itne toh shaadi mein nahi hote.
-Bunty (panicking, high): ChatGPT ne bola tha, answer yaad kar lo!
-Verma (dry): Ek mauka. Chhota case, zor se bolke.
-Bunty (nervous, quick, high): Do log: ek. Teen log: teen. Chaar log: chhe. Paanch: das. Toh das log... paintaalees!
-Verma (interested): ...Bina guess ke.
-Bunty (excited, loud, high): Sir, sau wala wapas le loon?
-Verma (dry): [sfx: rimshot] Le lo. Humne suna hi nahi.
-Verma (calm): Toh jawab: guess mat karo. Chhota case try karo, zor se bolke, pattern dhoondo. Hint lene mein sharm nahi.
+funnel: middle
+hook: 'SYSTEM KHARAB HAI' = REJECT
+trial_hook: Low marks. He blames the education system. The interviewer stops writing.
+trial_card: MARKS KAM? BAHANA NAHI
+threads: Kam marks ka sawaal aaye toh tum kya bologe? Ek line likho.
+Verma (strict): Marks kam hain. Bunty, kyun?
+Bunty (excited, loud, high): Sir, padhai ka system hi kharab hai!
+Verma (deadpan): [sfx: scratch] System sirf tumhare liye kharab tha?
+Bunty (shocked, high): Sir, teacher bhi bahut strict the!
+Verma (dry): Ek mauka. Bahana nahi. Sach bolo.
+Bunty (nervous, quick, high): Sir, pehle do saal padhai nahi ki. Galti meri. Par phir ek app banaya, hostel ke sab log roz chalate hain!
+Verma (interested): ...Dikha sakte ho?
+Bunty (excited, fast, high): Haan sir, phone mein hai! Abhi dikhata hoon!
+Verma (slow): ...Ye marks se zyada bolta hai.
+Bunty (excited, loud, high): Toh teacher wali baat?
+Verma (dry, smiling): [sfx: rimshot] Woh doston ke saath chai pe.
+Verma (calm): Toh yaad rakho: galti maan lo, bahana mat do, aur jo baad mein kiya woh dikhao.
+Verma: Follow karke JOBS comment karo, roz ki fresher jobs ka link DM mein bhejta hoon.
 
 --- description
-Puzzle interview questions approach | How to solve puzzles in interview | Interview comedy
-Puzzle mein answer se zyada soch dekhte hain: sawaal dohrao, chhota case try karo (do log? teen log?) zor se bolke, aur pattern dhoondo. Hint lene mein sharm nahi.
-Das logon ke handshake: 45.
+Low CGPA in interview how to answer | Kam marks pe kya bolein | Interview comedy
+Kam marks pe system ya teacher ko blame mat karo.
+Galti maan lo, phir batao uske baad kya banaya ya seekha, aur woh dikhao.
 
-#puzzle #interviewpuzzle #fresherjobs #interviewcomedy #interviewtips
+Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#lowcgpa #hrinterview #fresherjobs #interviewcomedy #interviewtips

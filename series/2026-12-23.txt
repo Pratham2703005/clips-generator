@@ -1,28 +1,31 @@
-# Roast #21 on the question loop (model: 2026-12-07). Rewritten 6 Dec from the "Interview prep" lecture episode (git
-# history): no CTA, no fixed length.
-title: Interview Roast #21 | Relocate karoge?
+# Roast #21. Rewritten 11 Dec in simple spoken Hinglish (user: "Push all 4", "humanize"): was relocate, a repeat of 3 Dec (1,318 views, the lowest).
+# Money topic (service bond did 2,551 on 12 Nov) on the 5 Dec story loop, JOBS CTA last. The two-year bond is the
+# scene's, not a claim of ours.
+title: Interview Roast #21 | Bond sign karogi?
 cast: verma, riya
 jobs: india-freshers, 0
-funnel: top
-hook: RELOCATE KAROGE? KYA BOLEIN?
-trial_hook: "Are you willing to relocate?" What should you answer?
-trial_card: 'DEKHTE HAIN' = NA
-threads: "Relocate karoge?" pe tum kya bolte ho?
-Verma (strict): "Relocate karogi?" Iska sahi jawab kya hai? Riya?
-Riya (sweet, unsure): Sir... dekhte hain.
-Verma (deadpan): [sfx: scratch] HR ki dictionary mein "dekhte hain" ka matlab hai, na.
-Riya (shocked): Par seedha na bola toh reject?
-Verma (dry): Ek mauka. Ghar pe kya decide karke aayi ho?
-Riya (nervous, fast): Shehar badalna theek hai. Raat ki shift nahi, ghar ki zimmedari hai.
-Verma (interested): ...Saaf hai. Ye chalega.
-Riya (cheeky): Toh "dekhte hain" kab bolun?
-Verma (dry, smiling): [sfx: rimshot] Jab mummy rishte ka poochein.
-Verma (calm): Toh jawab: interview se pehle decide karo, phir saaf haan ya saaf na, reason ke saath.
+funnel: middle
+hook: 'SAB SIGN KARTE HAIN' = PAISE BHARO
+trial_hook: The job comes with a two-year bond. She signs because "everyone signs". A year later she wants to leave.
+trial_card: BOND? PEHLE PADHO
+threads: Job ke saath bond ho toh tum sign karoge? Ek line likho.
+Verma (strict): Job ke saath do saal ka bond hai. Riya, sign karogi?
+Riya (sweet, fast): Haan sir! Sab karte hain.
+Verma (deadpan): [sfx: scratch] Aur ek saal baad achhi job mili toh?
+Riya (shocked): Toh... chhod dungi?
+Verma (dry): Paise bhar ke. Ek mauka. Sign se pehle kya poochogi?
+Riya (nervous, fast): Chhodne pe kitne paise dene padenge? Aur mere asli certificate toh aap nahi rakhoge?
+Verma (interested): ...Sahi sawaal.
+Riya (cheeky): Aur "sab karte hain"?
+Verma (dry, smiling): [sfx: rimshot] Sab baad mein paise bhi bharte hain.
+Verma (calm): Toh yaad rakho: bond padho, paise aur certificate ka poocho, aur jawab likh ke lo.
+Verma: Follow karke JOBS comment karo, roz ki fresher jobs ka link DM mein bhejta hoon.
 
 --- description
-Are you willing to relocate answer | Night shift interview question | HR interview tips for freshers
-"Dekhte hain" HR ko na jaisa lagta hai.
-Interview se pehle khud decide karo: shehar, shift. Haan hai toh saaf haan, na hai toh saaf na, reason ke saath.
-Jhooth bolke join kiya toh jaldi chhodna padega.
+Service bond in offer letter for freshers | Bond todne pe paise | Offer letter tips
+"Sab sign karte hain" koi wajah nahi hai.
+Sign se pehle poocho: bond todne pe kitne paise dene padenge, aur asli certificate toh nahi rakhenge. Jawab likh ke lo.
 
-#relocation #hrinterview #fresherjobs #interviewcomedy #interviewtips
+Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#servicebond #offerletter #fresherjobs #interviewcomedy #interviewtips

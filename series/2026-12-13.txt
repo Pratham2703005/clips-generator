@@ -1,26 +1,33 @@
-# Roast week 2, roast #11. Rewritten 6 Dec on the question loop (see 7 Dec): no CTA, the last line answers line 1.
-title: Interview Roast #11 | Gap year kyun?
+# Roast #11. Rewritten 11 Dec in simple spoken Hinglish (user: "Push all 4", "humanize"): was gap year, a repeat of 21 Nov (1,589 views). Money topic on the
+# 5 Dec story loop: stakes in line 1, the wrong answer and what it costs, one more chance, a concrete answer, JOBS CTA
+# last (JOBS is a DM bot keyword). The salary talk is the scene's, not a claim of ours.
+title: Interview Roast #11 | Kitni salary chahiye?
 cast: verma, riya
 jobs: india-freshers, 0
-funnel: top
-hook: GAP YEAR PE KYA BOLEIN?
-trial_hook: "Why the gap year?" Hide it, or explain it?
-trial_card: GAP YEAR ≠ CHHUPAO
-threads: Gap year ke sawaal pe tum kya bologe? Ek line likho.
-Verma (strict): Resume mein ek saal khaali. Gap year pe kya bolna chahiye? Riya?
-Riya (sweet, unsure): Sir... woh saal self discovery mein gaya.
-Verma (deadpan): [sfx: scratch] Mil gayi khud ko?
-Riya (embarrassed): Abhi dhoondh rahi hoon.
-Verma (dry): Ek mauka. Sach bolo.
-Riya (nervous, fast): Ek saal CA ki taiyari ki. Clear nahi hua. Par accounts pakke ho gaye.
-Verma (interested): ...Ye kaam ka hai.
-Riya (cheeky): Aur self discovery, sir?
-Verma (dry, smiling): [sfx: rimshot] Woh resume mein nahi, diary mein.
-Verma (calm): Toh jawab: sach ek line mein, phir us saal se kya mila jo is role mein kaam aaye.
+funnel: middle
+hook: 'JO AAPKO THEEK LAGE' = KAM SALARY
+trial_hook: HR asks her salary. She says "whatever you think is right". Watch what it costs her.
+trial_card: 'JO AAP DO' = KAM
+threads: HR poochhe "kitni salary chahiye?", tum kya bologe? Ek line likho.
+Verma (strict): Job pakki samjho. Bas ek sawaal. Riya, kitni salary chahiye?
+Riya (sweet, polite): Sir, jo aapko theek lage!
+Verma (deadpan): [sfx: scratch] Achha? Mujhe toh kam hi theek lagega.
+Riya (shocked): Sir, aise thodi hota hai?!
+Verma (dry): Aisa hi hota hai. Ek mauka. Number bolo, aur kyun.
+Riya (nervous, fast): Sir, maine seniors se poocha, is kaam ka kitna milta hai. Mujhe bhi utna chahiye, kyunki internship mein yahi kaam kiya hai.
+Verma (interested): ...Aur agar company ke paas itna paisa nahi hua?
+Riya (confident): Toh likh ke de dijiye, chhe mahine baad salary badhane ki baat hogi.
+Verma (slow): ...Pehli baar kisi fresher ne aisa bola.
+Riya (cheeky): Aur "jo aapko theek lage"?
+Verma (dry, smiling): [sfx: rimshot] Woh ghar pe mummy ko bolna.
+Verma (calm): Toh yaad rakho: pehle pata karo kitna milta hai, phir number bolo, aur wajah batao.
+Verma: Follow karke JOBS comment karo, roz ki fresher jobs ka link DM mein bhejta hoon.
 
 --- description
-Gap year explanation in interview for freshers | Why gap in education | HR interview question
-Gap year chhupao mat. Sach ek line mein bolo.
-Phir batao us saal se kya mila, aur woh is role se kaise judta hai.
+Expected salary answer for freshers | Salary kitni maangein | HR interview question
+"Jo aapko theek lage" bologe toh sabse kam milega.
+Pehle seniors se poocho is kaam ka kitna milta hai. Phir number bolo, wajah ke saath. Paisa kam ho toh 6 mahine baad baat karne ka likh ke lo.
 
-#gapyear #hrinterview #fresherjobs #interviewcomedy #interviewtips
+Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#salarynegotiation #hrinterview #fresherjobs #interviewcomedy #interviewtips
