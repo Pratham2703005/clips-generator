@@ -329,7 +329,9 @@ def generate(script: dict, cast: dict, cfg: dict, key: str, models: list[str], l
                 stop.set()
             seconds = len(pcm) / 48000
             wps = words / seconds if seconds else 0
-            if not (t["min_words_per_second"] <= wps <= t["max_words_per_second"]):
+            # a line of a few words ("Ruko! Phir se.") is mostly breath and pause, so only the upper limit holds there
+            low = t["min_words_per_second"] if words >= t.get("short_words", 6) else 0
+            if not (low <= wps <= t["max_words_per_second"]):
                 log(f"{label}: {seconds:.1f} s for {words} words ({wps:.1f}/s) looks cut off or garbled, retrying")
                 outcome = "audio cut off or garbled"
                 continue

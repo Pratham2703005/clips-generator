@@ -28,6 +28,8 @@ attempts = 3
 # Sane speaking rate of the raw (1x) audio, in words per second. Outside this the audio was cut off or garbled.
 min_words_per_second = 1.5
 max_words_per_second = 5.0
+# Below this many words a part is too short for the lower limit (a 3-word line ran 2 s: 1.4 w/s, 2026-12-12).
+short_words = 6
 
 [voice]
 # Speed-up after generation, pitch kept (ffmpeg atempo). The user liked the casting samples at 1.25x (2026-10-29).
