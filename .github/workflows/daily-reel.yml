@@ -1,4 +1,4 @@
-# Daily reel: runs `python run.py ats` every night, started by PoolBox's job feed refresh when it ends (~03:30 IST), keeps the reel as a downloadable artifact, posts it
+# Daily reel: runs `python run.py ats` once a day on its own GitHub cron (first try 06:07 IST), keeps the reel as a downloadable artifact, posts it
 # (Instagram reel + story, YouTube Short) and emails a report.
 # Run it by hand from Actions -> Daily reel -> Run workflow: every choice is in that form (no file to upload).
 # Before the first run (see README.md, "GitHub setup"):
@@ -7,12 +7,20 @@
 name: Daily reel
 
 on:
-  # No cron (user, 2026-12-02): GitHub started none at all for the nights of 30 Nov and 1 Dec. The chain is: VM cron 00:00
-  # IST (Workday) -> PoolBox job-feed-refresh.yml -> its last job starts this workflow with nightly=true.
+  # Its own cron again (user, 2026-12-12): the job feed now fetches all day, so the reel no longer waits for PoolBox's
+  # nightly refresh to start it. GitHub starts scheduled runs late or not at all on some days (none on 30 Nov and 1 Dec),
+  # so there are four tries a day; the gate below lets only the first one that runs make the reel, the rest skip.
+  # 00:37 UTC = 06:07 IST, after the nightly sync (it ends ~05:00 IST); then 09:07, 12:07 and 15:07 IST as backups.
+  # Odd minutes: GitHub delays runs at the top of the hour most.
+  schedule:
+    - cron: "37 0 * * *"
+    - cron: "37 3 * * *"
+    - cron: "37 6 * * *"
+    - cron: "37 9 * * *"
   workflow_dispatch:
     inputs:
       nightly:
-        description: "Set by the job feed refresh: make the reel only if no other run made one today (IST)"
+        description: "Make the reel only if no other run made one today (IST), as the daily cron does"
         type: boolean
         default: false
       mode:
@@ -121,8 +129,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # A nightly run makes the reel only if no other run did today (IST), also when that one failed: a second refresh in a
-  # day never posts a second reel or spends a second Gemini voice call. A run by hand always goes ahead.
+  # A scheduled run (or a run by hand with nightly=true) makes the reel only if no other run did today (IST), also when
+  # that one failed: the backup crons never post a second reel or spend a second Gemini voice call. A run by hand
+  # without nightly always goes ahead.
   gate:
     runs-on: ubuntu-latest
     timeout-minutes: 3
@@ -142,7 +151,7 @@ jobs:
           done
           echo "No reel made since $since: this run makes it"; echo "run=true" >> "$GITHUB_OUTPUT"
         env:
-          NIGHTLY: ${{ inputs.nightly }}
+          NIGHTLY: ${{ github.event_name == 'schedule' || inputs.nightly }}
           RUN_ID: ${{ github.run_id }}
           GH_TOKEN: ${{ github.token }}
 

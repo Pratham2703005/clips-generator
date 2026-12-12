@@ -82,7 +82,7 @@ Nothing in them posts, sends or commits.
   3 days, then runs every publisher and the report with `--dry-run` (tokens checked, nothing posted, no mail).
 
 ## GitHub Actions (daily)
-[.github/workflows/daily-reel.yml](.github/workflows/daily-reel.yml) runs `python run.py ats` every night when PoolBox's job feed refresh ends (~03:30 IST, it starts this workflow; no cron here) and keeps the reel as a downloadable artifact for 30 days (Actions → the run → Artifacts).
+[.github/workflows/daily-reel.yml](.github/workflows/daily-reel.yml) runs `python run.py ats` once a day on its own cron (06:07 IST, with backup tries at 09:07, 12:07 and 15:07 IST in case GitHub skips or delays a run; only the first one that runs makes the reel) and keeps the reel as a downloadable artifact for 30 days (Actions → the run → Artifacts).
 
 To make one by hand: Actions → Daily reel → Run workflow. Everything is in that form, nothing to upload:
 - **Mode**: ats or custom
