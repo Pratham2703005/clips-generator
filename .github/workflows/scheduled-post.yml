@@ -1,0 +1,34 @@
+# One-off scheduled post (2026-12-12): the user said yes to posting the Bunty part 4 "weakness" reel (Daily reel run
+# 49007621722, fix mode) on Instagram, YouTube and Facebook, no stories, on Sunday 13 Dec 2026 around 7 PM IST.
+# At 13:20 UTC (6:50 PM IST; GitHub can start a scheduled run late) it starts Post reel for that run, then switches
+# itself off. On any other date it does nothing. Safe to delete after 13 Dec 2026.
+name: Scheduled post (one-off)
+
+on:
+  schedule:
+    - cron: "20 13 13 12 *"
+
+permissions:
+  actions: write   # start Post reel, then disable this workflow
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      POST_ON: "2026-12-13"
+      RUN_ID: "49007621722"
+    steps:
+      - name: Start Post reel (Instagram reel, YouTube Short, Facebook reel; no stories, trial, Threads, Telegram or LinkedIn)
+        run: |
+          today=$(TZ=Asia/Kolkata date +%F)
+          if [ "$today" != "$POST_ON" ]; then echo "not $POST_ON (IST date $today): nothing to do"; exit 0; fi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/post-reel.yml/dispatches" --input - <<JSON
+          {"ref":"main","inputs":{"run_id":"$RUN_ID","instagram_reel":"true","instagram_story":"false","youtube":"true",
+           "instagram_trial":"false","facebook":"true","facebook_story":"false","threads":"false","telegram":"false","linkedin":"false"}}
+          JSON
+          echo "started Post reel for run $RUN_ID"
+      - name: Switch this one-off off
+        if: always()
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/scheduled-post.yml/disable" || true
