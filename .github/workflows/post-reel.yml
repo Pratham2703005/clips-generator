@@ -128,7 +128,7 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           META_APP_ID: ${{ secrets.META_APP_ID }}
           IG_APP_SECRET: ${{ secrets.IG_APP_SECRET }}
-        run: python tools/facebook-publisher/publish.py --folder "$FOLDER" ${{ inputs.facebook_story && '' || '--no-story' }}
+        run: python tools/facebook-publisher/publish.py --folder "$FOLDER" ${{ !inputs.facebook_story && '--no-story' || '' }}
       - name: Post to Threads
         id: threads
         if: always() && steps.download.outcome == 'success' && inputs.threads
