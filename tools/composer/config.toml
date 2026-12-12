@@ -30,6 +30,10 @@ tail = 0.8
 # Empty = the clips (2026-12-12: the fix format sets its interview room in modes/fix.toml).
 image_file = ""
 still_zoom = 0.06
+# Split screen: with image_file set, the image takes the top split_top px and a gameplay clip fills the rest
+# (0 = the image fills the frame). room_y picks the image's band: 0 = its top, 1 = its bottom.
+split_top = 0
+room_y = 0.5
 # Stay this far from the clip's start and end, in seconds.
 margin = 5
 # Slight dim and desaturate, so the captions and characters stand out (0 and 1 = untouched).

@@ -27,26 +27,30 @@ platform = ""
 # no trial or "subscribe" cut: the format has no spoken call to action
 variants = false
 
-# the set: an interview room instead of gameplay footage (make_room.py draws it)
+# the set: the interview room on top (make_room.py draws it), Minecraft parkour below (2026-12-13). The still room
+# alone held Instagram viewers 9-13 s with 33-38% swiping away; the old parkour reels 12-16 s with 22-32% (12 Dec report).
 [compose.background]
 image_file = "../public/backgrounds/interview-room.png"
-brightness = 0.0
-saturation = 1.0
+split_top = 1150
+room_y = 0.68
+brightness = -0.05
+saturation = 0.9
 
-# one speaker on screen at a time, so the figure can be big and near the middle
+# one speaker on screen at a time, near the middle, standing on the line where the parkour starts
 [compose.characters]
-height = 900
+height = 680
+margin_bottom = 770
 inner_edge = 0.62
 bleed = 0.3
 
 [compose.overlay]
-stamp_y = 700
+stamp_y = 820
 stamp_size = 130
 copy_size = 82
 
-# captions just above the characters' heads, a little bigger
+# captions on the line between the room and the parkour, a little bigger
 [captions.captions]
-margin_bottom = 930
+margin_bottom = 700
 size = 92
 
 # slower, with room to breathe: 20-28 s reels for a low-to-mid literacy audience

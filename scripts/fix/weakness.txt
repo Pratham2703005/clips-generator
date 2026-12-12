@@ -1,0 +1,19 @@
+# Fix format, Bunty part 4 (2026-12-13): the hook card asks the question, Bunty's mistake is the first spoken line,
+# the fix is one line, the last beat is a joke. python run.py fix scripts/fix/weakness.txt --left bunty --right malhotra --name fix-weakness
+hook: BUNTY PART 4: WEAKNESS?
+Bunty (proud, confident): Ma'am, meri weakness... main bahut perfectionist hoon!
+Malhotra (bored, deadpan): Aaj ye line tees log bol chuke. [stamp: RATA HUA]
+Riya (calm, firm): Ruko! Phir se. [rewind]
+Riya (honest, clear): Ma'am, main sabke saamne bolne se ghabraati thi. Isliye har hafte class mein bolna shuru kiya. [card: Asli weakness + use theek karne ke liye kya kar rahe ho]
+Malhotra (impressed): Ye sach lagta hai. [ok: SELECTED]
+Bunty (whisper, nervous): Ma'am... meri weakness ab ye interview hai.
+
+--- description
+Weakness kya hai? Best answer for freshers | HR interview question | Bunty part 4
+"Main perfectionist hoon" HR roz sunti hai, isliye kaam nahi karta.
+Ek asli weakness bolo, aur batao use theek karne ke liye kya kar rahe ho.
+
+Save karo, interview se pehle kaam aayega.
+"JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#hrinterview #fresherjobs #interviewtips #interviewcomedy #weakness

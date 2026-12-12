@@ -598,7 +598,8 @@ def panel_filter(k: int, pnl: dict, cfg: dict) -> str:
 
 
 def render(ffmpeg: str, folder: Path, clip: Path, offset: float, total: float, overlays: list[dict], cfg: dict, fonts_dir: str, log,
-           sounds: list[tuple[Path, float, float]] = (), overlay_ass: str | None = None, panels: list[dict] = ()) -> Path:
+           sounds: list[tuple[Path, float, float]] = (), overlay_ass: str | None = None, panels: list[dict] = (),
+           room: Path | None = None) -> Path:
     v, bg = cfg["video"], cfg["background"]
     still = clip.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp")
     cmd = [ffmpeg, "-hide_banner", "-loglevel", "error", "-y",
@@ -610,14 +611,29 @@ def render(ffmpeg: str, folder: Path, clip: Path, offset: float, total: float, o
         cmd += ["-loop", "1", "-framerate", str(v["fps"]), "-t", f"{total:.3f}", "-i", str(pnl["file"])]
     for f, t, _ in sounds:
         cmd += (["-stream_loop", "-1"] if t < 0 else []) + ["-i", str(f)]
-    if still:  # a slow push-in over the whole reel (zoom `still_zoom`), so the set never looks frozen
+    if room:  # split screen: the still set on top, the gameplay clip (input 0) below
+        cmd += ["-loop", "1", "-framerate", str(v["fps"]), "-t", f"{total:.3f}", "-i", str(room)]
+    if room:
+        top, z = bg["split_top"], bg.get("still_zoom", 0.06)
+        bot = v["height"] - top
+        k = 2 + len(overlays) + len(panels) + len(sounds)
+        # the set: a band of the room image (room_y: 0 = its top, 1 = its bottom), slowly pushed in
+        y = f"(ih-{top})*{bg.get('room_y', 0.5)}"
+        chain = [f"[{k}:v]setpts=PTS-STARTPTS,fps={v['fps']},"
+                 f"scale=w='trunc({v['width']}*(1+{z}*t/{total:.3f})/2)*2':h=-2:eval=frame,"
+                 f"crop={v['width']}:{top}:'(iw-{v['width']})/2':'{y}'[room]",
+                 f"[0:v]setpts=PTS-STARTPTS,fps={v['fps']},scale={v['width']}:-2,crop={v['width']}:{bot},"
+                 f"eq=brightness={bg['brightness']}:saturation={bg['saturation']}[game]",
+                 "[room][game]vstack=inputs=2[v0]"]
+    elif still:  # a slow push-in over the whole reel (zoom `still_zoom`), so the set never looks frozen
         z = bg.get("still_zoom", 0.06)
         move = (f"scale=w='trunc({v['width']}*(1+{z}*t/{total:.3f})/2)*2':h=-2:eval=frame,"
                 f"crop={v['width']}:{v['height']}:'(iw-{v['width']})/2':'(ih-{v['height']})/2',")
     else:
         move = f"scale={v['width']}:{v['height']},"
-    chain = [f"[0:v]setpts=PTS-STARTPTS,fps={v['fps']},{move}"
-             f"eq=brightness={bg['brightness']}:saturation={bg['saturation']}[v0]"]
+    if not room:
+        chain = [f"[0:v]setpts=PTS-STARTPTS,fps={v['fps']},{move}"
+                 f"eq=brightness={bg['brightness']}:saturation={bg['saturation']}[v0]"]
     for i, o in enumerate(overlays):
         chain.append(f"[v{i}][{i + 2}:v]overlay=x='{o['x']}':y={o['y']}:enable='{o['enable']}':eof_action=pass[v{i + 1}]")
     last = f"v{len(overlays)}"
@@ -704,7 +720,14 @@ def main() -> None:
         bg_history = json.loads(history_path.read_text(encoding="utf-8")).get("picks", []) if history_path and history_path.is_file() else []
     except ValueError:
         bg_history = []
-    if bg.get("image_file"):
+    room = None
+    if bg.get("image_file") and bg.get("split_top"):
+        # split screen (2026-12-13): the set on top, gameplay below. The still room alone held Instagram viewers 9-13 s
+        # with 33-38% swiping away; the parkour reels 12-16 s with 22-32% (12 Dec report)
+        room = (base / bg["image_file"]).resolve()
+        if not room.is_file():
+            sys.exit(f"background image {room} not found")
+    if bg.get("image_file") and not room:
         # a still set instead of gameplay footage (the fix format's interview room, 2026-12-12), with a slow push-in
         clip, offset = (base / bg["image_file"]).resolve(), 0.0
         if not clip.is_file():
@@ -756,13 +779,13 @@ def main() -> None:
         if panels:
             log(f"  {len(panels)} screenshot panel(s) from visuals.json")
         try:
-            out = render(ffmpeg, folder, clip, offset, total, overlays, cfg, fonts_dir, log, sounds, overlay_ass, panels)
+            out = render(ffmpeg, folder, clip, offset, total, overlays, cfg, fonts_dir, log, sounds, overlay_ass, panels, room)
         except SystemExit as e:
             if not panels:
                 raise
             # a screenshot must never cost the night's reel (2026-11-06: an odd-sized saved shot broke the render, no post)
             log(f"WARNING: render with screenshots failed ({str(e)[:300]}); rendering again without them")
-            out = render(ffmpeg, folder, clip, offset, total, overlays, cfg, fonts_dir, log, sounds, overlay_ass, [])
+            out = render(ffmpeg, folder, clip, offset, total, overlays, cfg, fonts_dir, log, sounds, overlay_ass, [], room)
 
     # the Instagram cover: a frame with the whole hook card on it (its words have landed, it hasn't faded yet); frame 0
     # shows only the first word ("DIN", 2026-11-02 auto post)
