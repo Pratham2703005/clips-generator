@@ -1,0 +1,23 @@
+# Fix format sample 1 (2026-12-12). python run.py fix scripts/fix/salary.txt --left bunty --right malhotra --name fix-salary
+hook: IS 1 LINE = KAM SALARY
+Malhotra (dry): Kitni salary chahiye?
+Bunty (sweet, polite): Ma'am, jo aapko theek lage!
+Malhotra (deadpan, slow): Theek hai. Sabse kam wali. [stamp: KAM SALARY]
+Bunty (shocked): Ma'am?!
+Riya (calm, firm): Ruko, ruko! Phir se. [rewind]
+Malhotra (dry): Kitni salary chahiye?
+Riya (confident, clear): Ma'am, maine seniors se poocha. Is kaam ke liye teen se chaar lakh milta hai. Mujhe saadhe teen chahiye.
+Malhotra (impressed): Homework kiya hai. Chalo, baat karte hain. [ok: SELECTED]
+Bunty (whisper, curious): Ye number kahan se laayi?
+Riya (sweet): Seniors se poocho. Number bolo, wajah ke saath. [card: Is kaam ke liye X milta hai. Mujhe Y chahiye.]
+Bunty (cheeky): Ek baar phir dikhao?
+
+--- description
+Salary kitni chahiye? Best answer for freshers | HR interview question | Salary negotiation
+"Jo aapko theek lage" bola, toh HR sabse kam wala number likhti hai.
+Pehle seniors se poocho is kaam ka kitna milta hai. Phir ek number bolo, wajah ke saath.
+
+Save karo, interview se pehle kaam aayega.
+"JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#salarynegotiation #hrinterview #fresherjobs #interviewtips #interviewcomedy

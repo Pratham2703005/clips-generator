@@ -1,0 +1,20 @@
+# Fix format sample 3 (2026-12-12). python run.py fix scripts/fix/fake-job.txt --left bunty --right riya --name fix-fake-job
+hook: JOB LAGI? YA SCAM?
+Bunty (excited, loud): Mummy! Job lag gayi! Bas do hazaar registration fee bhejni hai!
+Riya (alarmed): Ruko! Phone do. [stamp: FRAUD]
+Bunty (shocked): Par message mein company ka logo bhi hai!
+Riya (calm, clear): Logo koi bhi laga sakta hai. Asli company paise leti nahi, deti hai.
+Bunty (sad): Toh job nahi lagi?
+Riya (warm): Ye nahi lagi. Par do hazaar bach gaye. [ok: PAISE BACHE]
+Bunty (cheeky): Toh party?
+Riya (smiling): Mummy ke liye mithai le aao. [card: Job ke liye paise maange = FRAUD]
+
+--- description
+Fake job offer kaise pehchaane? Job scam alert for freshers | Registration fee fraud
+Job lagne ke liye "registration fee", "training fee" ya "security deposit" maange, toh woh job nahi, fraud hai.
+Asli company paise deti hai, leti nahi. Logo aur naam koi bhi copy kar sakta hai.
+
+Ye video us dost ko bhejo jo har job link pe apply karta hai.
+"JOBS" comment karo, roz ki asli fresher jobs wale channel ka link DM mein bhej denge.
+
+#jobscam #fakejoboffer #fresherjobs #jobalert #interviewtips

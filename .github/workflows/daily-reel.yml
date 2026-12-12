@@ -16,9 +16,9 @@ on:
         type: boolean
         default: false
       mode:
-        description: "Mode: ats = fully automatic; custom = your script and choices below"
+        description: "Mode: ats = fully automatic; custom = your script and choices below; fix = the fix format (modes/fix.toml)"
         type: choice
-        options: [ats, custom]
+        options: [ats, custom, fix]
         default: ats
       script:
         description: "Your script (custom). One line, lines split by ' | ', e.g.  hook: ZERO CALLS | Riya: Ma'am, call kyun nahi aata? | Malhotra (shocked): Kyunki... [show: https://...]   Empty = AI writes it"

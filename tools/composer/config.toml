@@ -26,6 +26,10 @@ audio_bitrate = "192k"
 tail = 0.8
 
 [background]
+# A still image (relative to this file) instead of the gameplay clips, slowly zoomed in by still_zoom over the reel.
+# Empty = the clips (2026-12-12: the fix format sets its interview room in modes/fix.toml).
+image_file = ""
+still_zoom = 0.06
 # Stay this far from the clip's start and end, in seconds.
 margin = 5
 # Slight dim and desaturate, so the captions and characters stand out (0 and 1 = untouched).
@@ -122,6 +126,12 @@ stamp_color = "#E53935"
 stamp_y = 780
 stamp_angle = 12
 stamp_hold = 1.0
+# The fix format's script cues (2026-12-12): how long a "[stamp: ...]" / "[ok: ...]" stamp stays, the green of an ok
+# stamp, the text over the "[rewind]", and the size of the "[card: ...]" box (the line to copy, top of the frame).
+cue_stamp_hold = 1.6
+ok_color = "#2E9E44"
+rewind_text = "<< PHIR SE"
+copy_size = 66
 
 [overlay.stamps]
 rejected = "REJECTED"
@@ -172,6 +182,11 @@ shock = "shock.mp3"
 # rimshot = "Snare Joke Effect" by Terry93D (freesound.org/s/333992), after the last punch.
 scratch = "scratch.mp3"
 rimshot = "rimshot.mp3"
+# The fix format (2026-12-12): a buzzer under a red "[stamp: ...]", a ding under a green "[ok: ...]", and a tape rewind
+# after a "[rewind]" line (the cinematic whoosh reversed and sped up; wrong = Mixkit's wrong-answer-fail-notification).
+wrong = "wrong.mp3"
+ding = "open_ding.wav"
+rewind = "rewind.mp3"
 
 # Per-sound level in dB (sfx_gain_db otherwise). The whoosh plays on every turn, so it sits low.
 [audio.gain]
@@ -181,6 +196,9 @@ stamp = -4
 shock = -10
 scratch = -12
 rimshot = -12
+wrong = -14
+ding = -8
+rewind = -8
 
 # Where a script cue plays: "start" (just before the line, replacing that turn's whoosh) or "end" (right after it).
 [audio.at]

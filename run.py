@@ -156,6 +156,8 @@ def parse_script(path: Path, chars: dict) -> dict:
     lines, hook, problems = [], "", []
     for n, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         t = raw.strip()
+        if re.match(r"^---\s*\w", t):  # '--- description' and the parts after it are not dialogue
+            break
         if not t or t.startswith("#"):
             continue
         m = re.match(r"(?i)^hook\s*:\s*(.+)$", t)
@@ -183,10 +185,23 @@ def parse_script(path: Path, chars: dict) -> dict:
         sfx = None
         if x:
             sfx, text = x.group(1).lower(), (text[:x.start()] + text[x.end():]).strip()
+        # the fix format (modes/fix.toml, 2026-12-12): "[stamp: KAM SALARY]" slams a red stamp at the line's last word,
+        # "[ok: SELECTED]" a green one, "[rewind]" rewinds the scene after the line, "[card: ...]" puts the line to copy
+        # on screen from this line to the end
+        extra = {}
+        for cue, key in (("stamp", "stamp"), ("ok", "ok"), ("card", "card")):
+            c = re.search(rf"\[{cue}:\s*([^\]]+?)\s*\]", text)
+            if c:
+                extra[key], text = c.group(1), (text[:c.start()] + text[c.end():]).strip()
+        if re.search(r"\[rewind\]", text):
+            extra["rewind"], text = True, re.sub(r"\s*\[rewind\]\s*", " ", text).strip()
+        if not text:
+            problems.append(f"line {n}: no words left to say after the cues")
+            continue
         tags = [x.strip() for x in (m.group(3) or "").split(",") if x.strip()]
         delivery = ", ".join(x for x in tags if x.lower() not in ("shocked", "normal"))
         lines.append({"speaker": cid, "text": text, "expression": "shocked" if any(x.lower() == "shocked" for x in tags) else "normal",
-                      "delivery": delivery, "show": show, "job_ref": job_ref, **({"sfx": sfx} if sfx else {})})
+                      "delivery": delivery, "show": show, "job_ref": job_ref, **({"sfx": sfx} if sfx else {}), **extra})
     if problems:
         sys.exit("the script has problems:\n  " + "\n  ".join(problems))
     if len({ln["speaker"] for ln in lines}) < 1:
@@ -209,10 +224,14 @@ def build_custom(script_path: Path, opts: dict, day: str, folder: Path | None = 
     left = find_char(opts["left"], chars) if opts.get("left") else None
     right = find_char(opts["right"], chars) if opts.get("right") else None
     order = [x for x in [left, right] if x] + [s for s in speakers if s not in (left, right)]
-    if len(order) > 2:
-        sys.exit(f"a reel has two characters; the script has {', '.join(order)}")
+    if len(order) > 3:
+        sys.exit(f"a reel has at most three characters; the script has {', '.join(order)}")
+    if len(order) == 3 and not (left and right):
+        sys.exit("a script with three characters needs --left and --right (the third one shares the left side)")
     cast = []
-    for cid, pos in zip(order, ["left", "right"]):
+    # a third character (the fix format: candidate, coach, HR) comes in on the left like the first: the composer shows
+    # one speaker at a time, and the voice is made in parts of two speakers (generate_voice.py)
+    for cid, pos in zip(order, ["left", "right", "left"]):
         c = chars[cid]
         cast.append({"id": cid, "position": pos, **{k: v for k, v in c.items() if k != "label"}})
     names = {c["id"]: c["name"] for c in cast}
@@ -233,6 +252,11 @@ def build_custom(script_path: Path, opts: dict, day: str, folder: Path | None = 
         "caption": "", "hashtags": [], "words": words, "model": "your script",
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
+    # a '--- description' part (no jobs header) is the caption for every platform
+    desc = split_sections(script_path.read_text(encoding="utf-8")).get("description", "") if track == "custom" else ""
+    if desc:
+        (folder / "description.txt").write_text(desc + "\n", encoding="utf-8")
+        script["caption"] = desc
     (folder / "script.json").write_text(json.dumps(script, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (folder / "script.md").write_text(f"# {name}\n\n{words} words · your script\n\n" + "".join(
         f"**{names[ln['speaker']]}**{md_tags(ln)}: {ln['text']}  \n" for ln in parsed["lines"]), encoding="utf-8")
@@ -390,7 +414,8 @@ def with_platform_link(desc: str, platform: dict) -> str:
 def is_series_format(path: Path) -> bool:
     """A custom script written like an episode (a 'jobs:' header or a '--- description' part) is made like one."""
     text = path.read_text(encoding="utf-8")
-    return bool(re.search(r"(?mi)^\s*jobs\s*:", text) or "\n--- description" in text)
+    # a '--- description' alone no longer makes it an episode (2026-12-12: the fix format's scripts carry their caption)
+    return bool(re.search(r"(?mi)^\s*jobs\s*:", text))
 
 
 def run_series(path: Path, day: str, opts: dict, env: dict, out: Path | None = None) -> Path | None:

@@ -256,9 +256,36 @@ def heartbeat(stop: threading.Event, log, label: str) -> None:
         log(f"{label}: still waiting, {time.time() - start:.0f} s")
 
 
+def two_speaker_parts(lines: list[dict]) -> list[list[dict]]:
+    """Runs of consecutive lines with at most two speakers each, in order."""
+    parts: list[list[dict]] = []
+    for ln in lines:
+        if parts and len({x["speaker"] for x in parts[-1]} | {ln["speaker"]}) <= 2:
+            parts[-1].append(ln)
+        else:
+            parts.append([ln])
+    return parts
+
+
 def generate(script: dict, cast: dict, cfg: dict, key: str, models: list[str], log, trail: list | None = None) -> tuple[bytes, str]:
     """trail gets one {model, outcome} per model tried (why it was passed over, or 'used'), for the report."""
     trail = [] if trail is None else trail
+    if len(cast) > 2:
+        # Gemini's multi-speaker TTS takes exactly two voices. A three-character script (the fix format, 2026-12-12:
+        # candidate, coach, HR) is made in runs of two speakers and joined with a short pause.
+        parts = two_speaker_parts(script["lines"])
+        log(f"{len(cast)} speakers: making the voice in {len(parts)} parts of at most two")
+        pcm, model, pause = b"", "", b"\x00\x00" * int(24000 * cfg["voice"].get("part_pause", 0.25))
+        for k, part in enumerate(parts, 1):
+            sub = {**script, "lines": part}
+            sub_cast = {sid: c for sid, c in cast.items() if sid in {ln["speaker"] for ln in part}}
+            if len(sub_cast) == 1:  # one speaker alone: add the next voice so the request is still a dialogue setup
+                other = next(sid for sid in cast if sid not in sub_cast)
+                sub_cast[other] = cast[other]
+            log(f"part {k}/{len(parts)}: {len(part)} lines, " + " + ".join(c["label"] for c in sub_cast.values()))
+            audio, model = generate(sub, sub_cast, cfg, key, models, log, trail)
+            pcm += (pause if pcm else b"") + audio
+        return pcm, model
     t = cfg["tts"]
     prompt = build_prompt(script, cast, cfg)
     words = sum(len(ln["text"].split()) for ln in script["lines"])

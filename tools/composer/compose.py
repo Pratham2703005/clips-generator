@@ -358,6 +358,9 @@ def make_overlay(script: dict, timeline: dict, cfg: dict, busy: list[tuple[float
         f"-1,0,0,0,100,100,0,0,3,14,0,8,90,90,{o['top']},1",
         f"Style: stamp,{o['font']},{o['stamp_size']},{ass_color(o['stamp_color'])},{ass_color(o['stamp_color'])},{ass_color('#FFFFFF')},{ass_color('#000000', 0x80)},"
         f"-1,0,0,0,100,100,4,0,1,7,0,5,0,0,0,1",
+        # the fix format (2026-12-12): the line to copy, in a white box at the top from its line to the end
+        f"Style: copy,{o['font']},{o.get('copy_size', 66)},{ass_color('#111111')},{ass_color('#111111')},{ass_color('#FFFFFF')},{ass_color('#000000', 0x80)},"
+        f"-1,0,0,0,100,100,0,0,3,20,0,8,80,80,{o['top']},1",
     ]
     events, cues = [], []
     lines = timeline["lines"]
@@ -412,6 +415,37 @@ def make_overlay(script: dict, timeline: dict, cfg: dict, busy: list[tuple[float
         events.append(f"Dialogue: 1,{ass_time(ln['start'])},{ass_time(ln['end'] + 0.3)},card,,0,0,0,,{text}")
         job_times.append((ln["start"] - 0.1, ln["end"] + 0.4))
         cues.append(("pop", ln["start"]))
+    # the fix format's own cues (run.py parse_script, 2026-12-12): "[stamp: X]" red and "[ok: X]" green stamps at the
+    # line's last word, "[rewind]" after the line, "[card: X]" the line to copy from its line to the end
+    by_index = {ln.get("index"): ln for ln in lines}
+    green = o.get("ok_color", "#2E9E44")
+    copy_from = None
+    for i, sl in enumerate(script["lines"]):
+        tl = by_index.get(i)
+        if not tl:
+            continue
+        last = tl["words"][-1]["start"] if tl.get("words") else tl["start"]
+        for key, color, sound in (("stamp", None, "wrong"), ("ok", green, "ding")):
+            if sl.get(key):
+                tint = f"\\c{ass_color(color)}\\3c&HFFFFFF&" if color else ""
+                text = (f"{{\\pos({cx},{o['stamp_y']})\\frz{o['stamp_angle'] * (-1 if color else 1)}{tint}\\fscx220\\fscy220"
+                        f"\\t(0,140,\\fscx100\\fscy100)\\fad(0,200)}}{ass_text(sl[key].upper())}")
+                events.append(f"Dialogue: 3,{ass_time(last)},{ass_time(last + o.get('cue_stamp_hold', 1.6))},stamp,,0,0,0,,{text}")
+                cues += [("stamp", last), (sound, last + 0.05)]
+        if sl.get("rewind"):
+            t = tl["end"] + 0.05
+            text = (f"{{\\pos({cx},{o['stamp_y']})\\c&HFFFFFF&\\3c&H000000&\\fs{int(o['stamp_size'] * 0.8)}"
+                    f"\\t(0,500,\\frz-360)\\fad(60,150)}}{ass_text(o.get('rewind_text', '<< PHIR SE'))}")
+            events.append(f"Dialogue: 4,{ass_time(t)},{ass_time(t + 0.9)},stamp,,0,0,0,,{text}")
+            cues.append(("rewind", t))
+        if sl.get("card") and copy_from is None:
+            copy_from = tl["start"]
+            per = max(12, int((v["width"] - 200) / (o.get("copy_size", 66) * 0.5)))
+            body = "\\N".join(textwrap.wrap(ass_text(sl["card"]), per))
+            stop_at = lines[-1]["end"] + 2.0
+            events.append(f"Dialogue: 2,{ass_time(copy_from)},{ass_time(stop_at)},copy,,0,0,0,,{{\\fad(150,0)}}{body}")
+            cues.append(("pop", copy_from))
+            job_times.append((copy_from - 0.1, stop_at))  # the topic tag steps aside for it
     # topic tag: after the hook card, the same words stay small at the top until the end (2026-11-16). YouTube's Shorts
     # shelf shows a frame it picks itself, never the thumbnail we set, so every frame should say what the Short is about;
     # a viewer who lands mid-reel learns it too. It steps aside while a job card uses the same spot.
@@ -566,8 +600,9 @@ def panel_filter(k: int, pnl: dict, cfg: dict) -> str:
 def render(ffmpeg: str, folder: Path, clip: Path, offset: float, total: float, overlays: list[dict], cfg: dict, fonts_dir: str, log,
            sounds: list[tuple[Path, float, float]] = (), overlay_ass: str | None = None, panels: list[dict] = ()) -> Path:
     v, bg = cfg["video"], cfg["background"]
+    still = clip.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp")
     cmd = [ffmpeg, "-hide_banner", "-loglevel", "error", "-y",
-           "-ss", f"{offset}", "-t", f"{total:.3f}", "-i", str(clip),
+           *(["-loop", "1", "-framerate", str(v["fps"])] if still else ["-ss", f"{offset}"]), "-t", f"{total:.3f}", "-i", str(clip),
            "-i", str(folder / "voice.wav")]
     for o in overlays:
         cmd += ["-loop", "1", "-framerate", str(v["fps"]), "-t", f"{total:.3f}", "-i", str(o["file"])]
@@ -575,7 +610,13 @@ def render(ffmpeg: str, folder: Path, clip: Path, offset: float, total: float, o
         cmd += ["-loop", "1", "-framerate", str(v["fps"]), "-t", f"{total:.3f}", "-i", str(pnl["file"])]
     for f, t, _ in sounds:
         cmd += (["-stream_loop", "-1"] if t < 0 else []) + ["-i", str(f)]
-    chain = [f"[0:v]setpts=PTS-STARTPTS,fps={v['fps']},scale={v['width']}:{v['height']},"
+    if still:  # a slow push-in over the whole reel (zoom `still_zoom`), so the set never looks frozen
+        z = bg.get("still_zoom", 0.06)
+        move = (f"scale=w='trunc({v['width']}*(1+{z}*t/{total:.3f})/2)*2':h=-2:eval=frame,"
+                f"crop={v['width']}:{v['height']}:'(iw-{v['width']})/2':'(ih-{v['height']})/2',")
+    else:
+        move = f"scale={v['width']}:{v['height']},"
+    chain = [f"[0:v]setpts=PTS-STARTPTS,fps={v['fps']},{move}"
              f"eq=brightness={bg['brightness']}:saturation={bg['saturation']}[v0]"]
     for i, o in enumerate(overlays):
         chain.append(f"[v{i}][{i + 2}:v]overlay=x='{o['x']}':y={o['y']}:enable='{o['enable']}':eof_action=pass[v{i + 1}]")
@@ -663,7 +704,13 @@ def main() -> None:
         bg_history = json.loads(history_path.read_text(encoding="utf-8")).get("picks", []) if history_path and history_path.is_file() else []
     except ValueError:
         bg_history = []
-    if args.background:
+    if bg.get("image_file"):
+        # a still set instead of gameplay footage (the fix format's interview room, 2026-12-12), with a slow push-in
+        clip, offset = (base / bg["image_file"]).resolve(), 0.0
+        if not clip.is_file():
+            sys.exit(f"background image {clip} not found")
+        history_path = None
+    elif args.background:
         name, _, at = args.background.rpartition("@")
         clip = (base / paths["backgrounds_dir"]).resolve() / name
         if not clip.is_file():
