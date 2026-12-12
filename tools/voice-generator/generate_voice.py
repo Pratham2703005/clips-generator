@@ -272,13 +272,17 @@ def two_speaker_parts(lines: list[dict], apart: list | None = None) -> list[list
     return parts
 
 
-def generate(script: dict, cast: dict, cfg: dict, key: str, models: list[str], log, trail: list | None = None) -> tuple[bytes, str]:
-    """trail gets one {model, outcome} per model tried (why it was passed over, or 'used'), for the report."""
+def generate(script: dict, cast: dict, cfg: dict, key: str, models: list[str], log, trail: list | None = None,
+             solo: list | None = None) -> tuple[bytes, str]:
+    """trail gets one {model, outcome} per model tried (why it was passed over, or 'used'), for the report. solo gets the
+    1-based numbers of the lines made in a single-voice request: those can't be in another character's voice."""
     trail = [] if trail is None else trail
+    solo = [] if solo is None else solo
     if len(cast) > 2:
         # Gemini's multi-speaker TTS takes exactly two voices. A three-character script (the fix format, 2026-12-12:
         # candidate, coach, HR) is made in runs of two speakers and joined with a short pause.
         parts = two_speaker_parts(script["lines"], cfg["voice"].get("apart"))
+        number = {id(ln): i for i, ln in enumerate(script["lines"], 1)}
         log(f"{len(cast)} speakers: making the voice in {len(parts)} parts of at most two")
         pcm, model, pause = b"", "", b"\x00\x00" * int(24000 * cfg["voice"].get("part_pause", 0.25))
         for k, part in enumerate(parts, 1):
@@ -287,6 +291,8 @@ def generate(script: dict, cast: dict, cfg: dict, key: str, models: list[str], l
             # one speaker alone goes as a single-voice request (call_tts), which can't swap voices
             log(f"part {k}/{len(parts)}: {len(part)} lines, " + " + ".join(c["label"] for c in sub_cast.values()))
             audio, model = generate(sub, sub_cast, cfg, key, models, log, trail)
+            if len(sub_cast) == 1:
+                solo += [number[id(ln)] for ln in part]
             pcm += (pause if pcm else b"") + audio
         return pcm, model
     t = cfg["tts"]
@@ -444,11 +450,11 @@ def main() -> None:
     log(f"script: {script_path} ({len(script['lines'])} lines, " + ", ".join(f"{c['label']}={c['voice']}" for c in cast.values()) + ")")
 
     reuse = not args.new and raw_path.exists() and old.get("hash") == digest
-    specs, trail = {}, []
+    specs, trail, solo = {}, [], []
     if reuse:
         log("voice.raw.wav already matches this script; reusing it (use --new to ask Gemini again)")
         model = old.get("model")
-        specs, trail = {model: old.get("spec", {})}, old.get("tried", [])
+        specs, trail, solo = {model: old.get("spec", {})}, old.get("tried", []), old.get("solo_lines", [])
     else:
         load_env_files([(base / f).resolve() for f in cfg["tts"].get("env_files", [])])
         key = os.environ.get(cfg["tts"]["key_env"], "").strip()
@@ -456,7 +462,7 @@ def main() -> None:
             sys.exit(f"API key missing: set {cfg['tts']['key_env']} in the environment or in {cfg['tts'].get('env_files')}")
         # after the hash, so a changed model listing never forces a new (3 min) voice for an unchanged script
         tried = models if args.model else resolve_models(models, key, cfg, log, specs, trail)
-        pcm, model = generate(script, cast, cfg, key, tried, log, trail)
+        pcm, model = generate(script, cast, cfg, key, tried, log, trail, solo)
         write_wav(raw_path, pcm)
 
     speed = pick_speed(cfg["voice"], sum(len(ln["text"].split()) for ln in script["lines"]), wav_seconds(raw_path))
@@ -468,6 +474,7 @@ def main() -> None:
         "spec": specs.get(model) or {"provider": "Google Gemini"},
         "tried": trail,
         "voices": {sid: {"label": c["label"], "voice": c["voice"]} for sid, c in cast.items()},
+        "solo_lines": solo,  # made with one voice only (the voice check trusts these)
         "speed": speed,
         "loudness_lufs": cfg["voice"].get("loudness_lufs") or None,
         "raw_seconds": round(wav_seconds(raw_path), 2),

@@ -56,3 +56,13 @@ def test_single_voice_prompt_has_no_labels():
     cfg = {"voice": {"direction": "Read it."}}
     prompt = gv.build_prompt({"lines": [{"speaker": "r", "text": "Main final year mein hoon."}]}, cast, cfg)
     assert prompt.endswith("\nMain final year mein hoon.") and "Riya: Main" not in prompt
+
+
+def test_voice_check_trusts_single_voice_lines():
+    vc = load("tools/voice-generator/voice_check.py")
+    script = {"lines": [{"speaker": "m", "text": "Tell me about yourself."}, {"speaker": "r", "text": "Main final year mein hoon aur Excel aata hai."}]}
+    timeline = {"match": 0.95}
+    cast = {"m": 205.0, "r": 258.0}
+    pitches = [(205.0, 50), (206.0, 50)]  # Riya's line near Malhotra's pitch
+    assert not vc.check_take(script, timeline, pitches, cast)["ok"]
+    assert vc.check_take(script, timeline, pitches, cast, solo_lines=[1, 2])["ok"]

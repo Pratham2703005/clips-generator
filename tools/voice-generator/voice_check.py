@@ -124,8 +124,11 @@ def words(text: str) -> int:
 
 
 def check_take(script: dict, timeline: dict, pitches: list[tuple[float | None, int]], cast: dict[str, float],
-               settings: dict | None = None) -> dict:
-    """{"ok", "match", "wrong_share", "lines": [...], "reasons": [...]} for one take."""
+               settings: dict | None = None, solo_lines: list[int] | None = None) -> dict:
+    """{"ok", "match", "wrong_share", "lines": [...], "reasons": [...]} for one take. solo_lines: 1-based lines made in a
+    single-voice TTS request (voice.json), which can't be in another voice whatever their pitch (2026-12-12: Riya's
+    calm answer in Leda's own voice measured 210 Hz, near Malhotra's 205)."""
+    solo_set = set(solo_lines or [])
     s = {**DEFAULTS, **(settings or {})}
     match = float(timeline.get("match") or 0.0)
     reasons = []
@@ -150,6 +153,8 @@ def check_take(script: dict, timeline: dict, pitches: list[tuple[float | None, i
             row["verdict"] = "not tested"
         elif hz is None or voiced < s["min_voiced_frames"]:
             row["verdict"] = "too short"
+        elif i + 1 in solo_set:
+            row["note"] = "single-voice request"
         else:
             other = nearer_other(hz, ln["speaker"], cast)
             if other:
@@ -198,7 +203,7 @@ def check_folder(folder: Path, settings: dict | None = None, pitches_hz: dict[st
     vj = json.loads((folder / "voice.json").read_text(encoding="utf-8")) if (folder / "voice.json").is_file() else {}
     cast = cast_pitch(vj, pitches_hz)
     f0 = frame_f0(load_audio(folder / "voice.wav"))
-    res = check_take(script, timeline, line_pitches(f0, timeline.get("lines", [])), cast, settings)
+    res = check_take(script, timeline, line_pitches(f0, timeline.get("lines", [])), cast, settings, vj.get("solo_lines"))
     (folder / "voice-check.json").write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return res
 
