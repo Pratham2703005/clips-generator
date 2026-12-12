@@ -1,0 +1,37 @@
+# Copies a Daily reel run's reel(s) to the DRAFT release "previews" (only people with access to the repo see a draft),
+# so a reel can be watched or checked before Post reel puts it up. Nothing is posted anywhere.
+# Actions -> Preview reel -> Run workflow, with the run's ID (the number in its URL).
+name: Preview reel
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Daily reel run ID (the number in the run's URL: .../actions/runs/<run ID>)"
+        type: string
+        required: true
+
+permissions:
+  contents: write   # the draft release
+  actions: read     # the run's artifact
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: ${{ inputs.run_id }}
+    steps:
+      - name: Copy the reel to the draft release
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]] || { echo "::error::run_id must be a number"; exit 1; }
+          gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -p 'reel-*' -D dl
+          gh release view previews -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create previews -R "$GITHUB_REPOSITORY" --draft --title "Reel previews (draft, not posted)" --notes "Reels to check before posting."
+          find dl -name reel.mp4 -not -path '*/variants/*' | while read -r f; do
+            name=$(basename "$(dirname "$f")")   # content/custom/<name>/reel.mp4 or content/<day>/reel.mp4
+            cp "$f" "$name-run$RUN_ID.mp4"
+            gh release upload previews "$name-run$RUN_ID.mp4" -R "$GITHUB_REPOSITORY" --clobber
+            echo "uploaded $name-run$RUN_ID.mp4"
+          done
