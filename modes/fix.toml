@@ -55,3 +55,6 @@ target_wps = 2.8
 min_speed = 0.95
 max_speed = 1.1
 max_gap = 0.3
+# Riya (Leda) and Malhotra (Sulafat) swapped voices when asked for in one request (about-yourself, 2026-12-12):
+# their lines go in separate requests, and a line alone goes as a single-voice request.
+apart = [["riya", "malhotra"]]

@@ -43,6 +43,8 @@ min_speed = 1.0
 max_speed = 1.15
 # Pauses longer than this (s) are cut down to it; quieter than gap_threshold_db counts as a pause.
 max_gap = 0.12
+# Pairs of character ids never asked for in one TTS request in a 3-character reel (modes/fix.toml sets one).
+apart = []
 gap_threshold_db = -35
 # Loudness-normalise to Instagram's level (integrated LUFS); set to 0 to skip.
 loudness_lufs = -14

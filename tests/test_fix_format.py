@@ -40,3 +40,19 @@ def test_fix_mode_files_exist():
     for f in ("modes/fix.toml", "public/backgrounds/interview-room.png", "public/sfx/rewind.mp3", "public/sfx/wrong.mp3",
               "scripts/fix/salary.txt", "scripts/fix/about-yourself.txt", "scripts/fix/fake-job.txt"):
         assert (ROOT / f).is_file(), f
+
+
+def test_two_speaker_parts_keeps_apart_pairs():
+    gv = load("tools/voice-generator/generate_voice.py")
+    lines = [{"speaker": s} for s in ["m", "b", "m", "r", "m", "r", "m", "b", "r"]]
+    parts = gv.two_speaker_parts(lines, [["r", "m"]])
+    assert [[x["speaker"] for x in p] for p in parts] == [["m", "b", "m"], ["r"], ["m"], ["r"], ["m", "b"], ["r"]]
+    assert sum(len(p) for p in parts) == len(lines)
+
+
+def test_single_voice_prompt_has_no_labels():
+    gv = load("tools/voice-generator/generate_voice.py")
+    cast = {"r": {"label": "Riya", "voice": "Leda", "notes": "Riya: bright."}}
+    cfg = {"voice": {"direction": "Read it."}}
+    prompt = gv.build_prompt({"lines": [{"speaker": "r", "text": "Main final year mein hoon."}]}, cast, cfg)
+    assert prompt.endswith("\nMain final year mein hoon.") and "Riya: Main" not in prompt

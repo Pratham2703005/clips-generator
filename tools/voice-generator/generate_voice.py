@@ -128,7 +128,7 @@ def build_prompt(script: dict, cast: dict, cfg: dict) -> str:
     delivered = [f'{cast[ln["speaker"]]["label"]}, "{ln["text"]}": {ln["delivery"]}' for ln in script["lines"] if ln.get("delivery")]
     if delivered and v.get("delivery"):
         notes.append(v["delivery"] + "\n" + "\n".join(delivered))
-    transcript = [f"{cast[ln['speaker']]['label']}: {ln['text']}" for ln in script["lines"]]
+    transcript = [ln["text"] if len(cast) == 1 else f"{cast[ln['speaker']]['label']}: {ln['text']}" for ln in script["lines"]]
     return "\n".join(notes) + "\n\n" + "\n".join(transcript)
 
 
@@ -185,18 +185,20 @@ def call_tts(model: str, key: str, prompt: str, cast: dict, timeout: int, lines:
              cfg: dict | None = None) -> bytes:
     """Returns 16-bit mono PCM at 24 kHz. Raises ValueError when the reply has no audio.
     lines: [(label, "[tags] text")] for the per-line models."""
+    solo = len(cast) == 1  # one voice: a plain single-speaker request, so the model can't swap voices (2026-12-12)
     if per_line(model, cfg) and lines:
-        contents = [{"role": "user", "parts": [{"text": t, "speechMetadata": {"speaker": s}} for s, t in lines]}]
+        contents = [{"role": "user", "parts": [{"text": t} if solo else {"text": t, "speechMetadata": {"speaker": s}} for s, t in lines]}]
     else:
         contents = [{"parts": [{"text": prompt}]}]
+    if solo:
+        speech = {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": next(iter(cast.values()))["voice"]}}}
+    else:
+        speech = {"multiSpeakerVoiceConfig": {"speakerVoiceConfigs": [
+            {"speaker": c["label"], "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": c["voice"]}}} for c in cast.values()
+        ]}}
     body = {
         "contents": contents,
-        "generationConfig": {
-            "responseModalities": ["AUDIO"],
-            "speechConfig": {"multiSpeakerVoiceConfig": {"speakerVoiceConfigs": [
-                {"speaker": c["label"], "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": c["voice"]}}} for c in cast.values()
-            ]}},
-        },
+        "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": speech},
     }
     req = urllib.request.Request(
         API.format(model=model), data=json.dumps(body).encode("utf-8"), method="POST",
@@ -256,11 +258,14 @@ def heartbeat(stop: threading.Event, log, label: str) -> None:
         log(f"{label}: still waiting, {time.time() - start:.0f} s")
 
 
-def two_speaker_parts(lines: list[dict]) -> list[list[dict]]:
-    """Runs of consecutive lines with at most two speakers each, in order."""
+def two_speaker_parts(lines: list[dict], apart: list | None = None) -> list[list[dict]]:
+    """Runs of consecutive lines with at most two speakers each, in order. apart: pairs of speakers never put in one
+    part (voice.apart: Riya and Malhotra, two women's voices, got swapped in one request on 2026-12-12)."""
+    pairs = {frozenset(p) for p in (apart or [])}
     parts: list[list[dict]] = []
     for ln in lines:
-        if parts and len({x["speaker"] for x in parts[-1]} | {ln["speaker"]}) <= 2:
+        both = {x["speaker"] for x in parts[-1]} | {ln["speaker"]} if parts else set()
+        if parts and len(both) <= 2 and frozenset(both) not in pairs:
             parts[-1].append(ln)
         else:
             parts.append([ln])
@@ -273,15 +278,13 @@ def generate(script: dict, cast: dict, cfg: dict, key: str, models: list[str], l
     if len(cast) > 2:
         # Gemini's multi-speaker TTS takes exactly two voices. A three-character script (the fix format, 2026-12-12:
         # candidate, coach, HR) is made in runs of two speakers and joined with a short pause.
-        parts = two_speaker_parts(script["lines"])
+        parts = two_speaker_parts(script["lines"], cfg["voice"].get("apart"))
         log(f"{len(cast)} speakers: making the voice in {len(parts)} parts of at most two")
         pcm, model, pause = b"", "", b"\x00\x00" * int(24000 * cfg["voice"].get("part_pause", 0.25))
         for k, part in enumerate(parts, 1):
             sub = {**script, "lines": part}
             sub_cast = {sid: c for sid, c in cast.items() if sid in {ln["speaker"] for ln in part}}
-            if len(sub_cast) == 1:  # one speaker alone: add the next voice so the request is still a dialogue setup
-                other = next(sid for sid in cast if sid not in sub_cast)
-                sub_cast[other] = cast[other]
+            # one speaker alone goes as a single-voice request (call_tts), which can't swap voices
             log(f"part {k}/{len(parts)}: {len(part)} lines, " + " + ".join(c["label"] for c in sub_cast.values()))
             audio, model = generate(sub, sub_cast, cfg, key, models, log, trail)
             pcm += (pause if pcm else b"") + audio
