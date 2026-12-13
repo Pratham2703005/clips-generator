@@ -1,0 +1,21 @@
+# Bunty part 67, 2027-01-14 morning reel (planned 2026-12-13).
+# cast: bunty malhotra
+# set: 32-retail-store
+hook: BUNTY PART 67: SELL ME THIS PEN
+Malhotra (handing a pen): Ye pen mujhe becho.
+Bunty (overacting, loud): Ma'am! Duniya ka sabse best pen! Kabhi khatam nahi hoga! Sona hai isme!
+Malhotra (dry): Jhooth ka pen. [stamp: OVERACTING]
+Riya (calm, firm): Ruko! Phir se. [rewind]
+Riya (calm, curious): Ma'am, aap aakhri baar pen kab use karti hain? Signature ke liye? Ye haath mein halka hai aur ink nahi phailti. [card: Pehle poocho zaroorat + phir uske hisaab se batao]
+Malhotra (smiling): Le leti hoon. [ok: SOLD]
+Bunty (whisper): Ma'am, wo pen... mera hai. Wapas do.
+
+--- description
+Sell me this pen | Sales interview question for freshers | Bunty part 67
+Sales mein chilla ke tareef karna kaam nahi karta.
+Pehle zaroorat poocho, phir usi ke hisaab se cheez batao.
+
+Save karo, interview se pehle kaam aayega.
+"JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#sellmethispen #salesinterview #salesjobs #fresherjobs #interviewtips

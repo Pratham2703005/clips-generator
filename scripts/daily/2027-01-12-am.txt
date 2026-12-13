@@ -1,0 +1,21 @@
+# Bunty part 63, 2027-01-12 morning reel (planned 2026-12-13).
+# cast: bunty arjun
+# set: 30-server-room
+hook: BUNTY PART 63: JAWAAB NAHI AATA?
+Arjun (interviewer): Cloud kya hota hai?
+Bunty (confident, wrong): Sir, aasmaan mein jo baadal hota hai, wahi data rakhta hai!
+Arjun (deadpan): Interesting. [stamp: GALAT]
+Riya (calm, firm): Ruko! Phir se. [rewind]
+Riya (honest): Sir, iska poora jawaab nahi pata. Itna jaanti hoon ki data internet pe rakha jaata hai. Aaj hi padhungi. [card: "Poora nahi pata, itna pata hai" + seekhne ki baat]
+Arjun (nodding): Imaandari achhi lagi. [ok: HONEST]
+Bunty (whisper): Toh baadal mein... kuch nahi hai?
+
+--- description
+Interview mein jawaab na aaye toh kya bole? Tech interview tips | Bunty part 63
+Gol-gol galat jawaab dene se achha hai seedha bolo ki poora nahi pata.
+Jo thoda pata hai woh batao, aur bolo seekh loge.
+
+Save karo, interview se pehle kaam aayega.
+"JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#techinterview #interviewtips #fresherjobs #honesty #interviewcomedy

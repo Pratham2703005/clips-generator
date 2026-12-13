@@ -1,0 +1,21 @@
+# Bunty part 64, 2027-01-12 evening reel (planned 2026-12-13).
+# cast: bunty arjun
+# set: 30-server-room
+hook: BUNTY PART 64: CHUP KYUN HO?
+Arjun (interviewer): Is list mein sabse bada number kaise nikaloge?
+Bunty (silent, staring): ...
+Arjun (waiting, then dry): Do minute se chup ho. Next. [stamp: SILENCE]
+Riya (calm, firm): Ruko! Phir se. [rewind]
+Riya (thinking aloud): Sir, pehle number ko sabse bada maan lungi. Phir har number se milaungi. Bada mila toh badal dungi. [card: Sochte waqt bolo: pehle ye, phir ye]
+Arjun (pleased): Soch dikh rahi hai. Achha. [ok: SELECTED]
+Bunty (whisper): Main bhi soch raha tha sir... lunch ka.
+
+--- description
+Interview mein sawaal solve karte waqt bolke socho | Tech interview | Bunty part 64
+Chup rehke sochne se interviewer ko tumhari soch dikhti hi nahi.
+Bolke socho: pehle kya karoge, phir kya.
+
+Save karo, interview se pehle kaam aayega.
+"JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#codinginterview #techinterview #fresherjobs #interviewtips #placement

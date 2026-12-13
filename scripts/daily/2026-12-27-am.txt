@@ -1,0 +1,20 @@
+# Bunty part 31, 2026-12-27 morning reel (planned 2026-12-13).
+# cast: bunty arjun
+# set: 14-college-canteen
+hook: BUNTY PART 31: REFERRAL DE DO BHAI
+Bunty (casual): Arjun bhai, apni company mein job laga do na. Koi bhi.
+Arjun (senior, annoyed): Koi bhi? Resume bhi nahi bheja. [stamp: IGNORE]
+Riya (calm, firm): Ruko! Phir se. [rewind]
+Riya (polite, clear): Arjun bhaiya, aapki company mein Data Analyst ki job khuli hai. Main fit hoon, resume bhej rahi hoon. Refer kar doge? [card: Kaunsi job + resume + "refer kar doge?"]
+Arjun (smiling): Haan, link bhejo. Aaj kar deta hoon. [ok: REFERRED]
+Bunty (whisper): Bhai... mera samosa ka bill bhi refer kar doge?
+
+--- description
+Senior se referral kaise maange? Referral message tips | Fresher jobs | Bunty part 31
+"Koi bhi job laga do" bolne se senior kuch nahi kar paata.
+Job ka naam, apna resume aur ek seedha sawaal bhejo.
+
+Ye video us dost ko bhejo jise iski zaroorat hai.
+"JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#referral #jobsearch #fresherjobs #networking #jobtips

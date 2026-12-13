@@ -244,6 +244,18 @@ jobs:
           if [ -n "$IN_SLOT" ] && [ "$IN_SLOT" != none ] && [ -z "$IN_SCRIPT" ] && [ -f "scripts/daily/$DAY-$IN_SLOT.txt" ]; then
             IN_MODE=fix; IN_SCRIPT="scripts/daily/$DAY-$IN_SLOT.txt"; IN_NAME="$DAY-$IN_SLOT"
             echo "slot $IN_SLOT: $IN_SCRIPT"
+            # the planned scripts (2026-12-13) name their cast and set in comment lines: '# cast: bunty malhotra' (left,
+            # right; Riya shares the left) and '# set: 05-startup-brick' (public/backgrounds/sets, make_sets.py draws them;
+            # the two reels of a day share one set)
+            read -r c_left c_right _ < <(sed -n 's/^# *cast: *//p' "$IN_SCRIPT" | head -1) || true
+            [ -n "$c_left" ] && [ -z "${IN_LEFT/auto/}" ] && IN_LEFT="$c_left"
+            [ -n "$c_right" ] && [ -z "${IN_RIGHT/auto/}" ] && IN_RIGHT="$c_right"
+            set_name=$(sed -n 's/^# *set: *//p' "$IN_SCRIPT" | head -1 | tr -d '[:space:]')
+            if [ -n "$set_name" ]; then
+              [ -f "public/backgrounds/sets/$set_name.png" ] || { echo "::error::set $set_name not in public/backgrounds/sets"; exit 1; }
+              SLOT_SET="compose.background.image_file=public/backgrounds/sets/$set_name.png"
+            fi
+            echo "cast $IN_LEFT/$IN_RIGHT, set ${set_name:-default}"
           fi
           args=("$IN_MODE" --date "$DAY")
           if [ -n "$IN_SCRIPT" ]; then
@@ -260,6 +272,7 @@ jobs:
           [ -n "$IN_CLIP" ] && [ "$IN_CLIP" != random ] && args+=(--clip "$IN_CLIP")
           [ "$IN_VISUALS" = false ] && args+=(--visuals off)
           [ "$IN_SERIES" = false ] && args+=(--no-series)
+          [ -n "$SLOT_SET" ] && args+=(--set "$SLOT_SET")
           [ -n "$IN_SETTINGS" ] && args+=(--set "$IN_SETTINGS")
           echo "python run.py ${args[*]}"
           python run.py "${args[@]}"

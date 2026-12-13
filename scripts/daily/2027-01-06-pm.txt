@@ -1,0 +1,21 @@
+# Bunty part 52, 2027-01-06 evening reel (planned 2026-12-13).
+# cast: bunty verma
+# set: 23-call-center
+hook: BUNTY PART 52: GUSSE WALA CUSTOMER
+Verma (angry customer, shouting): Teen din se order nahi aaya! Kya kar rahe ho tum log?
+Bunty (angry back): Sir, aap chillao mat! Mera kya kasoor?
+Verma (furious): Manager ko do! [stamp: COMPLAINT]
+Riya (calm, firm): Ruko! Phir se. [rewind]
+Riya (calm, kind): Sir, teen din wait karna pareshaani hai, sorry. Main abhi check karti hoon, aur shaam tak update dungi. [card: Pareshaani samjho + sorry + kya karoge + kab tak]
+Verma (calmer): Theek hai. Shaam tak. [ok: SOLVED]
+Bunty (whisper): Main bhi sorry bolta... agar wo pehle chillate nahi.
+
+--- description
+Gusse wale customer ko kaise sambhale? Customer support tips | Bunty part 52
+Customer se ladne se baat aur bigad jaati hai.
+Pareshaani samjho, sorry bolo, aur batao kya karoge aur kab tak.
+
+Save karo, naukri ke pehle saal mein kaam aayega.
+"JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#customerservice #customersupport #bpojobs #fresherjobs #officecomedy

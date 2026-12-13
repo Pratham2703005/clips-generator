@@ -1,0 +1,20 @@
+# Bunty part 100, 2027-01-30 evening reel (planned 2026-12-13).
+# cast: bunty verma
+# set: 48-office-late-night
+hook: BUNTY PART 100: BUNTY KA 100VAN PART
+Bunty (excited, packing): Nayi job mil gayi! Kal se nahi aaunga. Notice period? Kaun dekhta hai!
+Verma (cold): Offer letter mein ek mahina likha hai. Relieving letter nahi milega. [stamp: NO RELIEVING]
+Riya (calm, firm): Ruko! Phir se. [rewind]
+Riya (clear): Sir, notice period poora karungi. Nayi company se bhi ye date confirm kar li hai. [card: Offer letter padho + notice poora + nayi company ko date batao]
+Verma (pleased): Relieving letter time pe milega. [ok: SMOOTH EXIT]
+Bunty (whisper): Part sau ho gaya... ab mera bhi notice period?
+
+--- description
+Notice period serve kiye bina job chhodna? Pehle ye jaano | Bunty part 100
+Notice period chhodne se relieving letter atak sakta hai, aur nayi company yahi maangti hai.
+Offer letter padho, notice poora karo, aur nayi company ko sahi date batao.
+
+Save karo, naukri ke pehle saal mein kaam aayega.
+"JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#noticeperiod #relievingletter #corporatelife #jobswitch #officetips
