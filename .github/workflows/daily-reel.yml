@@ -1,4 +1,4 @@
-# Daily reel: runs `python run.py ats` every morning on its own cron (06:47 IST, with two fallbacks), keeps the reel as a downloadable artifact, posts it
+# Daily reel: started twice a day by the VM cron (slot am ~06:30 IST, pm ~16:40 IST), keeps the reel as a downloadable artifact, posts it
 # (Instagram reel + story, YouTube Short) and emails a report.
 # Run it by hand from Actions -> Daily reel -> Run workflow: every choice is in that form (no file to upload).
 # Before the first run (see README.md, "GitHub setup"):
@@ -8,16 +8,9 @@ name: Daily reel
 run-name: Daily reel${{ inputs.slot && inputs.slot != 'none' && format(' ({0})', inputs.slot) || '' }}
 
 on:
-  # Its own cron again (user, 2026-12-12): PoolBox's fetch is moving to an always-on loop on the VM, so the nightly chain
-  # (VM cron 00:00 IST -> PoolBox job-feed-refresh.yml -> this workflow with nightly=true) goes away once that fetch stops.
-  # GitHub starts scheduled runs late and sometimes not at all (none for the nights of 30 Nov and 1 Dec), so there are
-  # three slots; every one is a nightly run, and the gate below lets only the first of the day (IST) make the reel.
-  # 06:47 IST comes after the nightly chain's data is in (the refresh has ended ~05:30-06:10 IST, Dec 2026), so while
-  # that chain still runs, its own start of this workflow (~06:00 IST) usually makes the reel and these slots skip.
-  schedule:
-    - cron: "17 1 * * *"    # 06:47 IST
-    - cron: "17 3 * * *"    # 08:47 IST, fallback
-    - cron: "47 5 * * *"    # 11:17 IST, fallback
+  # No GitHub schedule (user, 2026-12-13): the VM's cron starts this workflow (/etc/cron.d/job-shorts ->
+  # /opt/job-shorts/trigger.sh am|pm: 06:30 + 08:30 IST am, 16:40 + 17:15 IST pm, nightly=true so the gate lets one reel
+  # per slot through). GitHub's own schedule started late or not at all (none on 13 Dec 2026).
   workflow_dispatch:
     inputs:
       nightly:
@@ -157,7 +150,10 @@ jobs:
           until=$(date -u -d "$DAY 00:00 +0530 +1 day" +%Y-%m-%dT%H:%M:%SZ)
           [ "$SLOT" = am ] && until=$(date -u -d "$DAY 12:00 +0530" +%Y-%m-%dT%H:%M:%SZ)
           [ "$SLOT" = pm ] && since=$(date -u -d "$DAY 12:00 +0530" +%Y-%m-%dT%H:%M:%SZ)
-          for id in $(gh run list -R "$GITHUB_REPOSITORY" --workflow daily-reel.yml --created "$since..$until" --limit 20 --json databaseId --jq '.[].databaseId'); do
+          # a slot counts only its own runs ("Daily reel (am)"), so a preview or test run by hand never blocks a slot's reel
+          title=""; [ "$SLOT" = am ] || [ "$SLOT" = pm ] && title="Daily reel ($SLOT)"
+          for id in $(gh run list -R "$GITHUB_REPOSITORY" --workflow daily-reel.yml --created "$since..$until" --limit 40 --json databaseId,displayTitle \
+                --jq ".[] | select(\"$title\" == \"\" or .displayTitle == \"$title\") | .databaseId"); do
             [ "$id" = "$RUN_ID" ] && continue
             made=$(gh run view "$id" -R "$GITHUB_REPOSITORY" --json jobs --jq '[.jobs[] | select(.name == "reel" and .conclusion != "skipped")] | length')
             if [ "${made:-0}" -gt 0 ]; then
