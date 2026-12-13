@@ -5,6 +5,7 @@
 #   - repository secrets: GEMINI_API_KEY, GROQ_API_KEY, JOB_FEED_API_KEY
 #   - a release tagged `backgrounds` with the processed clips (clip1.mp4, clip2.mp4, clip3.mp4) attached as assets
 name: Daily reel
+run-name: Daily reel${{ inputs.slot && inputs.slot != 'none' && format(' ({0})', inputs.slot) || '' }}
 
 on:
   # Its own cron again (user, 2026-12-12): PoolBox's fetch is moving to an always-on loop on the VM, so the nightly chain
@@ -20,9 +21,14 @@ on:
   workflow_dispatch:
     inputs:
       nightly:
-        description: "Set by the job feed refresh: make the reel only if no other run made one today (IST)"
+        description: "Set by the VM cron: make the reel only if no other run made one in this slot (or today, without a slot)"
         type: boolean
         default: false
+      slot:
+        description: "Reel slot (2 a day, 2026-12-13): am = 00:00-12:00 IST, pm = 12:00-24:00 IST. With a slot, scripts/daily/<date>-<slot>.txt is used when it exists (fix mode); pm without that file makes no reel"
+        type: choice
+        options: [none, am, pm]
+        default: none
       mode:
         description: "Mode: ats = fully automatic; custom = your script and choices below; fix = the fix format (modes/fix.toml)"
         type: choice
@@ -140,19 +146,29 @@ jobs:
     steps:
       - id: check
         run: |
+          DAY=$(TZ=Asia/Kolkata date +%F)
+          # a pm slot makes a reel only from its own script (scripts/daily/<date>-pm.txt): no second AI reel in a day
+          if [ "$SLOT" = pm ] && ! gh api "repos/$GITHUB_REPOSITORY/contents/scripts/daily/$DAY-pm.txt?ref=$GITHUB_SHA" --silent 2>/dev/null; then
+            echo "no scripts/daily/$DAY-pm.txt: no pm reel today"; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
           if [ "$NIGHTLY" != true ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          since=$(date -u -d "$(TZ=Asia/Kolkata date +%F) 00:00 +0530" +%Y-%m-%dT%H:%M:%SZ)
-          for id in $(gh run list -R "$GITHUB_REPOSITORY" --workflow daily-reel.yml --created ">=$since" --limit 20 --json databaseId --jq '.[].databaseId'); do
+          # the window this run's reel belongs to: the IST day, or with a slot its half (am 00:00-12:00, pm 12:00-24:00)
+          since=$(date -u -d "$DAY 00:00 +0530" +%Y-%m-%dT%H:%M:%SZ)
+          until=$(date -u -d "$DAY 00:00 +0530 +1 day" +%Y-%m-%dT%H:%M:%SZ)
+          [ "$SLOT" = am ] && until=$(date -u -d "$DAY 12:00 +0530" +%Y-%m-%dT%H:%M:%SZ)
+          [ "$SLOT" = pm ] && since=$(date -u -d "$DAY 12:00 +0530" +%Y-%m-%dT%H:%M:%SZ)
+          for id in $(gh run list -R "$GITHUB_REPOSITORY" --workflow daily-reel.yml --created "$since..$until" --limit 20 --json databaseId --jq '.[].databaseId'); do
             [ "$id" = "$RUN_ID" ] && continue
             made=$(gh run view "$id" -R "$GITHUB_REPOSITORY" --json jobs --jq '[.jobs[] | select(.name == "reel" and .conclusion != "skipped")] | length')
             if [ "${made:-0}" -gt 0 ]; then
-              echo "Run $id already made today's reel (since $since): skipping"; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+              echo "Run $id already made this window's reel ($since..$until): skipping"; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
             fi
           done
-          echo "No reel made since $since: this run makes it"; echo "run=true" >> "$GITHUB_OUTPUT"
+          echo "No reel made in $since..$until: this run makes it"; echo "run=true" >> "$GITHUB_OUTPUT"
         env:
           NIGHTLY: ${{ github.event_name == 'schedule' || inputs.nightly }}
           RUN_ID: ${{ github.run_id }}
+          SLOT: ${{ inputs.slot }}
           GH_TOKEN: ${{ github.token }}
 
   reel:
@@ -181,6 +197,7 @@ jobs:
       IN_SETTINGS: ${{ inputs.settings }}
       IN_NAME: ${{ inputs.name }}
       IN_SAVE_HISTORY: ${{ github.event_name == 'schedule' || inputs.save_history }}
+      IN_SLOT: ${{ inputs.slot }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -223,6 +240,11 @@ jobs:
         run: |
           DAY=$(TZ=Asia/Kolkata date +%F)
           echo "DAY=$DAY" >> "$GITHUB_ENV"
+          # a slot's own script (2 reels a day): fix mode, named <date>-<slot> so the two slots' folders never collide
+          if [ -n "$IN_SLOT" ] && [ "$IN_SLOT" != none ] && [ -z "$IN_SCRIPT" ] && [ -f "scripts/daily/$DAY-$IN_SLOT.txt" ]; then
+            IN_MODE=fix; IN_SCRIPT="scripts/daily/$DAY-$IN_SLOT.txt"; IN_NAME="$DAY-$IN_SLOT"
+            echo "slot $IN_SLOT: $IN_SCRIPT"
+          fi
           args=("$IN_MODE" --date "$DAY")
           if [ -n "$IN_SCRIPT" ]; then
             name="${IN_NAME:-custom-$DAY}"
@@ -416,7 +438,8 @@ jobs:
       # 5 fresh jobs a day on the channel, whatever the reel is about (2026-11-18); the reel's own jobs go first
       - name: Post daily jobs to Telegram
         id: telegram_jobs
-        if: always() && (github.event_name == 'schedule' || inputs.telegram)
+        # once a day: the pm slot posts only its reel
+        if: always() && inputs.slot != 'pm' && (github.event_name == 'schedule' || inputs.telegram)
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
