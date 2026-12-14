@@ -133,6 +133,8 @@ stamp_hold = 1.0
 # The fix format's script cues (2026-12-12): how long a "[stamp: ...]" / "[ok: ...]" stamp stays, the green of an ok
 # stamp, the text over the "[rewind]", and the size of the "[card: ...]" box (the line to copy, top of the frame).
 cue_stamp_hold = 1.6
+# A cue stamp is gone before the next speaker slides in, and lands earlier in its line so it still shows this long.
+cue_stamp_min = 1.0
 ok_color = "#2E9E44"
 rewind_text = "<< PHIR SE"
 copy_size = 66

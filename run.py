@@ -76,7 +76,8 @@ def check_voice(folder: Path, label: str) -> dict | None:
 def repair_takes(folder: Path, made: list[str], env: dict) -> bool:
     """Rebuild every take that failed the voice check from the takes that passed, with no new TTS call (user,
     2026-11-27: free Gemini quota). The run makes up to three takes of nearly the same script (reel, trial, youtube),
-    so a bad take's lines usually exist, spoken right, in another one. A rebuilt take gets new captions, is checked
+    so a bad take's lines usually exist, spoken right, in another one. A take whose only fault is words not in the
+    script first has those cut out of its own voice (voice_check.cut_unscripted). A rebuilt take gets new captions, is checked
     again and re-rendered on the same background stretch. Returns False when the reel itself is still bad (the caller
     then holds it back); a variant that stays bad has its reel.mp4 renamed to reel.bad.mp4 so nothing posts it
     (YouTube then uploads the reel itself; no trial reel that day)."""
@@ -97,6 +98,23 @@ def repair_takes(folder: Path, made: list[str], env: dict) -> bool:
         print(f"\n==== voice repair: {name} (from {', '.join(g['name'] for g in good) or 'no good take'})", flush=True)
         fixed = False
         try:
+            # 2026-12-14: only extra words (Gemini ad-libbed past the script) and every line fine: take them out of
+            # this take's own voice, so it keeps its delivery and needs no other take
+            if checks[name].get("cuttable"):
+                (f / "voice.wav").replace(f / "voice.uncut.wav")
+                removed = vc.cut_unscripted(f / "voice.uncut.wav", checks[name]["unscripted"], f / "voice.wav")
+                print(f"{name}: cut out words not in the script at " + ", ".join(f"{a:.1f}-{b:.1f} s" for a, b in removed), flush=True)
+                tl = json.loads((f / "timeline.json").read_text(encoding="utf-8"))
+                (f / "timeline.uncut.json").write_text(json.dumps(tl, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                (f / "timeline.json").write_text(json.dumps(vc.shift_timeline(tl, removed), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                run("captions", ["--script", str(f / "script.json"), "--from-timeline"], env)
+                res = check_voice(f, name)
+                if res is not None:
+                    res["cut_unscripted"] = removed
+                    (f / "voice-check.json").write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                if res is None or res["ok"]:
+                    run("compose", ["--folder", str(f), "--background", background], env)
+                    continue
             script = json.loads((f / "script.json").read_text(encoding="utf-8"))
             (f / "voice.wav").replace(f / "voice.bad.wav")
             pieces = vc.splice_take(script, good, f / "voice.wav") if good else None

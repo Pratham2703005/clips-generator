@@ -140,6 +140,45 @@ def align(script_words: list[str], heard: list[dict], total: float) -> tuple[lis
     return times, (matched / len(times) if times else 0.0)
 
 
+def unscripted(script_words: list[str], heard: list[dict], total: float, min_words: int = 3,
+               min_seconds: float = 1.5) -> list[dict]:
+    """Runs of speech Whisper heard that the script doesn't have: at least `min_words` heard words more than the script
+    words in the same place, over at least `min_seconds`. 2026-12-14: Gemini ad-libbed ~19 s of a scene after "Bas
+    aise hi. Likh liya." and ~3 s inside another line; the captions gave the extra time to a script word and nothing
+    noticed. "cut" (only where no script word sits in the run) is the stretch between the spoken neighbours, which
+    voice_check.cut_unscripted can take out of the voice."""
+    a, b = [norm(w) for w in script_words], [norm(h["word"]) for h in heard]
+    out = []
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        extra = (j2 - j1) - (i2 - i1)
+        if tag not in ("insert", "replace") or extra < min_words:
+            continue
+        if tag == "replace":
+            # the script words of the run said at its edge, only split another way (2026-12-14: Whisper wrote "Ma'am,"
+            # as "Ma 'am,"): the rest is a plain insert, so it can be cut
+            said = "".join(a[i1:i2])
+            for k in range(1, j2 - j1):
+                if "".join(b[j2 - k:j2]) == said:  # extras, then the script words
+                    i2, j2 = i1, j2 - k
+                    break
+                if "".join(b[j1:j1 + k]) == said:  # the script words, then extras
+                    i1, j1 = i2, j1 + k
+                    break
+            extra = (j2 - j1) - (i2 - i1)
+            if extra < min_words:
+                continue
+        start, end = float(heard[j1]["start"]), float(heard[j2 - 1]["end"])
+        if end - start < min_seconds:
+            continue
+        run = {"from": round(start, 3), "to": round(end, 3), "extra_words": extra, "before_word": i1,
+               "heard": " ".join(h["word"] for h in heard[j1:j2])}
+        if i1 == i2:
+            run["cut"] = [round(float(heard[j1 - 1]["end"]) if j1 > 0 else 0.0, 3),
+                          round(float(heard[j2]["start"]) if j2 < len(heard) else total, 3)]
+        out.append(run)
+    return out
+
+
 def build_timeline(script: dict, heard: list[dict], total: float) -> tuple[dict, float]:
     flat = [(li, w) for li, ln in enumerate(script["lines"]) for w in ln["text"].split()]
     times, rate = align([w for _, w in flat], heard, total)
@@ -151,7 +190,8 @@ def build_timeline(script: dict, heard: list[dict], total: float) -> tuple[dict,
             "index": li, "speaker": ln["speaker"], "name": ln.get("name", ln["speaker"]), "expression": ln.get("expression", "normal"),
             "text": ln["text"], "start": words[0]["start"], "end": words[-1]["end"], "words": words,
         })
-    return {"seconds": round(total, 3), "match": round(rate, 3), "lines": lines}, rate
+    return {"seconds": round(total, 3), "match": round(rate, 3), "lines": lines,
+            "unscripted": unscripted([w for _, w in flat], heard, total)}, rate
 
 
 # ---- captions ----
@@ -272,6 +312,8 @@ def main() -> None:
     src = p.add_mutually_exclusive_group()
     src.add_argument("--audio", type=Path, help="audio to time against (default: paths.default_audio next to the script)")
     src.add_argument("--video", type=Path, help="video to time against and burn the captions into")
+    p.add_argument("--from-timeline", action="store_true",
+                   help="no Whisper: rebuild captions.ass from the folder's timeline.json (after voice_check cut the voice)")
     args = p.parse_args()
 
     cfg = load_config(args.config)
@@ -292,6 +334,11 @@ def main() -> None:
         sys.exit(f"script not found: {script_path}")
     script = json.loads(script_path.read_text(encoding="utf-8"))
     folder = script_path.parent
+    if args.from_timeline:
+        timeline = json.loads((folder / "timeline.json").read_text(encoding="utf-8"))
+        (folder / "captions.ass").write_text(make_ass(timeline, cfg), encoding="utf-8")
+        log(f"wrote captions.ass from timeline.json in {folder} (no Whisper pass)")
+        return
     media = (args.video or args.audio or folder / cfg["paths"]["default_audio"]).resolve()
     if not media.exists():
         sys.exit(f"not found: {media} (run voice-generator first, or pass --audio/--video)")

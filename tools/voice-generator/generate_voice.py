@@ -341,6 +341,16 @@ def generate(script: dict, cast: dict, cfg: dict, key: str, models: list[str], l
                 log(f"{label}: {seconds:.1f} s for {words} words ({wps:.1f}/s) looks cut off or garbled, retrying")
                 outcome = "audio cut off or garbled"
                 continue
+            # 2026-12-14: Gemini ad-libbed past the line. "Bas aise hi. Likh liya." (5 words, under short_words, so no
+            # lower limit) came back with ~19 s of an invented scene after it, and a 7-word line with ~3 s of extra
+            # Hindi; both were posted. Speech (pauses cut as finish_audio cuts them) longer than the words can take
+            # means words that aren't in the script. The slowest good line in 15 takes was words/1.5 + 0.2 s.
+            speech = speech_seconds(pcm, cfg["voice"])
+            most = words / t["min_words_per_second"] + t.get("extra_speech_slack", 1.5)
+            if speech > most:
+                log(f"{label}: {speech:.1f} s of speech for {words} words (at most {most:.1f}): words not in the script, retrying")
+                outcome = "spoke words not in the script"
+                continue
             log(f"{label}: ok, {seconds:.1f} s of audio in {time.time() - started:.0f} s")
             trail.append({"model": model, "outcome": f"used (attempt {attempt})"})
             return pcm, model
@@ -356,6 +366,27 @@ def write_wav(path: Path, pcm: bytes, rate: int = 24000) -> None:
         w.setsampwidth(2)
         w.setframerate(rate)
         w.writeframes(pcm)
+
+
+def speech_seconds(pcm: bytes, v: dict, rate: int = 24000) -> float:
+    """Seconds of 16-bit mono PCM once pauses longer than max_gap are cut to max_gap, as finish_audio cuts them
+    (quiet = 20 ms windows below gap_threshold_db)."""
+    import numpy as np  # only here: the rest of the tool runs without it
+    x = np.frombuffer(pcm[: len(pcm) // 2 * 2], dtype=np.int16).astype(np.float32) / 32768.0
+    win = int(rate * 0.02)
+    if len(x) < win:
+        return len(x) / rate
+    fr = x[: len(x) // win * win].reshape(-1, win)
+    quiet = 20 * np.log10(np.sqrt((fr ** 2).mean(axis=1)) + 1e-9) < v.get("gap_threshold_db", -35)
+    gap = v.get("max_gap") or 0.0
+    total, run = 0.0, 0
+    for q in list(quiet) + [False]:
+        if q:
+            run += 1
+            continue
+        total += min(run * 0.02, gap) if gap else run * 0.02
+        run = 0
+    return total + (~quiet).sum() * 0.02
 
 
 def wav_seconds(path: Path) -> float:

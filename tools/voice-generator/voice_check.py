@@ -134,6 +134,13 @@ def check_take(script: dict, timeline: dict, pitches: list[tuple[float | None, i
     reasons = []
     if match < s["min_match"]:
         reasons.append(f"captions matched only {match:.0%} of the words (need {s['min_match']:.0%})")
+    # 2026-12-14: both reels that day had Gemini speaking words not in the script (~19 s of an invented scene in the
+    # evening one); the captions matched 96% of the script, so nothing failed. timeline.json's "unscripted" runs come
+    # from caption-maker (whisper heard them, the script has no words there).
+    extra = timeline.get("unscripted") or []
+    if extra:
+        reasons.append("words not in the script: " + "; ".join(
+            f"{r['from']:.1f}-{r['to']:.1f} s ({r['extra_words']} words: {r['heard'][:60]})" for r in extra))
     speakers = sorted({ln["speaker"] for ln in script["lines"]})
     known = [spk for spk in speakers if spk in cast]
     gaps = [abs(semitones(cast[a], cast[b])) for i, a in enumerate(known) for b in known[i + 1:]]
@@ -193,7 +200,9 @@ def check_take(script: dict, timeline: dict, pitches: list[tuple[float | None, i
     else:
         reasons_note = ""
     return {"ok": not reasons, "match": round(match, 3), "wrong_share": round(share, 3), "voice_tested": testable,
-            "note": reasons_note, "reasons": reasons, "lines": rows}
+            "note": reasons_note, "reasons": reasons, "lines": rows, "unscripted": extra,
+            # only the extra words are wrong: cut_unscripted can fix the take from its own audio
+            "cuttable": bool(extra) and all("cut" in r for r in extra) and match >= s["min_match"] and share <= s["max_wrong_share"]}
 
 
 def check_folder(folder: Path, settings: dict | None = None, pitches_hz: dict[str, float] | None = None) -> dict:
@@ -212,6 +221,81 @@ def summary(res: dict) -> str:
     if res["ok"]:
         return f"voice check ok (captions {res['match']:.0%}" + (", voices right)" if res.get("voice_tested") else ", voice test skipped)")
     return "voice check FAILED: " + "; ".join(res["reasons"])
+
+
+# ---------- the cut ----------
+
+def quietest(x: np.ndarray, sr: int, t: float, reach: float, lo: float, hi: float) -> float:
+    """The time of the quietest 20 ms window within `reach` s of t (kept inside lo..hi): a cut edge set from Whisper's
+    word times (off by ~0.1 s) moves into the pause, so it doesn't clip a word."""
+    win = int(sr * 0.02)
+    a, b = max(lo, t - reach), min(hi, t + reach)
+    best, best_t = None, t
+    k = a
+    while k + 0.02 <= b:
+        seg = x[int(k * sr):int(k * sr) + win].astype(np.float32)
+        if len(seg):
+            e = float((seg ** 2).mean())
+            if best is None or e < best:
+                best, best_t = e, k + 0.01
+        k += 0.01
+    return best_t
+
+
+def cut_unscripted(wav: Path, runs: list[dict], out: Path, keep: float = 0.12, reach: float = 0.15) -> list[list[float]]:
+    """Write out the voice with each run's "cut" stretch (between the spoken neighbours of words not in the script)
+    taken out, leaving `keep` s of it as the pause; returns the stretches removed. No TTS call."""
+    with wave.open(str(wav), "rb") as w:
+        sr, ch, width = w.getframerate(), w.getnchannels(), w.getsampwidth()
+        x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).reshape(-1, ch)
+    mono = x.mean(axis=1)
+    spans = sorted((float(r["cut"][0]), float(r["cut"][1])) for r in runs if "cut" in r)
+    chunks, at, removed = [], 0, []
+    for a, b in spans:
+        a, b = a + keep / 2, b - keep / 2
+        if b <= a:
+            continue
+        a, b = quietest(mono, sr, a, reach, a - reach, b), quietest(mono, sr, b, reach, a, b + reach)
+        if b <= a:
+            continue
+        ia, ib = max(int(a * sr), at), int(b * sr)
+        if ib <= ia:
+            continue
+        chunks.append(x[at:ia])
+        at = ib
+        removed.append([round(a, 3), round(b, 3)])
+    chunks.append(x[at:])
+    with wave.open(str(out), "wb") as w:
+        w.setnchannels(ch); w.setsampwidth(width); w.setframerate(sr)
+        w.writeframes(np.concatenate(chunks).astype(np.int16).tobytes())
+    return removed
+
+
+def shift_timeline(timeline: dict, removed: list[list[float]]) -> dict:
+    """The timeline for the cut voice: times after a removed stretch move back by its length (a time inside one goes
+    to where it was). No new Whisper pass: on 14 Dec the cut voices re-timed at 57% and 9% (Whisper wrote the
+    Hinglish in English) though the uncut ones had matched 94-96%."""
+    spans = sorted((float(a), float(b)) for a, b in removed)
+
+    def move(t: float) -> float:
+        t, back = float(t), 0.0
+        for a, b in spans:
+            if t >= b:
+                back += b - a
+            elif t > a:
+                return round(a - back, 3)
+        return round(t - back, 3)
+
+    lines = []
+    for ln in timeline.get("lines", []):
+        words = [{**w, "start": move(w["start"]), "end": move(w["end"])} for w in ln.get("words", [])]
+        lines.append({**ln, "start": move(ln["start"]), "end": move(ln["end"]), **({"words": words} if words else {})})
+    cut = sum(b - a for a, b in spans)
+    left = [r for r in timeline.get("unscripted") or [] if "cut" not in r]
+    out = {**timeline, "lines": lines, "unscripted": left, "cut": [[a, b] for a, b in spans]}
+    if "seconds" in timeline:
+        out["seconds"] = round(float(timeline["seconds"]) - cut, 3)
+    return out
 
 
 # ---------- the splice ----------

@@ -341,6 +341,20 @@ def free_spans(a: float, b: float, busy: list[tuple[float, float]]) -> list[tupl
     return out
 
 
+def stamp_span(tl: dict, lines: list[dict], last: float, hold: float, least: float, lead: float) -> tuple[float, float]:
+    """When a line's "[stamp]"/"[ok]" shows: from its last word for `hold` s, but gone when the next speaker slides in
+    (their turn starts `lead` s before their line), and moved earlier in the line so it still shows `least` s.
+    2026-12-14: "Proof ke saath. Achha laga." ended 0.3 s before Bunty spoke, so SELECTED sat on Bunty for 1.4 s and
+    read as Bunty being selected; REJECTED likewise ran into Riya's entry."""
+    after = [x for x in lines if x["start"] >= tl["end"] and x.get("index", -1) != tl.get("index")]
+    nxt = next((x for x in after if x["speaker"] != tl["speaker"]), None)
+    if nxt is None:
+        return last, last + hold
+    switch = nxt["start"] - lead
+    at = max(float(tl["start"]), min(last, switch - least))
+    return at, max(at + 0.3, min(at + hold, switch))
+
+
 def make_overlay(script: dict, timeline: dict, cfg: dict, busy: list[tuple[float, float]] = ()) -> tuple[str, list[tuple[str, float]]]:
     """The ASS file for the on-screen layer, and the (sfx name, time) cues that go with it. busy: when a screenshot
     panel is up (the step list steps aside for it)."""
@@ -425,13 +439,15 @@ def make_overlay(script: dict, timeline: dict, cfg: dict, busy: list[tuple[float
         if not tl:
             continue
         last = tl["words"][-1]["start"] if tl.get("words") else tl["start"]
+        at, until = stamp_span(tl, lines, last, o.get("cue_stamp_hold", 1.6), o.get("cue_stamp_min", 1.0),
+                               cfg.get("characters", {}).get("lead", 0.12))
         for key, color, sound in (("stamp", None, "wrong"), ("ok", green, "ding")):
             if sl.get(key):
                 tint = f"\\c{ass_color(color)}\\3c&HFFFFFF&" if color else ""
                 text = (f"{{\\pos({cx},{o['stamp_y']})\\frz{o['stamp_angle'] * (-1 if color else 1)}{tint}\\fscx220\\fscy220"
                         f"\\t(0,140,\\fscx100\\fscy100)\\fad(0,200)}}{ass_text(sl[key].upper())}")
-                events.append(f"Dialogue: 3,{ass_time(last)},{ass_time(last + o.get('cue_stamp_hold', 1.6))},stamp,,0,0,0,,{text}")
-                cues += [("stamp", last), (sound, last + 0.05)]
+                events.append(f"Dialogue: 3,{ass_time(at)},{ass_time(until)},stamp,,0,0,0,,{text}")
+                cues += [("stamp", at), (sound, at + 0.05)]
         if sl.get("rewind"):
             t = tl["end"] + 0.05
             text = (f"{{\\pos({cx},{o['stamp_y']})\\c&HFFFFFF&\\3c&H000000&\\fs{int(o['stamp_size'] * 0.8)}"
