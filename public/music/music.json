@@ -1,0 +1,83 @@
+{
+  "beautiful-dream.m4a": {
+    "seconds": 80.0,
+    "from_seconds": 5.3,
+    "lufs": -15.9,
+    "title": "Beautiful Dream",
+    "artist": "Diego Nava",
+    "source": "https://assets.mixkit.co/music/493/493.mp3",
+    "license": "Mixkit Stock Music Free License (https://mixkit.co/license/#musicFree)"
+  },
+  "chill-bro.m4a": {
+    "seconds": 80.0,
+    "from_seconds": 11.4,
+    "lufs": -16.0,
+    "title": "Chill Bro",
+    "artist": "Diego Nava",
+    "source": "https://assets.mixkit.co/music/494/494.mp3",
+    "license": "Mixkit Stock Music Free License (https://mixkit.co/license/#musicFree)"
+  },
+  "jazz-1.m4a": {
+    "seconds": 80.0,
+    "from_seconds": 7.1,
+    "lufs": -16.6,
+    "title": "Jazz 1",
+    "artist": "Francisco Alvear",
+    "source": "https://assets.mixkit.co/music/639/639.mp3",
+    "license": "Mixkit Stock Music Free License (https://mixkit.co/license/#musicFree)"
+  },
+  "lo-fi-03.m4a": {
+    "seconds": 80.0,
+    "from_seconds": 9.7,
+    "lufs": -16.1,
+    "title": "Lo-Fi 03",
+    "artist": "Lily J",
+    "source": "https://assets.mixkit.co/music/765/765.mp3",
+    "license": "Mixkit Stock Music Free License (https://mixkit.co/license/#musicFree)"
+  },
+  "lost-in-a-dream.m4a": {
+    "seconds": 80.0,
+    "from_seconds": 16.3,
+    "lufs": -15.8,
+    "title": "Lost in a Dream",
+    "artist": "Michael Ramir C.",
+    "source": "https://assets.mixkit.co/music/1033/1033.mp3",
+    "license": "Mixkit Stock Music Free License (https://mixkit.co/license/#musicFree)"
+  },
+  "nostalgic-night.m4a": {
+    "seconds": 80.0,
+    "from_seconds": 3.1,
+    "lufs": -16.1,
+    "title": "Nostalgic Night",
+    "artist": "Michael Ramir C.",
+    "source": "https://assets.mixkit.co/music/1112/1112.mp3",
+    "license": "Mixkit Stock Music Free License (https://mixkit.co/license/#musicFree)"
+  },
+  "romantic-vacation.m4a": {
+    "seconds": 80.0,
+    "from_seconds": 1.3,
+    "lufs": -16.0,
+    "title": "Romantic Vacation",
+    "artist": "Ahjay Stelino",
+    "source": "https://assets.mixkit.co/music/89/89.mp3",
+    "license": "Mixkit Stock Music Free License (https://mixkit.co/license/#musicFree)"
+  },
+  "soul-jazz.m4a": {
+    "seconds": 80.0,
+    "from_seconds": 12.5,
+    "lufs": -16.0,
+    "title": "Soul Jazz",
+    "artist": "Francisco Alvear",
+    "source": "https://assets.mixkit.co/music/652/652.mp3",
+    "license": "Mixkit Stock Music Free License (https://mixkit.co/license/#musicFree)"
+  },
+  "you-got-jazz.m4a": {
+    "seconds": 80.0,
+    "from_seconds": 0.6,
+    "lufs": -16.0,
+    "title": "You Got Jazz",
+    "artist": "Diego Nava",
+    "source": "https://assets.mixkit.co/music/528/528.mp3",
+    "license": "Mixkit Stock Music Free License (https://mixkit.co/license/#musicFree)"
+  }
+}

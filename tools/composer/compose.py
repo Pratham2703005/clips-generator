@@ -524,6 +524,18 @@ def script_cues(script: dict | None, turns: list[dict], at: dict) -> dict[int, t
     return out
 
 
+def bed_start(track: Path, total: float) -> float:
+    """Where in the music bed this reel starts: a different point per reel (from its length, like the track pick), so
+    the 9 beds don't sound the same every time, and never so late that the bed runs out before the reel ends (the
+    track's length from music.json, written by add_music.py; a track not listed starts at 0 and loops)."""
+    try:
+        seconds = float(json.loads((track.parent / "music.json").read_text(encoding="utf-8"))[track.name]["seconds"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return 0.0
+    room = seconds - total - 0.5
+    return 0.0 if room <= 1 else (int(total * 7919) % int(room * 10)) / 10
+
+
 def sound_inputs(cfg: dict, base: Path, turns: list[dict], cues: list[tuple[str, float]], total: float, log,
                  script: dict | None = None) -> list[tuple[Path, float, float]]:
     """(file, start time, gain dB) for every sound effect and the music bed whose file exists. Missing files are skipped."""
@@ -665,12 +677,27 @@ def render(ffmpeg: str, folder: Path, clip: Path, offset: float, total: float, o
     fontsdir = (":fontsdir=" + Path(os.path.relpath(fonts_dir, folder)).as_posix()) if fonts_dir else ""
     subs = f"subtitles=captions.ass{fontsdir}" + (f",subtitles={overlay_ass}{fontsdir}" if overlay_ass else "")
     chain.append(f"[{last}]{subs},format=yuv420p[vout]")
-    chain.append(f"[1:a]apad,atrim=0:{total:.3f},aresample=48000[voice]")
+    a = cfg.get("audio", {})
+    duck = a.get("music_duck", True) and any(t < 0 for _, t, _ in sounds)
+    chain.append(f"[1:a]apad,atrim=0:{total:.3f},aresample=48000" + (",asplit=2[voice][vkey]" if duck else "[voice]"))
     mix = ["[voice]"]
     for j, (f, t, gain) in enumerate(sounds):
         k = 2 + len(overlays) + len(panels) + j
-        delay = "" if t < 0 else f"adelay={int(t * 1000)}:all=1,"
-        chain.append(f"[{k}:a]{delay}volume={gain}dB,aresample=48000,apad,atrim=0:{total:.3f}[s{j}]")
+        if t < 0:  # the music bed: its own start point, faded in and out, dipping under the voice
+            start = bed_start(f, total)
+            fade_out = min(a.get("music_fade_out", 1.2), total / 4)
+            bed = (f"[{k}:a]atrim=start={start:.2f},asetpts=PTS-STARTPTS,volume={gain}dB,aresample=48000,apad,"
+                   f"atrim=0:{total:.3f},afade=t=in:d={a.get('music_fade_in', 0.4)},"
+                   f"afade=t=out:st={total - fade_out:.3f}:d={fade_out:.3f}")
+            if duck:
+                chain.append(f"{bed}[bed{j}]")
+                chain.append(f"[bed{j}][vkey]sidechaincompress=threshold={a.get('music_duck_threshold', 0.05)}:"
+                             f"ratio={a.get('music_duck_ratio', 2.5)}:attack=20:release={a.get('music_duck_release_ms', 400)}[s{j}]")
+                duck = False  # the voice key feeds one bed only
+            else:
+                chain.append(f"{bed}[s{j}]")
+        else:
+            chain.append(f"[{k}:a]adelay={int(t * 1000)}:all=1,volume={gain}dB,aresample=48000,apad,atrim=0:{total:.3f}[s{j}]")
         mix.append(f"[s{j}]")
     if sounds:
         chain.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0:duration=first[aout]")

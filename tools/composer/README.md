@@ -41,7 +41,9 @@ An 18 s reel renders in about 20 s.
   - A panel on line 1 is up from frame 0, with no fade-in.
 - **Sound:**
   - Optional SFX: a whoosh on every character change, a pop on job cards, a thud on stamps.
-  - Optional music bed at -24 dB, looped from any file in `public/music/`.
+  - Music bed: one smooth-jazz track from `public/music/` per reel (Mixkit, free licence; `add_music.py` adds more,
+    `music.json` lists where each came from), a different start point each reel, faded, dipping under the voice.
+    The old synth beds are kept in `public/music/synth/` and not played.
   - Put royalty-free files in `public/sfx/` (`whoosh.mp3`, `pop.mp3`, `stamp.mp3`, `shock.mp3`). A missing file is skipped with a note.
 - **Fonts:** the on-screen layer uses Archivo Black from `public/fonts` (`overlay.fonts_dir`), so it looks the same on any machine.
 - **Layout:**

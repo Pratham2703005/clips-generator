@@ -1,6 +1,7 @@
 """Makes the reels' music beds from maths: no samples, so no licence, no credit and no Content ID claim.
 
-  python tools/composer/make_music.py     -> public/music/{sneaky,lofi,lofi2}.wav, public/sfx/open_*.wav
+  python tools/composer/make_music.py     -> public/music/synth/{sneaky,lofi,lofi2}.wav, public/sfx/open_*.wav
+                                           (2026-12-15: out of rotation, the beds are Mixkit jazz now: add_music.py)
 
 The composer loops one of them far under the voice ([audio] music_dir / music_gain_db). 2026-12-06: the user found the
 5 and 6 Dec reels "plain"; public/music was empty, so no reel ever had music.
@@ -177,7 +178,7 @@ def save(path: Path, x: np.ndarray, rms_db: float = -16) -> None:
 
 
 if __name__ == "__main__":
-    music = ROOT / "public" / "music"
+    music = ROOT / "public" / "music" / "synth"  # kept, not played: the composer only reads public/music itself
     for name, make in (("sneaky", sneaky), ("lofi", lofi), ("lofi2", lambda: lofi(LOFI_B, 84))):
         save(music / f"{name}.wav", make())
         print(f"wrote {music / name}.wav")
