@@ -181,3 +181,29 @@ def test_stamp_leaves_before_the_next_speaker():
 
 def test_stamp_on_the_last_line_keeps_its_hold():
     assert cp.stamp_span(LINES[3], LINES, 24.5, 1.6, 1.0, 0.12) == (24.5, 24.5 + 1.6)
+
+
+# ---------- captions: the line-by-line Whisper pass (2026-12-15: whole-take passes 7% / 11%, held back) ----------
+
+def test_pause_chunks_cut_at_pauses():
+    sr = 16000
+    tone = lambda s: 0.3 * np.sin(2 * np.pi * 200 * np.arange(int(s * sr)) / sr)
+    audio = np.concatenate([tone(2.0), np.zeros(int(0.3 * sr)), tone(0.5), np.zeros(int(0.3 * sr)), tone(2.0),
+                            np.zeros(int(0.05 * sr)), tone(2.0)]).astype(np.float32)
+    cuts = cm.pause_chunks(audio, sr)
+    # a cut in the first pause; none after the 0.5 s piece (too short) and none at the 0.05 s gap
+    assert len(cuts) == 3 and 2.0 < cuts[1] < 2.3 and cuts[-1] == len(audio) / sr
+
+
+def test_heard_in_chunks_moves_times_back(monkeypatch):
+    sr = 16000
+    monkeypatch.setattr(cm, "pause_chunks", lambda audio, sr=16000: [0.0, 2.0, 5.0])
+    calls = []
+
+    def fake(model, audio, prompt, language="en"):
+        calls.append(len(audio) / sr)
+        return [{"word": "w", "start": 0.5, "end": 0.9}]
+    monkeypatch.setattr(cm, "heard_words", fake)
+    got = cm.heard_in_chunks(None, np.zeros(5 * sr, dtype=np.float32), "hint")
+    assert calls == [2.0, 3.0]
+    assert [(w["start"], w["end"]) for w in got] == [(0.5, 0.9), (2.5, 2.9)]

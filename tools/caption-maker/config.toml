@@ -27,6 +27,9 @@ try_script_prompt = true
 style_prompt = "Haan yaar, main bhi soch raha tha. Toh jawab kya hai? Achha, theek hai, bolo."
 # Skip the hint pass when the plain pass already matches this much of the script.
 good_match = 0.85
+# When the plain and hint passes both fall short: the hint again, piece by piece between pauses (2026-12-15: the
+# evening take timed at 7% and 11% whole, 93% line by line; held back otherwise).
+try_chunks = true
 # Below this share of script words matched to what Whisper heard, the timing is suspect: warn.
 min_match = 0.7
 

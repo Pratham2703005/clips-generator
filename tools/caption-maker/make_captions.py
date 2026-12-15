@@ -96,6 +96,32 @@ def heard_words(model, audio, prompt: str | None, language: str = "en") -> list[
     return [{"word": w.word.strip(), "start": w.start, "end": w.end} for s in segments for w in (s.words or [])]
 
 
+def pause_chunks(audio, sr: int = 16000, quiet_db: float = -40.0, pause: float = 0.16, shortest: float = 1.5) -> list[float]:
+    """Cut points (s) at pauses of at least `pause` s, so no piece is shorter than `shortest`: roughly one line each."""
+    import numpy as np
+    win = int(0.02 * sr)
+    fr = np.asarray(audio[: len(audio) // win * win], dtype=np.float32).reshape(-1, win)
+    quiet = 20 * np.log10(np.sqrt((fr ** 2).mean(axis=1)) + 1e-9) < quiet_db
+    cuts, run, need = [0.0], 0, int(round(pause / 0.02))
+    for i, q in enumerate(quiet):
+        run = run + 1 if q else 0
+        if run == need and i * 0.02 - cuts[-1] > shortest:
+            cuts.append(round(i * 0.02, 2))
+    return cuts + [len(audio) / sr]
+
+
+def heard_in_chunks(model, audio, prompt: str | None, language: str = "en", sr: int = 16000) -> list[dict]:
+    """heard_words line by line: each piece between pauses transcribed on its own, times moved back into the reel.
+    2026-12-15: the whole-take passes wrote the 15 Dec evening Hinglish as English (7%) or skipped all but the last
+    line with the script hint (11%), and the reel was held back. Piece by piece with the hint: 93% (6 takes: 79-97%;
+    whole-take passes ranged 11-96% on the same takes)."""
+    cuts, out = pause_chunks(audio, sr), []
+    for a, b in zip(cuts, cuts[1:]):
+        out += [{**w, "start": w["start"] + a, "end": w["end"] + a}
+                for w in heard_words(model, audio[int(a * sr):int(b * sr)], prompt, language)]
+    return out
+
+
 def norm(word: str) -> str:
     return re.sub(r"[^a-z0-9]", "", word.lower())
 
@@ -355,15 +381,18 @@ def main() -> None:
     # 2026-12-07: the hint alone let Whisper translate the Hinglish into English (35% matched, the reel was held back);
     # a short Hinglish line in front of it (style_prompt) keeps it writing what was said: 99-100% on 5, 6 and 7 Dec.
     hint = " ".join(x for x in [w.get("style_prompt", ""), " ".join(ln["text"] for ln in script["lines"])] if x)
-    prompts = [None] + ([hint] if w["try_script_prompt"] else [])
+    # Last, when both fall short: the same hint, piece by piece between pauses (heard_in_chunks, 2026-12-15).
+    passes = [(None, False)] + ([(hint, False)] if w["try_script_prompt"] else []) + \
+        ([(hint, True)] if w["try_script_prompt"] and w.get("try_chunks", True) else [])
     best = None
-    for prompt in prompts:
-        if prompt and best[1] >= w["good_match"]:  # the plain pass is good enough; the hint pass once took 139 s
+    for prompt, chunked in passes:
+        if prompt and best[1] >= w["good_match"]:  # an earlier pass is good enough; the hint pass once took 139 s
             break
         t = time.time()
-        heard = heard_words(model, audio, prompt, w.get("language", "en"))
+        heard = (heard_in_chunks if chunked else heard_words)(model, audio, prompt, w.get("language", "en"))
         timeline, rate = build_timeline(script, heard, total)
-        log(f"whisper{' (script hint)' if prompt else ''}: heard {len(heard)} words in {time.time() - t:.1f} s, {rate:.0%} of the script matched")
+        label = " (script hint, line by line)" if chunked else " (script hint)" if prompt else ""
+        log(f"whisper{label}: heard {len(heard)} words in {time.time() - t:.1f} s, {rate:.0%} of the script matched")
         if best is None or rate > best[1]:
             best = (timeline, rate)
     timeline, rate = best
