@@ -33,6 +33,10 @@ short_words = 6
 # Speech (pauses cut to voice.max_gap) may run at most words / min_words_per_second plus this many seconds. Longer
 # means Gemini said words that aren't in the script (2026-12-14: ~19 s of an invented scene after a 5-word line).
 extra_speech_slack = 1.5
+# run.py's voice repair: lines the voice check finds in another character's voice are re-made on their own (one
+# single-voice request per run of lines by one speaker) and spliced in. More runs than this means the whole take is
+# wrong, and nothing is re-voiced (user, 2026-12-17: a few calls on a swap, not every line on its own every day).
+revoice_max_requests = 3
 
 [voice]
 # Speed-up after generation, pitch kept (ffmpeg atempo). The user liked the casting samples at 1.25x (2026-10-29).

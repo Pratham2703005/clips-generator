@@ -1,4 +1,5 @@
-"""Check a finished voice take, and rebuild a bad one from the day's other takes. No TTS calls.
+"""Check a finished voice take, and rebuild a bad one from the day's other takes. No TTS calls (replace_lines splices
+in lines that generate_voice.py --revoice made).
 
 Why (2026-11-27): Gemini's two-speaker TTS returned the 27 Nov reel with Arjun's first six lines in Riya's voice
 (186-281 Hz; Arjun's Algenib is ~113 Hz). The captions matched only 62% of the words, the composer's timeline went
@@ -296,6 +297,111 @@ def shift_timeline(timeline: dict, removed: list[list[float]]) -> dict:
     if "seconds" in timeline:
         out["seconds"] = round(float(timeline["seconds"]) - cut, 3)
     return out
+
+
+# ---------- the re-voice ----------
+
+def trim_clip(x: np.ndarray, sr: int, floor_db: float = -30.0, margin: float = 0.03) -> np.ndarray:
+    """A re-voiced line with the quiet before and after it taken off (quiet = 10 ms windows this far below the clip's
+    loudest window), keeping `margin` s on each side."""
+    win = max(1, int(sr * 0.01))
+    m = x.astype(np.float32).reshape(len(x), -1).mean(axis=1)
+    n = len(m) // win
+    if n == 0:
+        return x
+    rms = np.sqrt((m[: n * win].reshape(n, win) ** 2).mean(axis=1))
+    loud = np.nonzero(rms >= rms.max() * 10 ** (floor_db / 20))[0]
+    if not len(loud):
+        return x
+    a = max(0, loud[0] * win - int(margin * sr))
+    b = min(len(x), (loud[-1] + 1) * win + int(margin * sr))
+    return x[a:b]
+
+
+def speech_rms(x: np.ndarray, sr: int) -> float:
+    """RMS of the loud 10 ms windows (within 30 dB of the loudest): the level of the speech, not of its pauses."""
+    win = max(1, int(sr * 0.01))
+    m = x.astype(np.float32).reshape(len(x), -1).mean(axis=1)
+    n = len(m) // win
+    if n == 0:
+        return 0.0
+    rms = np.sqrt((m[: n * win].reshape(n, win) ** 2).mean(axis=1))
+    loud = rms[rms >= rms.max() * 10 ** (-30 / 20)]
+    return float(np.sqrt((loud ** 2).mean())) if len(loud) else 0.0
+
+
+def replace_lines(wav: Path, timeline: dict, clips: list[dict], out: Path, pad: float = 0.15, reach: float = 0.1) -> dict:
+    """Write `out`: the take in `wav` with each clip ({"first", "last": 0-based timeline lines, "wav": a re-voiced
+    recording of those lines at the take's rate}) put in place of those lines. The pauses around them stay as they
+    were (half the gap to the neighbouring line, at most `pad`), the cut edges move to the quietest point near them so
+    no neighbouring word is clipped, and each clip is levelled to the speech it replaces. Returns the timeline for
+    `out`: the re-voiced lines' words stretched over their clip, every later time moved by the change in length.
+    No Whisper pass (2026-12-14: Whisper re-timed edited Hinglish voices badly)."""
+    with wave.open(str(wav), "rb") as w:
+        sr, ch, width = w.getframerate(), w.getnchannels(), w.getsampwidth()
+        x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).reshape(-1, ch)
+    mono = x.mean(axis=1)
+    dur = len(x) / sr
+    tl = timeline["lines"]
+    segs, chunks, at = [], [], 0
+    for c in sorted(clips, key=lambda c: c["first"]):
+        first, last = c["first"], c["last"]
+        s, e = float(tl[first]["start"]), float(tl[last]["end"])
+        before = float(tl[first - 1]["end"]) if first > 0 else None
+        after = float(tl[last + 1]["start"]) if last + 1 < len(tl) else None
+        lead = min(pad, (s - before) / 2) if before is not None else min(pad, s)
+        tail = min(pad, (after - e) / 2) if after is not None else min(pad, dur - e)
+        lead, tail = max(lead, 0.0), max(tail, 0.0)
+        a = quietest(mono, sr, s - lead, reach, before if before is not None else 0.0, s)
+        b = quietest(mono, sr, e + tail, reach, e, after if after is not None else dur)
+        ia, ib = max(int(a * sr), at), min(int(b * sr), len(x))
+        with wave.open(str(c["wav"]), "rb") as w:
+            if w.getframerate() != sr:
+                raise ValueError(f"{c['wav']} is {w.getframerate()} Hz, the take {sr} Hz")
+            y = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).reshape(-1, w.getnchannels()).mean(axis=1)
+        y = trim_clip(y, sr).astype(np.float32)
+        old, new = speech_rms(x[int(s * sr):int(e * sr)], sr), speech_rms(y, sr)
+        if old > 0 and new > 0:
+            y = y * (old / new)
+        peak = float(np.abs(y).max()) if len(y) else 0.0
+        if peak > 32000:
+            y = y * (32000 / peak)
+        gap_a, gap_b = max(lead, 0.04), max(tail, 0.04)
+        piece = np.concatenate([np.zeros(int(gap_a * sr)), y, np.zeros(int(gap_b * sr))])
+        piece = np.repeat(piece[:, None], ch, axis=1).astype(np.int16)
+        chunks += [x[at:ia], piece]
+        segs.append({"a": ia / sr, "b": ib / sr, "len": len(piece) / sr, "s": s, "e": e,
+                     "clip_from": gap_a, "clip_len": len(y) / sr, "first": first, "last": last})
+        at = ib
+    chunks.append(x[at:])
+    with wave.open(str(out), "wb") as w:
+        w.setnchannels(ch); w.setsampwidth(width); w.setframerate(sr)
+        w.writeframes(np.concatenate(chunks).astype(np.int16).tobytes())
+
+    def shift(t: float) -> float:
+        """A time outside the re-voiced lines in the new take."""
+        back = 0.0
+        for g in segs:
+            if t >= g["b"]:
+                back += g["len"] - (g["b"] - g["a"])
+            elif t > g["a"]:
+                return round(g["a"] + back + (t - g["a"]) * g["len"] / max(g["b"] - g["a"], 1e-6), 3)
+        return round(t + back, 3)
+
+    def stretch(t: float, g: dict) -> float:
+        """A time inside a re-voiced line, mapped onto its clip."""
+        start = shift(g["a"]) + g["clip_from"]
+        return round(start + (float(t) - g["s"]) * g["clip_len"] / max(g["e"] - g["s"], 1e-6), 3)
+
+    lines = []
+    for i, ln in enumerate(tl):
+        g = next((g for g in segs if g["first"] <= i <= g["last"]), None)
+        move = (lambda t, g=g: stretch(t, g)) if g else shift
+        words = [{**wd, "start": move(wd["start"]), "end": move(wd["end"])} for wd in ln.get("words", [])]
+        lines.append({**ln, "start": move(ln["start"]), "end": move(ln["end"]), **({"words": words} if words else {})})
+    total = sum(len(c) for c in chunks) / sr
+    return {**timeline, "lines": lines, "seconds": round(total, 3),
+            "revoiced": [[g["first"] + 1, g["last"] + 1] for g in segs]}
 
 
 # ---------- the splice ----------

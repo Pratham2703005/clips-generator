@@ -543,13 +543,16 @@ def voice_check_line(folder: Path) -> dict:
         res = read_json(f / "voice-check.json")
         if not res:
             continue
-        if res.get("ok") and not res.get("repaired_from") and not res.get("cut_unscripted"):
+        if res.get("ok") and not res.get("repaired_from") and not res.get("cut_unscripted") and not res.get("revoiced"):
             parts.append(f"{name} ok ({res.get('match', 0):.0%})")
             continue
         warn = True
         if res.get("ok") and res.get("cut_unscripted"):
             cut = ", ".join(f"{a:.1f}-{b:.1f} s" for a, b in res["cut_unscripted"])
             parts.append(f"{name} CUT words not in the script at {cut} ({res.get('match', 0):.0%})")
+        elif res.get("ok") and res.get("revoiced"):
+            parts.append(f"{name} RE-VOICED lines {', '.join(map(str, res['revoiced']))} (were in another character's voice; "
+                         f"{res.get('match', 0):.0%})")
         elif res.get("ok"):
             src = ", ".join(f"{p['take']} {p['lines'][0]}-{p['lines'][1]}" for p in res["repaired_from"])
             parts.append(f"{name} REBUILT from {src} ({res.get('match', 0):.0%})")

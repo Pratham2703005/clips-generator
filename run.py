@@ -75,7 +75,8 @@ def check_voice(folder: Path, label: str) -> dict | None:
 
 def repair_takes(folder: Path, made: list[str], env: dict) -> bool:
     """Rebuild every take that failed the voice check from the takes that passed, with no new TTS call (user,
-    2026-11-27: free Gemini quota). The run makes up to three takes of nearly the same script (reel, trial, youtube),
+    2026-11-27: free Gemini quota). The one exception: a reel whose only fault is lines in another character's voice,
+    with no take to splice from, has those lines re-made single-voice (generate_voice.py --revoice; user, 2026-12-17). The run makes up to three takes of nearly the same script (reel, trial, youtube),
     so a bad take's lines usually exist, spoken right, in another one. A take whose only fault is words not in the
     script first has those cut out of its own voice (voice_check.cut_unscripted). A rebuilt take gets new captions, is checked
     again and re-rendered on the same background stretch. Returns False when the reel itself is still bad (the caller
@@ -121,6 +122,22 @@ def repair_takes(folder: Path, made: list[str], env: dict) -> bool:
             if pieces is None:
                 (f / "voice.bad.wav").replace(f / "voice.wav")
                 print(f"{name}: no good take has all of its lines", flush=True)
+                # 2026-12-17: lines in another character's voice (Gemini swapped the two speakers of a request) and
+                # nothing else wrong: re-make just those lines single-voice (a few Gemini calls, user-approved) and
+                # splice them in. The reel only; a variant is then rebuilt from the repaired reel.
+                wrong = [r["line"] for r in checks[name].get("lines", []) if r["verdict"].startswith("sounds like")]
+                if name == "reel" and wrong and not checks[name].get("unscripted") \
+                        and checks[name]["match"] >= vc.DEFAULTS["min_match"]:
+                    run("voice", ["--script", str(f / "script.json"), "--revoice", ",".join(map(str, wrong))], env)
+                    run("captions", ["--script", str(f / "script.json"), "--from-timeline"], env)
+                    res = check_voice(f, name)
+                    if res is not None:
+                        res["revoiced"] = wrong
+                        (f / "voice-check.json").write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                    if res is None or res["ok"]:
+                        run("compose", ["--folder", str(f), "--background", background], env)
+                        fixed = True
+                        good.append(vc.take_info(f, name))
             else:
                 print(f"{name}: rebuilt from " + ", ".join(f"{p['take']} lines {p['lines'][0]}-{p['lines'][1]}" for p in pieces), flush=True)
                 run("captions", ["--script", str(f / "script.json")], env)
@@ -131,7 +148,7 @@ def repair_takes(folder: Path, made: list[str], env: dict) -> bool:
                 if res is None or res["ok"]:
                     run("compose", ["--folder", str(f), "--background", background], env)
                     fixed = True
-        except SystemExit as e:  # a failed captions/compose step on the rebuilt take
+        except SystemExit as e:  # a failed voice/captions/compose step on the rebuilt take
             print(f"WARNING: repair of {name} failed ({e})", flush=True)
         if fixed:
             continue

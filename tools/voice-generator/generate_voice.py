@@ -441,6 +441,72 @@ def lines_hash(cast: dict, prompt: str, model_list: list[str]) -> str:
     return hashlib.sha256(key.encode("utf-8")).hexdigest()[:16]
 
 
+def revoice_groups(script: dict, numbers: list[int]) -> list[list[int]]:
+    """The 1-based lines to re-voice, in runs of consecutive lines by one speaker (one request each, so a speaker's
+    two lines in a row keep their flow)."""
+    groups: list[list[int]] = []
+    for n in sorted(set(numbers)):
+        if groups and groups[-1][-1] == n - 1 and script["lines"][n - 2]["speaker"] == script["lines"][n - 1]["speaker"]:
+            groups[-1].append(n)
+        else:
+            groups.append([n])
+    return groups
+
+
+def revoice(script_path: Path, numbers: list[int], cfg: dict, base: Path, ffmpeg: str, models: list[str], log) -> None:
+    """Re-make lines that came back in another character's voice, each run as a single-voice request (one voice: it
+    can't be swapped), and splice them into voice.wav in place, with timeline.json moved to match.
+
+    Why (2026-12-17): Gemini's two-voice requests swap speakers now and then. 6 of the 8 reels held back from 9 to
+    17 Dec were swaps (17 Dec: Verma's line in a young voice, Riya's two in Verma's), and nothing local can fix a
+    voice. The user allowed these few calls (one per run of lines, at most tts.revoice_max_requests) over making every
+    line on its own. The take before is kept as voice.swapped.wav and timeline.swapped.json."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import voice_check
+    folder = script_path.parent
+    script = json.loads(script_path.read_text(encoding="utf-8"))
+    meta = json.loads((folder / "voice.json").read_text(encoding="utf-8"))
+    timeline = json.loads((folder / "timeline.json").read_text(encoding="utf-8"))
+    if len(timeline.get("lines", [])) != len(script["lines"]):
+        sys.exit("timeline.json doesn't have the script's lines; make the captions first")
+    groups = revoice_groups(script, numbers)
+    most = cfg["tts"].get("revoice_max_requests", 3)
+    if len(groups) > most:
+        sys.exit(f"{len(groups)} runs of lines to re-voice, more than tts.revoice_max_requests ({most}): not re-voicing")
+    load_env_files([(base / f).resolve() for f in cfg["tts"].get("env_files", [])])
+    key = os.environ.get(cfg["tts"]["key_env"], "").strip()
+    if not key:
+        sys.exit(f"API key missing: set {cfg['tts']['key_env']}")
+    cast = cast_of(script, cfg)
+    tried = resolve_models(models, key, cfg, log)
+    # the take's own speed; no loudness pass on a short clip (replace_lines levels it to the speech it replaces)
+    v = {**cfg["voice"], "loudness_lufs": 0}
+    clips, trail, done = [], meta.get("tried", []), []
+    for g in groups:
+        lines = [script["lines"][n - 1] for n in g]
+        spk = lines[0]["speaker"]
+        log(f"re-voicing line{'s' if len(g) > 1 else ''} {', '.join(map(str, g))} ({cast[spk]['label']}) on its own")
+        pcm, model = generate({**script, "lines": lines}, {spk: cast[spk]}, cfg, key, tried, log, trail)
+        raw = folder / f"revoice-{g[0]}.raw.wav"
+        write_wav(raw, pcm)
+        clip = folder / f"revoice-{g[0]}.wav"
+        finish_audio(ffmpeg, raw, clip, v, meta.get("speed"))
+        clips.append({"first": g[0] - 1, "last": g[-1] - 1, "wav": clip})
+        done.append({"lines": g, "model": model})
+    if not (folder / "voice.swapped.wav").exists():
+        (folder / "voice.wav").replace(folder / "voice.swapped.wav")
+        (folder / "timeline.json").replace(folder / "timeline.swapped.json")
+    new = voice_check.replace_lines(folder / "voice.swapped.wav", timeline, clips, folder / "voice.wav")
+    (folder / "timeline.json").write_text(json.dumps(new, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    meta["solo_lines"] = sorted(set(meta.get("solo_lines", [])) | {n for g in groups for n in g})
+    meta["revoiced"] = meta.get("revoiced", []) + done
+    meta["tried"] = trail
+    meta["seconds"] = round(wav_seconds(folder / "voice.wav"), 2)
+    (folder / "voice.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    log(f"wrote {folder / 'voice.wav'} ({meta['seconds']} s) with lines {', '.join(str(n) for g in groups for n in g)} "
+        "re-voiced, and timeline.json; the take before is voice.swapped.wav")
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description="Make the reel's voice track from a script.")
     p.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
@@ -448,6 +514,8 @@ def main() -> None:
     p.add_argument("--script", type=Path, help="a script.json anywhere (output goes next to it)")
     p.add_argument("--model", help="use only this model")
     p.add_argument("--new", action="store_true", help="always ask Gemini again, even if voice.raw.wav matches the script")
+    p.add_argument("--revoice", help="comma-separated 1-based lines in the wrong voice: re-make only those, single-voice, "
+                                     "into the existing voice.wav and timeline.json (run.py's voice repair)")
     args = p.parse_args()
 
     cfg = load_config(args.config)
@@ -468,6 +536,12 @@ def main() -> None:
         sys.exit(f"script not found: {script_path}")
     script = json.loads(script_path.read_text(encoding="utf-8"))
     ffmpeg = find_ffmpeg(cfg["paths"].get("ffmpeg", ""))
+    if args.revoice:
+        numbers = [int(n) for n in args.revoice.split(",") if n.strip()]
+        if not numbers or not all(1 <= n <= len(script["lines"]) for n in numbers):
+            sys.exit(f"--revoice: lines must be 1-{len(script['lines'])}")
+        revoice(script_path, numbers, cfg, base, ffmpeg, [args.model] if args.model else cfg["tts"]["models"], log)
+        return
 
     cast = cast_of(script, cfg)
     for w in pitch_warnings(cast, cfg, base):

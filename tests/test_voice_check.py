@@ -239,3 +239,122 @@ def test_whole_take_lower_is_judged_against_the_take(vc):
     swapped = [((h, v) if i not in (1, 3, 5, 7) else (97.0, v)) for i, (h, v) in enumerate(hz)]
     bad = vc.check_take(script, {"match": 0.987}, swapped, cast)
     assert not bad["ok"] and [r["verdict"] for r in bad["lines"]][1::2][:2] == ["sounds like verma", "sounds like verma"]
+
+
+# ---------- re-voicing lines in the wrong voice (2026-12-17: Gemini swapped Verma and Riya in one request) ----------
+
+def test_replace_lines_puts_a_clip_in_place(vc, tmp_path):
+    # Arjun's line 2 came out in Riya's voice; a re-made Arjun line (longer, quieter, with quiet around it) goes in
+    t = make_take(tmp_path / "t", SCRIPT, spoken_by=["riya", "riya", "riya", "arjun", "arjun"])
+    assert not vc.check_folder(t, pitches_hz=PITCH)["ok"]
+    clip = np.concatenate([np.zeros(int(0.2 * SR), dtype=np.int16), (tone(HZ["arjun"], 1.5) * 0.25).astype(np.int16),
+                           np.zeros(int(0.2 * SR), dtype=np.int16)])
+    with wave.open(str(tmp_path / "clip.wav"), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes(clip.tobytes())
+    tl = json.loads((t / "timeline.json").read_text())
+    (t / "voice.wav").replace(t / "voice.swapped.wav")
+    new = vc.replace_lines(t / "voice.swapped.wav", tl, [{"first": 1, "last": 1, "wav": tmp_path / "clip.wav"}], t / "voice.wav")
+    with wave.open(str(t / "voice.wav")) as w:
+        seconds = w.getnframes() / w.getframerate()
+        x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32)
+    assert new["seconds"] == pytest.approx(seconds, abs=0.002)
+    ln = new["lines"][1]
+    assert ln["end"] - ln["start"] == pytest.approx(1.5 + 0.06, abs=0.03)  # the clip, its quiet trimmed to 30 ms a side
+    assert new["lines"][0] == tl["lines"][0]  # nothing before it moves
+    delta = seconds - 5 * (LINE + GAP)  # make_take ends each line with its pause
+    assert new["lines"][2]["start"] == pytest.approx(tl["lines"][2]["start"] + delta, abs=0.002)
+    assert new["revoiced"] == [[2, 2]]
+    # levelled to the speech it replaced, and the neighbouring lines are whole
+    seg = x[int((ln["start"] + 0.1) * SR):int((ln["end"] - 0.1) * SR)]
+    old = tone(HZ["riya"], LINE).astype(np.float32)
+    assert np.sqrt((seg ** 2).mean()) == pytest.approx(np.sqrt((old ** 2).mean()), rel=0.1)
+    for k in (0, 2):
+        a, b = new["lines"][k]["start"], new["lines"][k]["end"]
+        assert np.abs(x[int((a + 0.01) * SR):int((b - 0.01) * SR)]).min() < 32767 and \
+            np.sqrt((x[int((a + 0.01) * SR):int((b - 0.01) * SR)] ** 2).mean()) > 1000
+    (t / "timeline.json").write_text(json.dumps(new))
+    res = vc.check_folder(t, pitches_hz=PITCH)
+    assert res["lines"][1]["verdict"] == "ok" and res["lines"][1]["hz"] == pytest.approx(HZ["arjun"], rel=0.05)
+
+
+def test_revoice_groups_keep_one_speakers_run_together():
+    gv = load("tools/voice-generator/generate_voice.py")
+    script = {"lines": [{"speaker": s, "text": "x"} for s in ["verma", "bunty", "verma", "riya", "riya", "verma", "bunty"]]}
+    assert gv.revoice_groups(script, [3, 4, 5]) == [[3], [4, 5]]
+    assert gv.revoice_groups(script, [5, 4, 7]) == [[4, 5], [7]]
+
+
+def test_revoice_makes_lines_single_voice_and_splices_them(vc, tmp_path, monkeypatch):
+    gv = load("tools/voice-generator/generate_voice.py")
+    t = make_take(tmp_path / "t", SCRIPT, spoken_by=["riya", "riya", "riya", "riya", "arjun"])  # lines 2 and 4 swapped
+    asked = []
+
+    def fake_generate(script, cast, cfg, key, models, log, trail=None, solo=None):
+        asked.append(([ln["text"] for ln in script["lines"]], list(cast)))
+        t24 = np.arange(int(1.2 * 24000)) / 24000
+        y = sum(np.sin(2 * np.pi * HZ["arjun"] * k * t24) / k for k in range(1, 6))
+        return (0.3 * y / np.abs(y).max() * 32767).astype(np.int16).tobytes(), "gemini-test-tts"
+
+    monkeypatch.setattr(gv, "generate", fake_generate)
+    monkeypatch.setattr(gv, "resolve_models", lambda models, *a, **k: models)
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    cfg = gv.load_config(gv.DEFAULT_CONFIG)
+    cfg["tts"]["env_files"] = []
+    gv.revoice(t / "script.json", [2, 4], cfg, gv.DEFAULT_CONFIG.parent, "ffmpeg", ["gemini-test-tts"], lambda m: None)
+    assert asked == [([SCRIPT[1][1]], ["arjun"]), ([SCRIPT[3][1]], ["arjun"])]  # one voice per request: no swap possible
+    meta = json.loads((t / "voice.json").read_text())
+    assert meta["solo_lines"] == [2, 4] and [r["lines"] for r in meta["revoiced"]] == [[2], [4]]
+    assert (t / "voice.swapped.wav").is_file() and (t / "timeline.swapped.json").is_file()
+    res = vc.check_folder(t, pitches_hz=PITCH)
+    assert res["ok"], res["reasons"]
+
+
+def test_revoice_refuses_a_take_wrong_all_over(tmp_path, monkeypatch):
+    gv = load("tools/voice-generator/generate_voice.py")
+    t = make_take(tmp_path / "t", SCRIPT)
+    monkeypatch.setattr(gv, "generate", lambda *a, **k: pytest.fail("no TTS call"))
+    cfg = gv.load_config(gv.DEFAULT_CONFIG)
+    cfg["tts"]["revoice_max_requests"] = 2
+    with pytest.raises(SystemExit, match="more than"):
+        gv.revoice(t / "script.json", [1, 2, 3], cfg, gv.DEFAULT_CONFIG.parent, "ffmpeg", [], lambda m: None)
+    assert not (t / "voice.swapped.wav").exists()
+
+
+def test_repair_revoices_a_swapped_reel(run_py, tmp_path, monkeypatch):
+    # one take (fix mode makes no variants), lines 2 and 4 in the wrong voice, captions fine: re-voiced, not held back
+    monkeypatch.setattr(run_py.voice_check_module(), "voice_pitch", lambda: dict(PITCH))
+    day = make_take(tmp_path / "2026-12-17-am", SCRIPT, spoken_by=["riya", "riya", "riya", "riya", "arjun"])
+    (day / "compose.json").write_text(json.dumps({"background": {"clip": "clip3.mp4", "offset": 2.0}}), encoding="utf-8")
+    run_py.check_voice(day, "reel")
+    calls = []
+    fake_steps(monkeypatch, run_py, calls)
+    inner = run_py.run
+
+    def with_voice(step, args, env):
+        if step == "voice":  # what --revoice leaves behind: the lines in their own voice, marked single-voice
+            calls.append((step, args))
+            make_take(day, SCRIPT)
+            meta = json.loads((day / "voice.json").read_text())
+            (day / "voice.json").write_text(json.dumps({**meta, "solo_lines": [2, 4]}))
+            return
+        inner(step, args, env)
+
+    monkeypatch.setattr(run_py, "run", with_voice)
+    assert run_py.repair_takes(day, [], {}) is True
+    assert calls[0] == ("voice", ["--script", str(day / "script.json"), "--revoice", "2,4"])
+    assert [c[0] for c in calls] == ["voice", "captions", "compose"] and "--from-timeline" in calls[1][1]
+    res = json.loads((day / "voice-check.json").read_text())
+    assert res["ok"] and res["revoiced"] == [2, 4]
+    report = load("tools/report/report.py")
+    assert "reel RE-VOICED lines 2, 4" in report.voice_check_line(day)["line"]
+
+
+def test_no_revoice_when_the_captions_failed_too(run_py, tmp_path, monkeypatch):
+    monkeypatch.setattr(run_py.voice_check_module(), "voice_pitch", lambda: dict(PITCH))
+    day = make_take(tmp_path / "d", SCRIPT, spoken_by=["riya", "riya", "riya", "riya", "arjun"], match=0.5)
+    (day / "compose.json").write_text(json.dumps({"background": {"clip": "c.mp4", "offset": 0}}), encoding="utf-8")
+    run_py.check_voice(day, "reel")
+    calls = []
+    fake_steps(monkeypatch, run_py, calls)
+    assert run_py.repair_takes(day, [], {}) is False and calls == []

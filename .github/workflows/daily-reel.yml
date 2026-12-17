@@ -302,15 +302,17 @@ jobs:
             content/custom/${{ env.NAME }}/variants/*/voice.wav
             content/custom/${{ env.NAME }}/variants/*/timeline.json
             # the voice check (run.py, 2026-11-27): its verdict per take, the cast it measured against, and a rejected
-            # take's original voice (voice.bad.wav) next to the rebuilt one
+            # take's original voice (voice.bad.wav, or voice.swapped.wav before lines were re-voiced) next to the rebuilt one
             content/${{ env.DAY }}/voice-check.json
             content/${{ env.DAY }}/voice.bad.wav
+            content/${{ env.DAY }}/voice.swapped.wav
             content/${{ env.DAY }}/variants/*/voice-check.json
             content/${{ env.DAY }}/variants/*/voice.json
             content/${{ env.DAY }}/variants/*/voice.bad.wav
             content/${{ env.DAY }}/variants/*/reel.bad.mp4
             content/custom/${{ env.NAME }}/voice-check.json
             content/custom/${{ env.NAME }}/voice.bad.wav
+            content/custom/${{ env.NAME }}/voice.swapped.wav
             content/custom/${{ env.NAME }}/variants/*/voice-check.json
             content/custom/${{ env.NAME }}/variants/*/voice.json
             content/custom/${{ env.NAME }}/variants/*/voice.bad.wav
