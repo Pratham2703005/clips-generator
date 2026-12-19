@@ -1,20 +1,21 @@
 # Bunty part 96, 2027-01-28 evening reel (planned 2026-12-13).
-# cast: bunty arjun
-# set: 52-salary-accounts
-hook: BUNTY PART 96: PF KYUN KATA?
-Bunty (angry, at accounts): Mera PF kyun kaata? Mera paisa hai! Wapas do!
-Arjun (accounts, dry): Bhai, wo tumhara hi hai. Bachat mein ja raha hai. [stamp: SAMAJH NAHI]
+# cast: bunty malhotra
+# set: 08-video-call-home
+hook: BUNTY PART 96: NOTES PADHKE JAWAAB?
+Malhotra (dry): Apni strength batao.
+Bunty (reading slowly, robotic): Meri... strength... hai... ki... main... team... player... hoon.
+Malhotra (dry): Aankhen neeche, awaaz robot. [stamp: RATA HUA]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (clear): PF tumhari bachat hai. Company bhi utna hi daalti hai. UAN number lo, aur online check karte raho. [card: PF = tumhari bachat + UAN se check]
-Arjun (accounts, nodding): Bilkul. [ok: SAMAJH GAYE]
-Bunty (whisper): Toh main ameer ho raha hoon? Dheere dheere?
+Riya (natural, warm): Ma'am, ek baar kaam shuru karti hoon toh khatam karke hi uthti hoon. Final year project time se pehle diya tha. [card: Camera mein dekho + apne shabd + ek example]
+Malhotra (nodding): Ye apna lagta hai. [ok: SELECTED]
+Bunty (whisper, sad): Mera kaagaz... pankhe se ud gaya.
 
 --- description
-Salary slip mein PF kya hai? Fresher salary basics | Bunty part 96
-PF salary se katta hai, par woh tumhari hi bachat hai, aur company bhi usme paise daalti hai.
-UAN number lo aur online check karte raho.
+Online interview mein notes padhna? Interview tips | Fresher jobs | Bunty part 96
+Notes padhte waqt aankhen neeche aur awaaz robot jaisi ho jaati hai.
+Camera mein dekh ke apne shabdon mein bolo, ek example ke saath.
 
-Save karo, naukri ke pehle saal mein kaam aayega.
+Save karo, interview se pehle kaam aayega.
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#pf #salaryslip #firstjob #fresherjobs #moneytips
+#onlineinterview #strengths #interviewtips #fresherjobs #interviewcomedy

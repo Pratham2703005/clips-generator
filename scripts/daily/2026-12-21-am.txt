@@ -1,21 +1,26 @@
-# Bunty part 19, 2026-12-21 morning reel (planned 2026-12-13).
+# Bunty part 19, 2026-12-21 morning reel (rewritten 2026-12-20 for sharper value; rules in scripts/daily/WRITING.md).
+# rewrite: v2
 # cast: bunty malhotra
-# set: 08-video-call-home
-hook: BUNTY PART 19: ONLINE INTERVIEW
-Malhotra (on the call): Bunty, apne baare mein batao.
-Bunty (shouting over noise): Ma'am, main... MUMMY, COOKER BAND KARO!
-Malhotra (pained): Aapki awaaz nahi, cooker aa raha hai. [stamp: NOISE]
+# set: 52-salary-accounts
+# myth: 3.6 LPA matlab har mahine 30 hazaar haath mein.
+# value: CTC mein company ka PF, gratuity, bonus bhi jude hote hain. Haath mein kam aata hai. Offer pe "monthly in-hand" likh ke poocho.
+hook: BUNTY PART 19: 3.6 LPA, 30K MAHINA?
+Malhotra (HR): Congratulations! Aapka CTC teen point chhe lakh hai.
+Bunty (dreamy): Matlab har mahine tees hazaar! EMI pe phone le leta hoon!
+Bunty (salary day, shocked): Haath mein sirf chhabbees hazaar? [stamp: EMI ATKI]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (calm, clear): Ma'am, main shaant kamre mein hoon. Earphone laga hai, camera on hai. Shuru karein? [card: Shaant kamra + earphone + camera on + net check]
-Malhotra (smiling): Bilkul saaf. Shuru karte hain. [ok: CLEAR]
-Bunty (whisper, scared): Cooker ki teesri seeti aa gayi...
+Riya (clear): Ma'am, CTC mein PF aur bonus bhi jude hain na? Har mahine haath mein kitna aayega, mail pe likh denge? [card: Offer pe poocho: "Har mahine haath mein kitna aayega?"]
+Malhotra (nodding): Lagbhag chhabbees. Breakup bhejti hoon. [ok: NO SURPRISE]
+Bunty (whisper): Phone ki jagah... phone ka cover.
 
 --- description
-Online interview tips | Video interview mistakes | Fresher jobs | Bunty part 19
-Online interview mein shor aur kat-ti awaaz sabse pehle number kaatti hai.
-Shaant kamra, earphone, camera on, aur net pehle check karo.
+3.6 LPA mein haath mein kitna aata hai? CTC vs in-hand salary | Fresher salary | Bunty part 19
+CTC = tumhari salary + company ka PF + gratuity + bonus (bonus saal mein ek baar, ya target pe).
+Har mahine katta hai: tumhara PF, professional tax, aur kabhi income tax.
+Isliye 3.6 LPA pe har mahine 30 hazaar nahi aata. Aksar 25-27 hazaar ke aas paas aata hai (company ke breakup pe depend).
+Offer accept karne se pehle mail pe poocho: "Monthly in-hand kitna hoga? Salary breakup bhej denge?"
 
-Save karo, interview se pehle kaam aayega.
+Ye video us dost ko bhejo jo offer pe EMI plan bana raha hai.
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#onlineinterview #videointerview #interviewtips #fresherjobs #interviewcomedy
+#ctc #inhandsalary #fresherjobs #offerletter #salary

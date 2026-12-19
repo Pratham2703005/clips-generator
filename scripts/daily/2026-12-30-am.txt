@@ -1,20 +1,27 @@
-# Bunty part 37, 2026-12-30 morning reel (planned 2026-12-13).
+# Bunty part 37, 2026-12-30 morning reel (rewritten 2026-12-20 for sharper value; rules in scripts/daily/WRITING.md).
+# rewrite: v2
 # cast: bunty verma
 # set: 17-cyber-cafe
-hook: BUNTY PART 37: FORM KISNE BHARA?
-Bunty (lazy): Uncle, aap hi form bhar do. Jo theek lage daal do.
-Verma (cafe uncle, typing): Ho gaya. Phone number... apna daal diya. [stamp: GALAT NUMBER]
+# myth: HR ne mail kiya hai, Aadhaar-PAN bhej do.
+# value: Asli HR company ke domain se mail karti hai (@company.com). @gmail se documents ya paise maange = ruko, career site ke number pe confirm karo.
+hook: BUNTY PART 37: GMAIL WALI HR?
+Bunty (excited, typing): HR ka mail aaya! Aadhaar, PAN aur bank details bhej deta hoon.
+Verma (cafe uncle, looking): Beta, ye HR gmail se likh rahi hai? [stamp: FAKE HR]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (careful): Form main khud bharungi. Naam, number, email do baar check, phir submit. [card: Form khud bharo + number email 2 baar check]
-Verma (smiling): Bilkul sahi. [ok: SUBMITTED]
-Bunty (whisper): Toh interview ka call... uncle ko aayega?
+Riya (careful): Pehle sender dekho. Asli HR company ke naam wali email se likhti hai. Gmail se documents maange, toh company ki site ke number pe confirm karo. [card: HR ka mail @gmail.com se? Documents mat bhejo, confirm karo]
+Verma (cafe uncle, nodding): Samajhdaar bachchi. [ok: DATA SAFE]
+Bunty (whisper): Uncle, aapka mail bhi gmail pe hai...
 
 --- description
-Job form bharne mein galti | Online form tips | Fresher jobs | Bunty part 37
-Form mein galat number ya email gaya, toh call kisi aur ko jaayega.
-Form khud bharo, aur number, email do baar check karo.
+Fake HR email kaise pehchaane? Documents bhejne se pehle check karo | Job scam alert | Bunty part 37
+Asli company ki HR aksar company ke domain se mail karti hai, jaise naam@company.com.
+Agar @gmail.com ya ajeeb domain se Aadhaar, PAN, bank details ya paise maange:
+1. Kuch mat bhejo.
+2. Company ki official website se phone number ya career page dhundo, wahan confirm karo.
+3. Mail mein diye number pe call mat karo, woh bhi fake ho sakta hai.
+Documents tabhi do jab offer letter company ke domain wale mail se aaye.
 
-Ye video us dost ko bhejo jise iski zaroorat hai.
-"JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+Ye video us dost ko bhejo jo abhi job dhoondh raha hai.
+"JOBS" comment karo, roz ki asli fresher jobs wale channel ka link DM mein bhej denge.
 
-#jobform #onlineform #fresherjobs #jobtips #comedy
+#fakehr #jobscam #emailfraud #fresherjobs #jobalert

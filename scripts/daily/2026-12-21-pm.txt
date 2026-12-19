@@ -1,21 +1,26 @@
-# Bunty part 20, 2026-12-21 evening reel (planned 2026-12-13).
-# cast: bunty malhotra
-# set: 08-video-call-home
-hook: BUNTY PART 20: NOTES PADHKE JAWAAB?
-Malhotra (dry): Apni strength batao.
-Bunty (reading slowly, robotic): Meri... strength... hai... ki... main... team... player... hoon.
-Malhotra (dry): Aankhen neeche, awaaz robot. [stamp: RATA HUA]
+# Bunty part 20, 2026-12-21 evening reel (rewritten 2026-12-20 for sharper value; rules in scripts/daily/WRITING.md).
+# rewrite: v2
+# cast: bunty arjun
+# set: 52-salary-accounts
+# myth: Job chhodi toh PF nikaal lo, paisa apna hai.
+# value: PF transfer karo, nikaalo mat. UAN wahi rehta hai, byaaj badhta hai, aur 5 saal se pehle nikaalne pe tax kat sakta hai.
+hook: BUNTY PART 20: PF MAT NIKALO
+Arjun (friend, excited): Purani job chhodi? PF nikaal le, party karte hain!
+Bunty (excited): Haan! Saara PF abhi nikaalta hoon!
+Arjun (reading the slip, shocked): Paanch saal se pehle nikala, toh tax bhi kat gaya. [stamp: BACHAT GAYI]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (natural, warm): Ma'am, ek baar kaam shuru karti hoon toh khatam karke hi uthti hoon. Final year project time se pehle diya tha. [card: Camera mein dekho + apne shabd + ek example]
-Malhotra (nodding): Ye apna lagta hai. [ok: SELECTED]
-Bunty (whisper, sad): Mera kaagaz... pankhe se ud gaya.
+Riya (clear): PF nikaalo mat, nayi job mein transfer karo. UAN wahi rehta hai, aur paisa har saal byaaj ke saath badhta hai. [card: Job badli? PF transfer karo, nikaalo mat. UAN ek hi.]
+Arjun (impressed): Ye toh pata hi nahi tha. [ok: BACHAT BADHI]
+Bunty (whisper): Toh party... byaaj se karenge?
 
 --- description
-Online interview mein notes padhna? Interview tips | Fresher jobs | Bunty part 20
-Notes padhte waqt aankhen neeche aur awaaz robot jaisi ho jaati hai.
-Camera mein dekh ke apne shabdon mein bolo, ek example ke saath.
+Job badalne pe PF nikaale ya transfer kare? | PF transfer for freshers | First job | Bunty part 20
+PF tumhari bachat hai, aur company bhi apni taraf se paise daalti hai. Har saal us pe byaaj milta hai.
+Job badalne pe pura PF nikaala, toh bachat khatam. Aur 5 saal ki naukri se pehle nikaalne pe tax kat sakta hai.
+Kya karo: UAN number ek hi rakho. Nayi company ko wahi UAN do, aur EPFO portal pe purana PF transfer karo.
+Apna PF EPFO ki passbook mein check karte raho.
 
-Save karo, interview se pehle kaam aayega.
+Save karo, job badalte waqt kaam aayega.
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#onlineinterview #strengths #interviewtips #fresherjobs #interviewcomedy
+#pf #epf #uan #firstjob #moneytips

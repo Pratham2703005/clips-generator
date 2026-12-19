@@ -1,21 +1,26 @@
-# Bunty part 28, 2026-12-25 evening reel (planned 2026-12-13).
-# cast: bunty arjun
-# set: 12-college-class
-hook: BUNTY PART 28: PROJECT SAMJHAO
-Arjun (curious): Apna project samjhao. Login kaise kaam karta hai?
-Bunty (sweating): Sir... wo... YouTube wale bhaiya ne kiya tha...
-Arjun (deadpan): Toh unko hire kar lete hain. [stamp: COPY]
+# Bunty part 28, 2026-12-25 evening reel (rewritten 2026-12-20 for sharper value; rules in scripts/daily/WRITING.md).
+# rewrite: v2
+# cast: bunty verma
+# set: 28-coaching-class
+# myth: "100% job guarantee" likha hai toh job pakki.
+# value: Guarantee ka sach LinkedIn pe hai: institute ka naam search karo, purane students khud kahan lage dekho. Refund likh ke lo.
+hook: BUNTY PART 28: 100% JOB GUARANTEE?
+Verma (salesman, smooth): Do lakh do, hundred percent job guarantee!
+Bunty (excited): Abhi paise bharta hoon!
+Verma (six months later, vague): Job? Wo toh aapki mehnat pe hai. [stamp: PAISE GAYE]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (honest, clear): Sir, video se seekha. Par login maine khud badla, OTP daala. Dikhati hoon kaise. [card: Kahan se seekha + khud kya badla]
-Arjun (nodding): Seekha bhi, badla bhi. Achha. [ok: SELECTED]
-Bunty (whisper, hopeful): Sir, main bhaiya ka number de doon?
+Riya (careful): Sir, maine LinkedIn pe aapke institute ka naam search kiya. Purane students kahin dikhe hi nahi. Refund likh ke denge? [card: Guarantee? LinkedIn pe purane students khud dhoondo]
+Verma (nervous): Wo... profile private hain. [ok: PAISE BACHE]
+Bunty (whisper): Sir, mere do lakh ki guarantee hai?
 
 --- description
-Copy kiya project pakda gaya | Project interview questions | Bunty part 28
-Copy kiya project interview mein ek sawaal mein pakda jaata hai.
-Seekhna galat nahi. Par khud kuch badlo, aur woh samjhana aana chahiye.
+100% job guarantee course? Paise bharne se pehle ye check karo | Course scam alert | Bunty part 28
+Kya karo:
+1. LinkedIn pe institute ka naam search karo, "People" mein dekho. Purane students sach mein kis company mein lage?
+2. Do-teen students ko khud message karo.
+3. Guarantee aur refund ki shart likh ke lo. Sirf bol ke di guarantee kuch nahi hoti.
 
-Save karo, interview se pehle kaam aayega.
+Ye video us dost ko bhejo jo course ke liye paise bharne wala hai.
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#collegeprojects #techinterview #fresherjobs #interviewtips #placement
+#coursescam #placementguarantee #fresherjobs #jobscam #careeradvice

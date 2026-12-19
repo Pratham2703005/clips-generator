@@ -1,21 +1,21 @@
 # Bunty part 71, 2027-01-16 morning reel (planned 2026-12-13).
 # cast: bunty verma
-# set: 34-office-gate
-hook: BUNTY PART 71: GATE PE ROKA
-Verma (guard, stern): Interview ka mail dikhao.
-Bunty (scrolling, panicking): Ruko... ruko... net nahi chal raha... mail kahan gaya...
-Verma (guard, dry): Bina mail andar nahi. [stamp: GATE BAND]
+# set: 10-living-room
+hook: BUNTY PART 71: KITNA PACKAGE?
+Verma (uncle, loud): Aur Bunty, kitna package mila?
+Bunty (bragging): Uncle, das lakh!
+Verma (smirking): Achha? Toh mera loan chuka do. [stamp: PHANS GAYA]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (calm): Ye lijiye. Mail ka screenshot aur ek print bhi rakha hai. [card: Interview mail: screenshot + 1 print]
-Verma (guard, smiling): Andar jaiye. [ok: ENTRY]
-Bunty (whisper): Guard bhaiya... aapka interview kaise hua tha?
+Riya (smiling, calm): Uncle, abhi shuruaat hai. Kaam seekh rahi hoon, aage badhega. Aap chai loge? [card: "Shuruaat hai, seekh raha hoon" + baat badlo]
+Verma (laughing): Haan, chai lao. [ok: BACH GAYI]
+Bunty (whisper): Das lakh... Ludo King mein.
 
 --- description
-Interview call letter phone mein ready rakho | Interview day tips | Bunty part 71
-Gate pe net na chale ya mail na mile, toh interview wahi chhoot sakta hai.
-Mail ka screenshot aur ek print saath rakho.
+Relatives poochhe kitna package? Funny reply | Fresher life | Bunty part 71
+Package ka jhooth baat ko aur lamba kar deta hai.
+Number batana zaroori nahi. "Shuruaat hai, seekh raha hoon" bolo aur baat badlo.
 
-Save karo, interview se pehle kaam aayega.
+Ye video ghar ke group mein bhejo, sab hasenge bhi aur samjhenge bhi.
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#interviewtips #interviewday #fresherjobs #jobtips #comedy
+#indianrelatives #fresherlife #salary #comedy #fresherjobs

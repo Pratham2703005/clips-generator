@@ -1,21 +1,28 @@
-# Bunty part 23, 2026-12-23 morning reel (planned 2026-12-13).
-# cast: bunty verma
-# set: 10-living-room
-hook: BUNTY PART 23: KITNA PACKAGE?
-Verma (uncle, loud): Aur Bunty, kitna package mila?
-Bunty (bragging): Uncle, das lakh!
-Verma (smirking): Achha? Toh mera loan chuka do. [stamp: PHANS GAYA]
+# Bunty part 23, 2026-12-23 morning reel (rewritten 2026-12-20 for sharper value; rules in scripts/daily/WRITING.md).
+# rewrite: v2
+# cast: bunty malhotra
+# set: 34-office-gate
+# myth: Joining pe jo paper diya, sign kar do, formality hai.
+# value: Bond ke 3 sawaal: kitne saal, chhodne pe kitne paise, kis training ke badle. Joining se pehle mail pe copy maango.
+hook: BUNTY PART 23: BOND PE SIGN KIYA?
+Malhotra (HR, quick): Joining se pehle ye sign kar do. Formality hai.
+Bunty (eager, signing): Haan ma'am! Kahan kahan sign karna hai?
+Bunty (months later, shocked): Job chhodni hai toh do lakh bharo? [stamp: BOND MEIN PHANSA]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (smiling, calm): Uncle, abhi shuruaat hai. Kaam seekh rahi hoon, aage badhega. Aap chai loge? [card: "Shuruaat hai, seekh raha hoon" + baat badlo]
-Verma (laughing): Haan, chai lao. [ok: BACH GAYI]
-Bunty (whisper): Das lakh... Ludo King mein.
+Riya (polite, firm): Ma'am, sign se pehle padh loon? Bond kitne saal ka hai, chhodne pe kitna, aur kis training ke badle? [card: Bond: kitne saal + kitne paise + kis cheez ke? Mail pe lo.]
+Malhotra (nodding): Ek saal, sirf training ka kharch. Mail karti hoon. [ok: SAAF DEAL]
+Bunty (whisper): Maine toh phone ki terms bhi kabhi nahi padhi.
 
 --- description
-Relatives poochhe kitna package? Funny reply | Fresher life | Bunty part 23
-Package ka jhooth baat ko aur lamba kar deta hai.
-Number batana zaroori nahi. "Shuruaat hai, seekh raha hoon" bolo aur baat badlo.
+Joining pe service bond sign karne se pehle ye 3 sawaal poocho | Offer letter tips | Bunty part 23
+Bond ka matlab: tay time se pehle job chhodi toh paise bharne pad sakte hain.
+Sign se pehle poocho:
+1. Kitne saal ka bond hai?
+2. Beech mein chhodne pe kitne paise?
+3. Ye paise kis cheez ke badle hain (training ka kharch)?
+Joining day pe nahi, offer ke waqt hi bond ki copy mail pe maango. Doosri jagah se resign karne se pehle padh lo.
 
-Ye video ghar ke group mein bhejo, sab hasenge bhi aur samjhenge bhi.
+Ye video us dost ko bhejo jiski joining aane wali hai.
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#indianrelatives #fresherlife #salary #comedy #fresherjobs
+#servicebond #offerletter #firstjob #fresherjobs #joining

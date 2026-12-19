@@ -1,21 +1,21 @@
 # Bunty part 72, 2027-01-16 evening reel (planned 2026-12-13).
-# cast: bunty malhotra
-# set: 34-office-gate
-hook: BUNTY PART 72: ORIGINAL JAMA KARO
-Malhotra (HR, quick): Joining pe original marksheet jama karo. Do saal baad milegi.
-Bunty (eager): Haan ma'am, abhi deta hoon!
-Bunty (later, panicking): Doosri job lagi, par marksheet unke paas hai! [stamp: PHANS GAYA]
+# cast: bunty verma
+# set: 10-living-room
+hook: BUNTY PART 72: SARKARI JOB KAR LO!
+Verma (papa, stern): Ye private job chhodo. Sarkari ki tayyari karo!
+Bunty (angry, loud): Papa, aap kuch nahi samajhte!
+Verma (hurt, angry): Achha? Toh apne kamre mein jao. [stamp: LADAI]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (polite, firm): Ma'am, original dikha dungi, copy jama karti hoon. Original rakhna zaroori ho toh ye likh ke denge? [card: Original dikhao, copy do + likh ke poocho]
-Malhotra (nodding): Theek hai, copy chalegi. [ok: SAFE]
-Bunty (whisper): Meri marksheet... ab unki ho gayi?
+Riya (calm, respectful): Papa, aapki fikr samajh rahi hoon. Ek saal ye job karke dekhti hoon, har mahine bataungi kya seekha. [card: Fikr samjho + time maango + update do]
+Verma (softening): Theek hai. Ek saal. [ok: PAPA MAAN GAYE]
+Bunty (whisper, cheeky): Papa, mujhe bhi ek saal... sone ke liye chahiye.
 
 --- description
-Joining pe original marksheet jama? Pehle ye poocho | First job tips | Bunty part 72
-Original documents dene se baad mein job badalna mushkil ho sakta hai.
-Original dikhao aur copy do. Rakhna zaroori bolen, toh likh ke maango.
+Ghar wale bole sarkari job karo? Kaise samjhaye | Career talk | Bunty part 72
+Ladne se ghar wale aur zid pakadte hain.
+Unki fikr samjho, ek time maango, aur update dete raho.
 
-Ye video us dost ko bhejo jise iski zaroorat hai.
+Ye video ghar ke group mein bhejo, sab hasenge bhi aur samjhenge bhi.
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#joining #documents #firstjob #fresherjobs #jobtips
+#indianparents #careerchoice #fresherlife #comedy #fresherjobs

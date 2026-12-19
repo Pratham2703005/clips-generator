@@ -1,21 +1,26 @@
-# Bunty part 35, 2026-12-29 morning reel (planned 2026-12-13).
+# Bunty part 35, 2026-12-29 morning reel (rewritten 2026-12-20 for sharper value; rules in scripts/daily/WRITING.md).
+# rewrite: v2
 # cast: bunty arjun
 # set: 16-hostel-room
-hook: BUNTY PART 35: LINKEDIN KHAALI?
-Arjun (scrolling): Bhai, teri LinkedIn pe photo nahi, kuch likha nahi. Bas naam.
-Bunty (casual): Mystery hai bhai. HR khud dhoondhegi.
-Arjun (dry): HR agla profile khol legi. [stamp: SKIPPED]
+# myth: LinkedIn headline mein "Student at XYZ College" theek hai.
+# value: Recruiter skill aur role se search karte hain. Headline: role + 2-3 skills. Aur "Open to work" sirf recruiters ko dikhane ka option.
+hook: BUNTY PART 35: LINKEDIN PE CALL NAHI?
+Bunty (sad, scrolling): Mera LinkedIn kisi recruiter ko dikhta hi nahi. Headline: Student at City College.
+Arjun (recruiter, on laptop, dry): Main "Data Analyst fresher" search karta hoon. Student nahi. [stamp: SEARCH MEIN NAHI]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (clear): Saaf photo lagao. Upar likho: "Fresher, Excel aur data mein kaam dhoond rahi hoon." Neeche do project. [card: Photo + 1 line kya kaam chahiye + 2 project]
-Arjun (impressed): Ab HR ko samajh aayega. [ok: PROFILE READY]
-Bunty (whisper): Toh photo mein... chashma lagaun ya nahi?
+Riya (clear): Headline mein role aur skills: Fresher, Data Analyst, Excel, SQL. Aur Open to work on, sirf recruiters ke liye. [card: Headline: Fresher | Data Analyst | Excel, SQL]
+Arjun (recruiter, interested): Ab mil gayi. Message karta hoon. [ok: RECRUITER AAYA]
+Bunty (whisper): Meri headline... "Future CEO" chalegi?
 
 --- description
-LinkedIn profile kaise banaye? Fresher LinkedIn tips | Job search | Bunty part 35
-Khaali LinkedIn profile dekhke HR aage badh jaati hai.
-Saaf photo, ek line ki tumhe kya kaam chahiye, aur 2 project. Bas itna.
+LinkedIn headline for freshers | Recruiter tumhe kaise dhoondhe | LinkedIn tips | Bunty part 35
+Recruiter LinkedIn pe role aur skill likh ke search karte hain. "Student at college" se tum search mein nahi aate.
+Kya karo:
+1. Headline: "Fresher | Data Analyst | Excel, SQL" (apna role aur sach wali skills).
+2. Open to work on karo. Chaho toh sirf recruiters ko dikhe, ye option bhi hai.
+3. About mein 2 line: kya banaya, aur kis kaam ki job chahiye.
 
-Ye video us dost ko bhejo jise iski zaroorat hai.
+Save karo, aaj hi headline badlo.
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#linkedin #linkedintips #fresherjobs #jobsearch #personalbranding
+#linkedintips #linkedinheadline #fresherjobs #jobsearch #opentowork
