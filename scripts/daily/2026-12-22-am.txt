@@ -1,21 +1,26 @@
-# Bunty part 21, 2026-12-22 morning reel (planned 2026-12-13).
-# cast: bunty arjun
+# Bunty part 21, 2026-12-22 morning reel (rewritten 2026-12-20 for sharper value; rules in scripts/daily/WRITING.md).
+# rewrite: v2
+# cast: bunty malhotra
 # set: 09-bedroom-night
-hook: BUNTY PART 21: 200 JOB, ZERO CALL
-Bunty (proud): Aaj raat do sau jobs pe apply kiya! Ek hi resume se!
-Arjun (sleepy): Call kitni aayi?
-Bunty (sad): Zero. [stamp: ZERO CALLS]
+# myth: Jitni zyada applications, utni zyada calls.
+# value: Kitni nahi, kitni nayi. 1-2 din purani job pe apply karo: "Date posted" / "Freshness" filter.
+hook: BUNTY PART 21: 200 APPLY, 0 CALL?
+Bunty (tired, proud): Raat bhar mein do sau jobs pe apply kar diya!
+Malhotra (HR, on the phone, dry): Ye job teen hafte purani hai. Shortlist ho chuki. [stamp: LATE APPLY]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (calm, clear): Roz paanch job chuno. Har job ke shabd resume mein daalo, phir apply karo. [card: Roz 5 job + resume mein unke shabd]
-Bunty (a week later, shocked): Do interview call aa gaye! [ok: 2 CALLS]
-Arjun (whisper, thinking): Ab main bhi raat ko do sau nahi... paanch karunga.
+Riya (clear): Do sau nahi, roz paanch. Sirf wo jobs jo kal ya aaj post hui. HR shuru ki applications pehle dekhti hai. [card: Filter lagao: "Past 24 hours" ya "Last 1 day". Roz 5 apply.]
+Malhotra (HR, interested): Aaj hi post kiya tha. Kal aa sakti ho? [ok: CALL AAYA]
+Bunty (whisper): Main toh purani jobs ke museum mein apply kar raha tha.
 
 --- description
-200 jobs apply kiye, call nahi aayi? Resume tips | Job search | Bunty part 21
-Ek hi resume har job pe bhejne se call kam aati hai.
-Kam job chuno, aur har job ke shabd resume mein daalo.
+200 applications, zero call? Ye galti mat karo | Job search tips for freshers | Bunty part 21
+Purani job pe tab tak sau log apply kar chuke hote hain, aur HR shortlist bana chuki hoti hai.
+Kya karo:
+1. LinkedIn pe "Date posted: Past 24 hours" filter, Naukri pe "Freshness: Last 1 day".
+2. Roz 5 aisi nayi jobs pe apply. Har ek ke liye resume mein job ke 2-3 shabd daalo.
+3. Company ki career site pe job dikhe toh wahin se apply karo.
 
-Ye video us dost ko bhejo jise iski zaroorat hai.
-"JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+Save karo, kal subah se try karo.
+"JOBS" comment karo, roz ki fresh fresher jobs wale channel ka link DM mein bhej denge.
 
-#jobsearch #resumetips #fresherjobs #jobtips #ats
+#jobsearch #fresherjobs #naukri #linkedinjobs #jobtips

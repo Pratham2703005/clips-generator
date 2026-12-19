@@ -1,20 +1,27 @@
-# Bunty part 31, 2026-12-27 morning reel (planned 2026-12-13).
+# Bunty part 31, 2026-12-27 morning reel (rewritten 2026-12-20 for sharper value; rules in scripts/daily/WRITING.md).
+# rewrite: v2
 # cast: bunty arjun
 # set: 14-college-canteen
-hook: BUNTY PART 31: REFERRAL DE DO BHAI
-Bunty (casual): Arjun bhai, apni company mein job laga do na. Koi bhi.
-Arjun (senior, annoyed): Koi bhi? Resume bhi nahi bheja. [stamp: IGNORE]
+# myth: Senior ko "refer kar do" bolo, ho jaayega.
+# value: Referral form mein job ID daalni padti hai. Job link + ID + resume + 2 line do, senior ka kaam 2 minute ka.
+hook: BUNTY PART 31: REFER KAR DO BHAIYA?
+Bunty (casual, typing): Bhaiya, aapki company mein job hai? Refer kar do please.
+Arjun (senior, busy): Kaunsi job? Job ID ke bina refer hota hi nahi. [stamp: SEEN, NO REPLY]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (polite, clear): Arjun bhaiya, aapki company mein Data Analyst ki job khuli hai. Main fit hoon, resume bhej rahi hoon. Refer kar doge? [card: Kaunsi job + resume + "refer kar doge?"]
-Arjun (smiling): Haan, link bhejo. Aaj kar deta hoon. [ok: REFERRED]
-Bunty (whisper): Bhai... mera samosa ka bill bhi refer kar doge?
+Riya (polite, clear): Bhaiya, Data Analyst, job ID chaar paanch do ek. Link aur resume bhej rahi hoon, do line mein likha hai main kyun fit hoon. [card: Referral msg: job link + job ID + resume + 2 line]
+Arjun (smiling): Bas copy paste karna hai. Aaj kar deta hoon. [ok: REFERRED]
+Bunty (whisper): Mera job ID... Bunty one two three?
 
 --- description
-Senior se referral kaise maange? Referral message tips | Fresher jobs | Bunty part 31
-"Koi bhi job laga do" bolne se senior kuch nahi kar paata.
-Job ka naam, apna resume aur ek seedha sawaal bhejo.
+Referral kaise maange? Ye message bhejo | Referral tips for freshers | Bunty part 31
+Company ke referral form mein senior ko job ID daalni padti hai. "Koi bhi job" pe refer hota hi nahi.
+Message mein bhejo:
+1. Job ka link aur job ID (career site pe job ke page pe likha hota hai)
+2. Resume PDF
+3. Do line: tum is job ke liye kyun fit ho
+Senior ka kaam 2 minute ka ho jaata hai, toh woh refer kar deta hai.
 
-Ye video us dost ko bhejo jise iski zaroorat hai.
+Save karo, referral maangte waqt kaam aayega.
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#referral #jobsearch #fresherjobs #networking #jobtips
+#referral #jobsearch #fresherjobs #linkedin #jobtips

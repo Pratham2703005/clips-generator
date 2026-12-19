@@ -1,20 +1,24 @@
-# Bunty part 38, 2026-12-30 evening reel (planned 2026-12-13).
+# Bunty part 38, 2026-12-30 evening reel (rewritten 2026-12-20 for sharper value; rules in scripts/daily/WRITING.md).
+# rewrite: v2
 # cast: bunty verma
 # set: 17-cyber-cafe
-hook: BUNTY PART 38: LOGOUT KIYA?
-Bunty (happy, leaving): Resume bhej diya! Chalo uncle, bye!
-Verma (cafe uncle, looking at screen): Beta, tumhara email toh khula hi reh gaya. [stamp: KHATRA]
+# myth: Cyber cafe mein kaam karke bas tab band kar do.
+# value: "Save password?" pe Never dabao, incognito window kholo, aur Downloads se apna resume/Aadhaar PDF delete karo.
+hook: BUNTY PART 38: CYBER CAFE MEIN PASSWORD?
+Bunty (rushing): Uncle, form bhar diya, main chala! Tab band kar diya.
+Verma (cafe uncle, next customer clicks): Arre, inka email abhi bhi khula hai. Password bhi save hai! [stamp: ACCOUNT KHULA]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (careful): Resume bhej diya. Ab kaam khatam. Email se logout, download ki file delete, phir browser band. [card: Logout + file delete + browser band]
-Verma (pleased): Samajhdaar ho. [ok: SAFE]
-Bunty (whisper): Uncle... aapne kuch padha toh nahi?
+Riya (careful): Pehle incognito window. "Save password" pe Never. Jaate waqt Downloads se apna resume aur Aadhaar delete. [card: Cafe mein: incognito + password Never + Downloads delete]
+Verma (cafe uncle, smiling): Isse kehte hain safe. [ok: SAFE]
+Bunty (whisper): Uncle, mera Aadhaar... kitne log dekh chuke?
 
 --- description
-Cyber cafe mein email logout karo | Online safety | Fresher tips | Bunty part 38
-Cyber cafe mein khula email koi bhi khol sakta hai.
-Logout karo, apni file delete karo, aur browser band karke niklo.
+Cyber cafe mein form bharte waqt ye 3 kaam karo | Online safety for job seekers | Bunty part 38
+1. Incognito window kholo (Ctrl + Shift + N). Band karne pe login khud hat jaata hai.
+2. Browser "Save password?" pooche, toh Never dabao.
+3. Jaane se pehle Downloads folder se apna resume, Aadhaar, marksheet ka PDF delete karo, aur Recycle Bin bhi khaali.
 
-Ye video us dost ko bhejo jise iski zaroorat hai.
+Save karo, agli baar cafe jaane se pehle kaam aayega.
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#cybersafety #onlinesafety #fresherjobs #jobtips #comedy
+#cybersafety #onlinesafety #jobform #fresherjobs #aadhaar

@@ -1,21 +1,28 @@
-# Bunty part 29, 2026-12-26 morning reel (planned 2026-12-13).
-# cast: bunty verma
-# set: 13-placement-cell
-hook: BUNTY PART 29: YE EMAIL ID?
-Verma (placement sir, reading): Email ID... cutebunty420 at gmail?
-Bunty (proud): Haan sir, cool hai na?
-Verma (dry): Company ko bhi aisa hi lagega. [stamp: NOT SERIOUS]
+# Bunty part 29, 2026-12-26 morning reel (rewritten 2026-12-20 for sharper value; rules in scripts/daily/WRITING.md).
+# rewrite: v2
+# cast: bunty arjun
+# set: 43-garage-startup
+# myth: Free internship mein experience milega, bas haan bol do.
+# value: Free kaam ki 3 sharten likh ke lo: kitne hafte, kya kaam, end mein letter. Bina end date = red flag.
+hook: BUNTY PART 29: STIPEND NAHI, EXPERIENCE MILEGA?
+Arjun (founder, smooth): Stipend nahi hai, par experience milega. Kal se aa jao.
+Bunty (eager): Haan sir! Kal se pakka!
+Arjun (six months later): Bas thoda aur, phir dekhte hain. [stamp: 6 MAHINE FREE]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (clear): Sir, naam aur surname se nayi ID banayi hai. riya.sharma at gmail. Resume aur form, sab mein yahi. [card: Email ID = naam.surname@gmail.com]
-Verma (pleased): Ye professional hai. [ok: SAHI ID]
-Bunty (whisper, sad): Par cutebunty420... mera bachpan tha.
+Riya (clear): Sir, kitne hafte? Main kis kaam pe rahungi? Aur end mein experience letter milega? Ye mail pe likh denge? [card: Free internship? Hafte + kaam + letter, mail pe likh ke]
+Arjun (nodding): Aath hafte, marketing. Mail karta hoon. [ok: CLEAR DEAL]
+Bunty (whisper): Mera experience... chai banana tha.
 
 --- description
-Professional email ID kaise banaye? Resume tips | Placement | Bunty part 29
-Ajeeb email ID dekhke HR pehle hi seriously lena band kar deti hai.
-Naam aur surname se ek simple ID banao, aur har form mein wahi likho.
+Unpaid internship lene se pehle ye 3 sharten likh ke lo | Internship tips | Bunty part 29
+"Experience milega" achha lagta hai, par bina end date ke free kaam mahino chal sakta hai.
+Mail pe likh ke lo:
+1. Kitne hafte (end date).
+2. Tum kis kaam pe rahoge.
+3. End mein experience letter ya certificate.
+Koi bhi baat likhne se mana kare, toh ye red flag hai.
 
-Save karo, interview se pehle kaam aayega.
+Ye video us dost ko bhejo jo free internship join karne wala hai.
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#resumetips #emailid #placement #fresherjobs #interviewtips
+#internship #unpaidinternship #fresherjobs #startupjobs #careeradvice
