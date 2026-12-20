@@ -1,21 +1,26 @@
-# Bunty part 34, 2026-12-28 evening reel (planned 2026-12-13).
+# Bunty part 34, 2026-12-28 evening reel (rewritten 2026-12-20 for sharper value; rules in scripts/daily/WRITING.md).
+# rewrite: v2
 # cast: bunty malhotra
 # set: 15-library
-hook: BUNTY PART 34: ATTENTION TO DETAIL?
-Malhotra (reading, dry): Skills: attention to detial. D-E-T-I-A-L.
-Bunty (proud): Haan ma'am, bahut dhyaan rakhta hoon!
-Malhotra (deadpan): Dikh raha hai. [stamp: SPELLING MISTAKE]
+# myth: Ek achha resume banao, har job pe wahi bhejo.
+# value: Job post ke shabd hi resume mein likho. JD mein "MS Excel", tumne "spreadsheets" likha, toh search mein match nahi hota.
+hook: BUNTY PART 34: EK RESUME, SAU JOBS?
+Bunty (proud): Ek hi resume sau jagah bheja. Sab mein "spreadsheets aata hai" likha hai.
+Malhotra (HR, searching, dry): Maine "MS Excel" search kiya. Tum aaye hi nahi. [stamp: MATCH NAHI]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (clear): Ma'am, bhejne se pehle resume zor se padha, aur ek dost ko bhi padhwaya. [card: Bhejne se pehle zor se padho + dost se check]
-Malhotra (nodding): Saaf resume. Achha. [ok: SHORTLISTED]
-Bunty (whisper): Ma'am, wo spelling... design thi.
+Riya (clear): Job post mein "MS Excel" likha hai, toh resume mein bhi wahi shabd. HR wahi shabd search karti hai. [card: Job post ke shabd hi resume mein likho (jo sach ho)]
+Malhotra (HR, pleased): Ye mil gayi. [ok: MATCH]
+Bunty (whisper): Main toh synonyms se smart dikh raha tha.
 
 --- description
-Resume mein spelling mistake | Resume tips for freshers | Bunty part 34
-Ek spelling mistake se lagta hai tumne resume dhyaan se nahi banaya.
-Bhejne se pehle zor se padho, aur kisi dost se ek baar check karwao.
+Har job ke liye resume kaise badle? Resume keywords | Resume tips for freshers | Bunty part 34
+HR aur software resume mein wahi shabd dhoondhte hain jo job post mein likhe hain.
+Kya karo (har application pe 5 minute):
+1. Job post se 3-4 skill wale shabd chuno (jaise "MS Excel", "SQL", "customer handling").
+2. Jo sach mein aata hai, wahi shabd resume mein usi tarah likho.
+3. Jo nahi aata, woh mat likho. Interview mein wahi poocha jaayega.
 
-Save karo, interview se pehle kaam aayega.
+Save karo, agli application pe kaam aayega.
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#resumetips #resume #fresherjobs #jobsearch #interviewcomedy
+#resumekeywords #resumetips #fresherjobs #jobsearch #atsresume

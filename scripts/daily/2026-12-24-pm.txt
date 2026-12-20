@@ -1,20 +1,24 @@
-# Bunty part 26, 2026-12-24 evening reel (planned 2026-12-13).
+# Bunty part 26, 2026-12-24 evening reel (rewritten 2026-12-20 for sharper value; rules in scripts/daily/WRITING.md).
+# rewrite: v2
 # cast: bunty verma
 # set: 11-kitchen-morning
-hook: BUNTY PART 26: MARKSHEET KAHAN HAI?
-Bunty (panicking): Mummy! Meri marksheet kahan hai? Interview ka time ho gaya!
-Verma (papa, shouting): Kal raat kya kar raha tha? [stamp: LATE]
+# myth: Marksheet kho gayi toh duplicate ke liye mahina lagega.
+# value: DigiLocker mein board/university ki marksheet official copy hoti hai, original jitni maani jaati hai.
+hook: BUNTY PART 26: MARKSHEET KHO GAYI?
+Verma (papa, worried): Kal joining hai, aur tumhari baarahvi ki marksheet nahi mil rahi!
+Bunty (panicking): Papa, duplicate mein toh mahina lagega! [stamp: JOINING ATKI]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (calm, clear): Raat ko hi ek file bana li. Resume ki do copy, marksheet, ID aur photo. Subah bas uthao aur niklo. [card: Raat ko file: resume, marksheet, ID, photo]
-Verma (proud): Ye hui na baat. [ok: READY]
-Bunty (whisper): Marksheet mil gayi... papa ke ladoo ke dabbe ke neeche.
+Riya (calm): DigiLocker kholo. CBSE aur kai boards ki marksheet wahan milti hai, aur wo original jitni hi maani jaati hai. [card: Marksheet nahi mil rahi? DigiLocker app kholo.]
+Verma (papa, relieved): Phone mein hi mil gayi! [ok: JOINING PAKKI]
+Bunty (whisper): Papa, dasvi wali mat kholna.
 
 --- description
-Interview ke din kya le jaaye? Documents checklist | Interview tips | Bunty part 26
-Interview wali subah cheezein dhundhne mein time aur dimaag dono jaate hain.
-Raat ko ek file bana lo: resume ki 2 copy, marksheet, ID, photo.
+Marksheet kho gayi? DigiLocker se download karo | Joining documents | Bunty part 26
+DigiLocker sarkari app hai. Aadhaar se login karo, "Issued Documents" mein apna board ya university chuno.
+CBSE aur kai state boards aur universities ki marksheet wahan seedha milti hai. DigiLocker ke documents original jitne maane jaate hain.
+Joining se pehle ek baar check kar lo tumhare documents wahan hain ya nahi. Kuch companies phir bhi original dekhna chahengi, toh duplicate ka form bhi bhar do.
 
-Save karo, interview se pehle kaam aayega.
+Save karo, joining se pehle kaam aayega.
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#interviewprep #interviewtips #fresherjobs #documents #comedy
+#digilocker #marksheet #joining #documents #fresherjobs

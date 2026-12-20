@@ -1,21 +1,25 @@
-# Bunty part 18, 2026-12-20 evening reel (planned 2026-12-13).
+# Bunty part 18, 2026-12-20 evening reel (rewritten 2026-12-20 for sharper value; rules in scripts/daily/WRITING.md).
+# rewrite: v2
 # cast: bunty malhotra
 # set: 07-gd-room
-hook: BUNTY PART 18: GD MEIN CHUP?
-Malhotra (dry): Bunty, aapne poore GD mein kuch nahi bola.
-Bunty (shy, quiet): Ma'am, sab achha bol rahe the. Mujhe darr lag raha tha.
-Malhotra (dry): Toh humein pata kaise chalega? [stamp: ZERO MARKS]
+# myth: GD mein shuru mein nahi bol paaye toh mauka gaya.
+# value: End mein summary karne wala bhi gina jaata hai. Ready line: "Hum teen baat pe aaye..."
+hook: BUNTY PART 18: CHUP RAHE? SUMMARY BOLO
+Malhotra (announcing): Time khatam. Koi kuch aur bolna chahega?
+Bunty (shy, quiet): Nahi ma'am... sab ne bol diya.
+Malhotra (writing, cold): Poore GD mein ek shabd nahi. [stamp: ZERO MARKS]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (steady, clear): Main shuru karti hoon. Online padhai matlab ghar baithe class. Iska ek fayda hai, time bachta hai. [card: Pehle bolo: topic ka matlab + ek example]
-Malhotra (impressed): Shuruaat ki. Achha. [ok: NOTICED]
-Bunty (whisper, proud): Maine bhi bola tha... dil mein.
+Riya (steady, clear): Ma'am, main summary karti hoon. Hum teen baat pe aaye: time bachta hai, net ki dikkat hai, aur dono saath chal sakte hain. [card: GD mein chup rahe? End mein bolo: "Hum 3 baat pe aaye..."]
+Malhotra (impressed): Sabko suna, sabko joda. [ok: NOTICED]
+Bunty (whisper, cheeky): Meri summary: sab ne achha bola.
 
 --- description
-GD mein darr lagta hai? Group discussion tips | Placement | Bunty part 18
-Chup rehne se HR ko tumhare baare mein kuch pata nahi chalta.
-Sabse aasaan: shuru mein bolo, topic ka matlab aur ek example.
+GD mein bol nahi paaye? Summary karo | Group discussion tips | Placement | Bunty part 18
+Shuru mein bolna mushkil lage toh end ka mauka lo. GD ke end mein summary karne wala dikhata hai ki usne sabko suna.
+Ready line: "Hum teen baat pe aaye: pehla..., doosra..., teesra..."
+Tip: GD ke time har bolne wale ka ek point chhote mein likhte jao. Summary wahi se banegi.
 
-Save karo, interview se pehle kaam aayega.
+Save karo, placement se pehle kaam aayega.
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#groupdiscussion #gdtips #placement #fresherjobs #confidence
+#groupdiscussion #gdtips #placement #fresherjobs #interviewtips

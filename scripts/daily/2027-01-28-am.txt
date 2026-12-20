@@ -1,21 +1,21 @@
 # Bunty part 95, 2027-01-28 morning reel (planned 2026-12-13).
 # cast: bunty malhotra
-# set: 52-salary-accounts
-hook: BUNTY PART 95: CTC VS IN HAND
-Malhotra (HR): Aapka CTC teen lakh saath hazaar hai.
-Bunty (dreamy): Matlab har mahine tees hazaar! Bike le leta hoon!
-Bunty (first salary day, shocked): Sirf chhabbees hazaar? [stamp: KAM AAYA]
+# set: 08-video-call-home
+hook: BUNTY PART 95: ONLINE INTERVIEW
+Malhotra (on the call): Bunty, apne baare mein batao.
+Bunty (shouting over noise): Ma'am, main... MUMMY, COOKER BAND KARO!
+Malhotra (pained): Aapki awaaz nahi, cooker aa raha hai. [stamp: NOISE]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (clear): Ma'am, CTC samajh gayi. Har mahine haath mein kitna aayega? Aur kya kya katega, likh ke batayenge? [card: CTC nahi, "haath mein kitna?" poocho]
-Malhotra (nodding): Sahi sawaal. Breakup bhejti hoon. [ok: CLEAR]
-Bunty (whisper): Bike ki jagah... cycle?
+Riya (calm, clear): Ma'am, main shaant kamre mein hoon. Earphone laga hai, camera on hai. Shuru karein? [card: Shaant kamra + earphone + camera on + net check]
+Malhotra (smiling): Bilkul saaf. Shuru karte hain. [ok: CLEAR]
+Bunty (whisper, scared): Cooker ki teesri seeti aa gayi...
 
 --- description
-CTC vs in hand salary | Fresher salary samjho | Offer letter tips | Bunty part 95
-CTC mein PF, tax aur dusri cheezein judti hain, haath mein kam aata hai.
-Offer pe poocho: har mahine haath mein kitna aayega?
+Online interview tips | Video interview mistakes | Fresher jobs | Bunty part 95
+Online interview mein shor aur kat-ti awaaz sabse pehle number kaatti hai.
+Shaant kamra, earphone, camera on, aur net pehle check karo.
 
-Ye video us dost ko bhejo jise iski zaroorat hai.
+Save karo, interview se pehle kaam aayega.
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#ctc #inhandsalary #salary #offerletter #fresherjobs
+#onlineinterview #videointerview #interviewtips #fresherjobs #interviewcomedy

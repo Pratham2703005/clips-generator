@@ -43,3 +43,18 @@ def test_two_reels_a_day_share_a_set():
     assert all(len(s) == 1 for s in by_day.values()), {d: s for d, s in by_day.items() if len(s) != 1}
     uses = Counter(next(iter(s)) for s in by_day.values())
     assert max(uses.values()) == 1, "a set comes back before every other set was used"
+
+
+def test_rewritten_scripts_name_the_myth_and_the_value():
+    """Scripts marked '# rewrite: v2' (2026-12-20, scripts/daily/WRITING.md) say what common belief Bunty acts out and
+    what specific thing the viewer learns, and keep the on-screen card short enough for about 3 lines."""
+    v2 = [p for p in sorted(DAILY.glob("*.txt")) if head(p.read_text(encoding="utf-8"), "rewrite") == "v2"]
+    assert v2, "no rewritten scripts"
+    for p in v2:
+        text = p.read_text(encoding="utf-8")
+        myth, value = head(text, "myth"), head(text, "value")
+        assert len(myth.split()) >= 4 and len(value.split()) >= 6, f"{p.name}: '# myth:' and '# value:' lines"
+        card = re.search(r"\[card: ([^\]]+)\]", text).group(1)
+        assert len(card) <= 60, f"{p.name}: card is {len(card)} characters"
+        hook = re.search(r"^hook: *(.+)$", text, re.M).group(1)
+        assert re.match(r"BUNTY PART \d+: \S", hook), f"{p.name}: hook {hook!r}"

@@ -1,21 +1,21 @@
 # Bunty part 60, 2027-01-10 evening reel (planned 2026-12-13).
-# cast: bunty verma
-# set: 28-coaching-class
-hook: BUNTY PART 60: 100% JOB GUARANTEE
-Verma (salesman, smooth): Do lakh do, hundred percent job guarantee!
-Bunty (excited): Abhi paise bharta hoon!
-Verma (six months later, vague): Job? Wo toh aapki mehnat pe hai. [stamp: PAISE GAYE]
+# cast: bunty arjun
+# set: 12-college-class
+hook: BUNTY PART 60: PROJECT SAMJHAO
+Arjun (curious): Apna project samjhao. Login kaise kaam karta hai?
+Bunty (sweating): Sir... wo... YouTube wale bhaiya ne kiya tha...
+Arjun (deadpan): Toh unko hire kar lete hain. [stamp: COPY]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (careful): Sir, guarantee likh ke denge? Aur pichhle batch ke teen students ka number dijiye, main baat karungi. [card: Guarantee likh ke + purane students se baat]
-Verma (nervous): Wo... number private hai. [ok: BACH GAYI]
-Bunty (whisper): Sir, mere do lakh... ka bhi guarantee hai?
+Riya (honest, clear): Sir, video se seekha. Par login maine khud badla, OTP daala. Dikhati hoon kaise. [card: Kahan se seekha + khud kya badla]
+Arjun (nodding): Seekha bhi, badla bhi. Achha. [ok: SELECTED]
+Bunty (whisper, hopeful): Sir, main bhaiya ka number de doon?
 
 --- description
-100% job guarantee course? Pehle ye check karo | Course scam alert | Bunty part 60
-"Hundred percent job guarantee" sunke turant paise mat bharo.
-Guarantee likh ke maango, aur purane students se khud baat karo.
+Copy kiya project pakda gaya | Project interview questions | Bunty part 60
+Copy kiya project interview mein ek sawaal mein pakda jaata hai.
+Seekhna galat nahi. Par khud kuch badlo, aur woh samjhana aana chahiye.
 
-Ye video us dost ko bhejo jise iski zaroorat hai.
+Save karo, interview se pehle kaam aayega.
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#coursescam #placementguarantee #fresherjobs #jobscam #careeradvice
+#collegeprojects #techinterview #fresherjobs #interviewtips #placement

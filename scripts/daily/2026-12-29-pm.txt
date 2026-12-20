@@ -1,20 +1,27 @@
-# Bunty part 36, 2026-12-29 evening reel (planned 2026-12-13).
+# Bunty part 36, 2026-12-29 evening reel (rewritten 2026-12-20 for sharper value; rules in scripts/daily/WRITING.md).
+# rewrite: v2
 # cast: bunty arjun
 # set: 16-hostel-room
-hook: BUNTY PART 36: INTERVIEW KE KAPDE
-Bunty (proud): Bhai, ye shirt pehen ke jaaunga. Party wali, chamakdaar!
-Arjun (shocked): Bhai, interview hai, shaadi nahi. [stamp: GALAT KAPDE]
+# myth: Resume mail karna hai toh bas attach karke bhej do.
+# value: Subject mein role + job ID + naam, body mein 3 line, file ka naam "Naam_Resume.pdf". Khaali mail aksar khulta hi nahi.
+hook: BUNTY PART 36: KHAALI MAIL MEIN RESUME?
+Bunty (typing fast): Subject khaali, body khaali, resume final final two dot pdf. Send!
+Arjun (HR, inbox, dry): Na subject, na naam. Ye kaun hai? [stamp: MAIL IGNORE]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (calm, clear): Halke rang ki saaf shirt, press ki hui. Simple pant, saaf joote. Bas. [card: Saaf + press + simple = interview ke kapde]
-Arjun (nodding): Ye kaam ki baat hai. [ok: READY]
-Bunty (whisper): Toh chamakdaar shirt... shaadi ke liye bacha leta hoon.
+Riya (clear): Subject: Application for Data Analyst, job ID, aur mera naam. Neeche teen line, aur file ka naam Riya underscore Resume. [card: Subject: Role + Job ID + Naam. File: Naam_Resume.pdf]
+Arjun (HR, opening): Ek nazar mein samajh aaya. [ok: MAIL KHULA]
+Bunty (whisper): Final final two... asli final tha.
 
 --- description
-Interview mein kya pehne? Interview dress tips for freshers | Bunty part 36
-Interview mein kapde se pehla impression banta hai.
-Mehenge kapde nahi chahiye. Saaf, press kiye hue aur simple, bas.
+Resume email kaise bheje? Subject line aur format | Job application email | Bunty part 36
+Kya likho:
+Subject: Application for Data Analyst (Job ID 4521) - Riya Sharma
+Body (3 line):
+"Namaste, main Data Analyst role ke liye apply kar rahi hoon. Maine Excel aur SQL se ek sales dashboard banaya hai (link). Resume attached hai. Thank you."
+File ka naam: Riya_Sharma_Resume.pdf
+Bas apna naam, role aur kaam badlo.
 
-Save karo, interview se pehle kaam aayega.
+Save karo, agla resume mail bhejne se pehle kaam aayega.
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#interviewtips #interviewdress #fresherjobs #firstimpression #comedy
+#jobapplication #resumeemail #fresherjobs #emailtips #jobtips

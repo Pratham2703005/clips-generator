@@ -1,20 +1,26 @@
-# Bunty part 22, 2026-12-22 evening reel (planned 2026-12-13).
-# cast: bunty arjun
+# Bunty part 22, 2026-12-22 evening reel (rewritten 2026-12-20 for sharper value; rules in scripts/daily/WRITING.md).
+# rewrite: v2
+# cast: bunty verma
 # set: 09-bedroom-night
-hook: BUNTY PART 22: RAAT KE 2 BAJE
-Bunty (laughing): Bas ek aur reel... bas ek aur...
-Arjun (yawning): Bhai, kal interview hai. Do baj gaye. [stamp: NEEND GAYI]
+# myth: Interview se pehle raat ko sau sawaal ratt lo.
+# value: Interview mail mein interviewer ka naam hota hai. LinkedIn pe dekho uski team kya karti hai, aur us pe ek baat taiyar rakho.
+hook: BUNTY PART 22: RAAT BHAR RATTA?
+Bunty (sleepy, reading): Kal interview hai. Raat bhar sau sawaal ratt leta hoon.
+Verma (next day, interviewer, dry): Hamari team kya kaam karti hai, pata hai?
+Bunty (blank): Sir... company badi hai? [stamp: KHAALI TAYYARI]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (calm, clear): Phone door rakho. Kal ke teen sawaal ek baar bolke practice karo. Gyarah baje so jao. [card: Interview se pehle raat: 3 sawaal + time pe neend]
-Arjun (relieved): Fresh dimaag, achhe jawaab. [ok: READY]
-Bunty (whisper, guilty): Toh... ye reel bhi band karun?
+Riya (clear): Sir, mail mein aapka naam tha. LinkedIn pe dekha, aapki team payment app pe kaam karti hai. Maine app use karke dekha. [card: Mail mein interviewer ka naam? LinkedIn pe uski team dekho]
+Verma (impressed): Tayyari karke aayi ho. [ok: IMPRESSED]
+Bunty (whisper): Maine LinkedIn pe bas apni photo badli thi.
 
 --- description
-Interview se pehle raat kya kare? Interview prep | Fresher tips | Bunty part 22
-Neend poori na ho toh interview mein dimaag nahi chalta.
-Raat ko 3 sawaal practice karo aur time pe so jao.
+Interview se pehle raat ko kya kare? Interviewer ko LinkedIn pe dekho | Interview tips | Bunty part 22
+Sau sawaal ratne se zyada kaam aata hai ye: interview mail mein interviewer ka naam dhoondo.
+LinkedIn pe dekho woh kis team mein hai aur kya kaam karti hai. Company ka product ek baar khud use karo.
+Interview mein ek line bolo: "Maine dekha aapki team ... pe kaam karti hai."
+Phir time pe so jao.
 
-Save karo, interview se pehle kaam aayega.
+Save karo, agle interview se pehle wali raat kaam aayega.
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#interviewprep #interviewtips #fresherjobs #studentlife #comedy
+#interviewtips #interviewpreparation #linkedin #fresherjobs #hrinterview
