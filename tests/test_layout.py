@@ -3,7 +3,9 @@ reels. Nothing here renders or opens Chrome."""
 
 from __future__ import annotations
 
-from conftest import load
+import tomllib
+
+from conftest import ROOT, load
 
 vc = load("tools/visual-capture/capture.py")
 cp = load("tools/composer/compose.py")
@@ -145,3 +147,15 @@ def test_opener_and_music_bed(tmp_path):
         assert len(opener) == 1 and got[opener[0]] == (0.6, -6)
         picked.add(opener[0])
     assert picked == {"open_a", "open_b"}
+
+
+def test_series_name_is_a_small_line_above_the_hook():
+    # 2026-12-23: "BUNTY PART 15:" took a third of the big card, and means nothing to a new viewer in the Shorts feed
+    cfg = tomllib.loads((ROOT / "tools/composer/config.toml").read_text(encoding="utf-8"))
+    tl = {"lines": [{"index": 0, "speaker": "bunty", "text": "Hi", "start": 0.0, "end": 1.0, "words": [{"word": "Hi", "start": 0.0, "end": 1.0}]}]}
+    script = {"hook_card": "BUNTY PART 15: CHHUTTI KAISE MAANGE?", "lines": [{"text": "Hi"}]}
+    ass, _ = cp.make_overlay(script, tl, cfg)
+    assert "{\\fs52}BUNTY PART 15\\N{\\fs104}CHHUTTI KAISE MAANGE?" in ass
+    assert "topic,,0,0,0,,{\\fad(150,120)}CHHUTTI" in ass or "topic" not in ass.split("[Events]")[1]
+    cfg["overlay"]["series_size"] = 0
+    assert "BUNTY PART 15: CHHUTTI KAISE MAANGE?" in cp.make_overlay(script, tl, cfg)[0]

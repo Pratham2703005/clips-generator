@@ -5,7 +5,7 @@
 # myth: Resume mail karna hai toh bas attach karke bhej do.
 # value: Subject mein role + job ID + naam, body mein 3 line, file ka naam "Naam_Resume.pdf". Khaali mail aksar khulta hi nahi.
 hook: BUNTY PART 36: KHAALI MAIL MEIN RESUME?
-Bunty (typing fast): Subject khaali, body khaali, resume final final two dot pdf. Send!
+Bunty (typing fast): Resume final final two. Send!
 Arjun (HR, inbox, dry): Na subject, na naam. Ye kaun hai? [stamp: MAIL IGNORE]
 Riya (calm, firm): Ruko! Phir se. [rewind]
 Riya (clear): Subject: Application for Data Analyst, job ID, aur mera naam. Neeche teen line, aur file ka naam Riya underscore Resume. [card: Subject: Role + Job ID + Naam. File: Naam_Resume.pdf]

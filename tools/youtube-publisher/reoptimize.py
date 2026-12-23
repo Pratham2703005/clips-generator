@@ -108,9 +108,31 @@ def match(video_title: str, eps: list[dict]) -> dict | None:
     return None
 
 
+def fix_dm_lines(token: str, videos: list[dict], line: str, apply: bool) -> int:
+    """2026-12-23: takes the Instagram-only "comment JOBS, we DM the link" line out of the public Shorts. videos.update
+    clears any snippet field it isn't sent, so everything else goes back exactly as it was."""
+    n = 0
+    for video in videos:
+        sn = video["snippet"]
+        new = pub.no_dm(sn.get("description", ""), line)
+        if video.get("status", {}).get("privacyStatus") != "public" or new == sn.get("description", ""):
+            continue
+        n += 1
+        print(f"{video['id']}  {sn['title']}")
+        if apply:
+            keep = {k: sn[k] for k in ("title", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage") if k in sn}
+            with pub.request(f"{API}/videos?part=snippet", json.dumps({"id": video["id"], "snippet": {**keep, "description": new}}).encode(),
+                             {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}, method="PUT"):
+                pass
+    print(f"{n} descriptions {'updated' if apply else 'to update (dry run: nothing written)'}")
+    return n
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--apply", action="store_true", help="write the changes (default: only show them)")
+    p.add_argument("--dm-line", action="store_true", help="only replace the line that promises a DM (config dm_line) in the "
+                                                          "live descriptions; titles and tags stay as they are")
     p.add_argument("--config", type=Path, default=HERE / "config.toml")
     a = p.parse_args()
     cfg = tomllib.loads(a.config.read_text(encoding="utf-8"))
@@ -119,6 +141,9 @@ def main() -> None:
     CHANNEL_ID = yt.get("channel_id", "")
     pub.load_env_files([(a.config.resolve().parent / f).resolve() for f in yt.get("env_files", [])])
     token = pub.access_token(yt)
+    if a.dm_line:
+        fix_dm_lines(token, uploads(token), v["dm_line"], a.apply)
+        return
     eps = episodes()
     changed = unmatched = 0
     for video in uploads(token):

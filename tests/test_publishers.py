@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import json
+import re
+import tomllib
 from datetime import datetime, timezone
 
 import pytest
 
-from conftest import load
+from conftest import ROOT, load
 
 ig = load("tools/instagram-publisher/publish.py")
 fb = load("tools/facebook-publisher/publish.py")
@@ -462,3 +464,51 @@ def test_dm_role_words(text, want):
     from conftest import ROOT
     dm_cfg = tomllib.loads((ROOT / "tools/instagram-dm/config.toml").read_text(encoding="utf-8"))["dm"]
     assert igdm.wants_link(text, dm_cfg["keywords"], True, dm_cfg["role_words"]) is want
+
+
+# ---------- 2026-12-23: the YouTube channel review ----------
+
+def test_youtube_title_is_short_and_says_things_once():
+    yt = load("tools/youtube-publisher/publish.py")
+    t = yt.short_title("Bunty part 15: chhutti kaise maange?", "Office mein chhutti kaise maange? Leave tips | First job | Bunty part 15", 60)
+    assert t == "Office mein chhutti kaise maange? Leave tips | First job"  # no series name, no repeated hook
+    assert yt.short_title("Bunty part 20: PF mat nikalo", "PF nikaale ya transfer kare? | Job change", 60) == "PF nikaale ya transfer kare? | PF mat nikalo | Job change"
+    long = "Joining pe service bond sign karne se pehle ye 3 sawaal poocho"
+    assert yt.short_title("Bond?", f"{long} | Offer letter tips", 60) == long
+    assert yt.short_title("x", "Bunty part 3", 60) == ""
+
+
+def test_youtube_never_promises_a_dm():
+    yt = load("tools/youtube-publisher/publish.py")
+    v = tomllib.loads((ROOT / "tools/youtube-publisher/config.toml").read_text(encoding="utf-8"))["video"]
+    for p in (ROOT / "scripts/daily").glob("*.txt"):
+        desc = yt.no_dm(p.read_text(encoding="utf-8").split("--- description")[1].strip(), v["dm_line"])
+        assert not re.search(r"\bDM\b", desc) and desc.count(v["dm_line"]) == 1, p.name
+    assert yt.no_dm("a\nlink DM mein", "") == "a\nlink DM mein"
+
+
+def test_dm_line_fix_keeps_every_other_field(monkeypatch):
+    ro = load("tools/youtube-publisher/reoptimize.py")
+    sent = []
+
+    class Reply:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+    monkeypatch.setattr(ro.pub, "request", lambda url, data, headers, method: sent.append(json.loads(data)) or Reply())
+    sn = {"title": "T", "description": "one\nlink DM mein\n#x", "tags": ["a"], "categoryId": "27", "defaultLanguage": "hi", "channelId": "c"}
+    videos = [{"id": "1", "snippet": sn, "status": {"privacyStatus": "public"}},
+              {"id": "2", "snippet": sn, "status": {"privacyStatus": "private"}},
+              {"id": "3", "snippet": {**sn, "description": "fine"}, "status": {"privacyStatus": "public"}}]
+    assert ro.fix_dm_lines("t", videos, "NEW", False) == 1 and sent == []  # dry run writes nothing
+    ro.fix_dm_lines("t", videos, "NEW", True)
+    assert sent == [{"id": "1", "snippet": {"title": "T", "tags": ["a"], "categoryId": "27", "defaultLanguage": "hi", "description": "one\nNEW\n#x"}}]
+
+
+def test_review_groups_openers():
+    rv = load("tools/youtube-publisher/review.py")
+    words = rv.first_lines()
+    assert len(words) >= 90 and words[15] == 5  # "Sir, kal nahi aaunga. Bye."
+    vid = lambda i, part: {"id": i, "status": {"privacyStatus": "public"}, "snippet": {"publishedAt": "2026-12-19T01:00:00Z", "title": i, "description": f"x | Bunty part {part}"}}
+    stats = {"a": {"views": 1000, "engagedViews": 400}, "b": {"views": 1000, "engagedViews": 200}, "c": {"views": 50, "engagedViews": 50}}
+    rows = rv.rows_of([vid("a", 1), vid("b", 2), vid("c", 1), vid("d", 1)], stats, {1: 5, 2: 9}, "2026-12-01")
+    assert rv.opener_groups(rows) == {"short": [0.4], "long": [0.2]}  # c: too few views, d: no analytics yet

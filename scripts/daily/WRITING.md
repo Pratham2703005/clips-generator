@@ -33,6 +33,10 @@ each gave a named method, a sample line or a fact the viewer didn't have.
 6. **Description = the long version.** The save-worthy part: the exact steps (1, 2, 3), the filter names, the template
    text, the helpline. This is what people come back for.
 
+7. **Line 1 in 5 words or fewer (a test, 2026-12-23).** Open on the mistake or the offer itself, no scene-setting
+   ("Topic hai...", "Time khatam..."). On 12 YouTube Shorts, a first line that took longer to say went with fewer people
+   staying (rank correlation -0.68); the four 5-word openers kept 38-43%, the 7-word ones 22-35%. 24-30 Dec tests it: `python tools/youtube-publisher/review.py`.
+
 ## Facts
 
 - Only things that are true across India and checkable. Give money as ranges with "lagbhag" and "company pe depend".

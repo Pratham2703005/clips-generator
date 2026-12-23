@@ -379,7 +379,13 @@ def make_overlay(script: dict, timeline: dict, cfg: dict, busy: list[tuple[float
     events, cues = [], []
     lines = timeline["lines"]
     # hook card: words land one by one in the first ~1.4 s and stay until the hook's line ends (at least hook_hold)
-    card = [w for w in (script.get("hook_card") or "").upper().split() if w]
+    # "BUNTY PART 15: CHHUTTI KAISE MAANGE?": the series name goes in a small line above, so the big words are the hook
+    # (2026-12-23: 92% of YouTube's views are the Shorts feed, where "BUNTY PART 15:" says nothing to a new viewer)
+    series, hook = "", (script.get("hook_card") or "").upper()
+    m = re.match(r"(\w+ PART \d+)\s*:\s*(\S.*)", hook) if o.get("series_size", 0) else None
+    if m:
+        series, hook = f"{{\\fs{o['series_size']}}}{ass_text(m.group(1))}\\N", m.group(2)
+    card = [w for w in hook.split() if w]
     if card and lines:
         end = max(o["hook_hold"], lines[0]["end"])
         step = o["hook_build"] / max(1, len(card))
@@ -401,7 +407,7 @@ def make_overlay(script: dict, timeline: dict, cfg: dict, busy: list[tuple[float
                     style = f"\\c{red}" + (f"\\fscx190\\fscy190\\t({t0},{t0 + 140},\\fscx100\\fscy100)" if t0 > 0 else "")
                 show = f"\\alpha&HFF&\\t({t0},{t0 + 60},\\alpha&H00&)" if k and t0 > 0 else ""
                 parts.append(f"{{{show}{style}}}{w}{{\\c&HFFFFFF&}}" if (show or style) else w)
-            return " ".join(parts)
+            return (f"{series}{{\\fs{o['hook_size']}}}" if series else "") + " ".join(parts)
         if num:
             # the number races up from 0 while the other words land (virality: "a number races and locks" in 0-3 s)
             n, tail = int(num.group(1)), ass_text(num.group(2))

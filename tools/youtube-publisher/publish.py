@@ -108,6 +108,32 @@ def make_title(episode: str, first_line: str, limit: int) -> str:
     return first_line[:limit]
 
 
+SERIES_NAME = re.compile(r"^\s*\w+ part \d+\s*:?\s*", re.I)  # "Bunty part 15: "
+
+
+def short_title(hook: str, first_line: str, target: int) -> str:
+    """The search phrase, then whatever adds something new and still fits in `target` characters: the hook first, then the
+    next search phrases. The series name is left out, and so is a hook that repeats the phrase. 2026-12-23: the titles ran
+    82-97 characters ("Office mein chhutti kaise maange? Leave tips | Bunty part 15: chhutti kaise maange?") where a phone
+    shows about 40. A first phrase longer than `target` stands alone. "" when there is no search phrase."""
+    phrases = [p.strip() for p in re.sub(r"\s*#\w+", "", first_line).split("|")]
+    phrases = [p for p in phrases if p and not SERIES_NAME.match(p)]
+    if not phrases:
+        return ""
+    title, words = phrases[0], lambda s: {w for w in re.findall(r"[a-z0-9]+", s.lower()) if len(w) > 2}
+    for extra in [SERIES_NAME.sub("", hook).strip(), *phrases[1:]]:
+        new = words(extra) - words(title)
+        if extra and 2 * len(new) > len(words(extra)) and len(f"{title} | {extra}") <= target:
+            title += f" | {extra[0].upper()}{extra[1:]}"
+    return title
+
+
+def no_dm(description: str, line: str) -> str:
+    """The description with `line` in place of any line that promises a DM. Comment -> DM is an Instagram feature;
+    YouTube has no DMs, yet 44 of 74 public Shorts said "JOBS comment karo, ... link DM mein bhej denge" (2026-12-23)."""
+    return "\n".join(line if re.search(r"\bDM\b", ln) else ln for ln in description.split("\n")) if line else description
+
+
 ACRONYMS = {"CGPA", "GD", "HR", "CTC", "LPA", "PPO", "AI", "IT", "CV", "PF", "JD", "MBA", "BTECH", "SQL", "API", "TCS"}
 
 
@@ -190,7 +216,9 @@ def metadata(folder: Path, v: dict, desc_folder: Path | None = None, suggest: bo
     # keyword first, then curiosity (user's SEO notes, 2026-11-16): the hook card ("Na hardworking. Na passionate.")
     # instead of the episode name ("Interview prep | Why should we hire you?"), which only repeated the keyword
     tail = sentence_case(script["hook_card"]) if v.get("hook_in_title", True) and script.get("hook_card") else script.get("title", "")
-    title = clean(make_title(tail, (description.splitlines() or [""])[0], room) or folder.name).strip()
+    first = (description.splitlines() or [""])[0]
+    short = short_title(tail, first, v["title_target"]) if v.get("title_target") else ""
+    title = clean((short if len(short) <= room else "") or make_title(tail, first, room) or folder.name).strip()
     if v["shorts_tag"] and "#shorts" not in title.lower() and len(title) + 8 <= v["title_max"]:
         title += " #Shorts"
     tags = make_tags(description, v.get("tags_max_chars", 450), suggest and v.get("suggest_tags", True))
@@ -198,6 +226,7 @@ def metadata(folder: Path, v: dict, desc_folder: Path | None = None, suggest: bo
     # Only where the description points to the bio: a value episode without one promotes nothing (user, 2026-11-07)
     if v.get("site_url"):
         description = re.sub(r":?\s*link in bio\.?", f": {v['site_url']}", description, flags=re.I)
+    description = no_dm(description, v.get("dm_line", ""))
     return {
         "snippet": {"title": title[: v["title_max"]], "description": clean(description)[: v["description_max"]],
                     "tags": tags[:30], "categoryId": v["category_id"],

@@ -5,7 +5,7 @@
 # myth: Canva ka rangeen, do column wala resume zyada impress karta hai.
 # value: Badi companies resume pehle software (ATS) se padhti hain. Do column, icons, photo wale design ka text ulta-pulta padha jaata hai. Simple ek column, Docs/Word se PDF.
 hook: BUNTY PART 33: CANVA WALA RESUME?
-Bunty (proud): Bhai, Canva pe rangeen resume banaya! Do column, icons, photo bhi!
+Bunty (proud): Bhai, Canva wala resume dekho!
 Arjun (HR, reading the screen, confused): Software ne tumhara naam "Skills Python" padha. [stamp: ATS REJECT]
 Riya (calm, firm): Ruko! Phir se. [rewind]
 Riya (clear): Badi companies pehle software se resume padhti hain. Isliye simple ek column, bina icon, Google Docs se PDF. [card: Resume: 1 column, no icons, Docs/Word se PDF]

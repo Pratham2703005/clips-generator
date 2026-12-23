@@ -5,7 +5,7 @@
 # myth: HR ne mail kiya hai, Aadhaar-PAN bhej do.
 # value: Asli HR company ke domain se mail karti hai (@company.com). @gmail se documents ya paise maange = ruko, career site ke number pe confirm karo.
 hook: BUNTY PART 37: GMAIL WALI HR?
-Bunty (excited, typing): HR ka mail aaya! Aadhaar, PAN aur bank details bhej deta hoon.
+Bunty (excited, typing): HR ko Aadhaar bhej doon?
 Verma (cafe uncle, looking): Beta, ye HR gmail se likh rahi hai? [stamp: FAKE HR]
 Riya (calm, firm): Ruko! Phir se. [rewind]
 Riya (careful): Pehle sender dekho. Asli HR company ke naam wali email se likhti hai. Gmail se documents maange, toh company ki site ke number pe confirm karo. [card: HR ka mail @gmail.com se? Documents mat bhejo, confirm karo]

@@ -99,6 +99,8 @@ font = "Archivo Black"
 top = 300
 # Hook card: script.json's hook_card, words landing one by one over hook_build s, shown at least hook_hold s.
 hook_size = 104
+# "BUNTY PART 15:" at the start of the card: this size on its own line above the hook (0 = part of the big text).
+series_size = 52
 # 1.9: the last words ("0 CALLS.") land at ~1.0-1.4 s (virality checklist: the claim lands at 1.2-1.6 s).
 # 2026-11-22 review: "10 MINUTE RESUME FIX" was only whole at 1.5 s and the worst reels lost 62-70% in the first 3 s;
 # the whole card is on screen from frame 0 now (0 = no word-by-word build) and held big through the 3-second window.

@@ -5,7 +5,7 @@
 # myth: Paise aa rahe hain toh kaam asli hai.
 # value: Task scam: pehle chhote paise dete hain bharosa jeetne ke liye, phir "task ke liye paise daalo". Fraud ho toh 1930 pe call.
 hook: BUNTY PART 25: LIKE KARO, PAISE KAMAO?
-Verma (papa, excited): Telegram pe job hai! Har like ke pachaas rupaye!
+Verma (papa, excited): Like karo, pachaas rupaye lo!
 Bunty (excited): Papa, das like kiye, paanch sau aa bhi gaye!
 Bunty (later, panicking): Ab bol rahe, bada task hai, pehle das hazaar daalo! [stamp: TASK SCAM]
 Riya (calm, firm): Ruko! Phir se. [rewind]
