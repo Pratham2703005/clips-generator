@@ -1,20 +1,31 @@
-# Bunty part 57, 2027-01-09 morning reel (planned 2026-12-13).
+# Bunty part 57, 2027-01-09 morning reel (written 2026-12-23 from the breakout-topic study, NICHE.md; rules in WRITING.md).
+# rewrite: v2
+# test: breakout
 # cast: bunty arjun
 # set: 27-tea-stall
-hook: BUNTY PART 57: MARKET MEIN JOB NAHI
-Arjun (sipping tea, gloomy): Bhai, market mein job hi nahi hai. Apply karna bekaar hai.
-Bunty (nodding, sad): Sahi baat. Aaj se apply band. [stamp: HAAR MAAN LI]
+# myth: Boss ignore kare toh gusse mein resign kar do.
+# value: Kai baar company nikaalti nahi, tang karti hai taaki tum khud jao. Pehle mail pe poocho, phir offer lo, phir resign.
+hook: BUNTY PART 57: BOSS IGNORE KAR RAHA?
+Bunty (worried): Boss meetings mein nahi bulata.
+Arjun (serious): Aur tera project bhi kisi aur ko de diya?
+Bunty (angry): Haan! Main aaj hi resign karta hoon! [stamp: BOSS JEET GAYA]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (calm, clear): Job kam hain, khatam nahi. Main roz paanch apply karti hoon, is hafte do interview aaye. [card: Kam hain, khatam nahi + roz 5 apply]
-Arjun (surprised): Do interview? Mujhe bhi tareeka batao. [ok: MOTIVATED]
-Bunty (whisper): Ek chai aur... phir apply karta hoon.
+Riya (calm, clear): Gusse mein resign mat karo. Mail pe poocho ki mera kaam kyun badla. Aur chupchaap nayi job dhoondo. [card: Pehle mail, phir nayi offer, phir resign]
+Arjun (happy): Do mahine baad, zyada salary pe nikla! [ok: APNI SHART PE]
+Bunty (whisper): Ab main boss ko chai pe nahi bulaunga.
 
 --- description
-Market mein job nahi hai? Negative logon se bacho | Motivation | Bunty part 57
-"Job nahi hai" sunke apply karna band karna sabse bada nuksaan hai.
-Job kam ho sakti hain, khatam nahi. Roz thoda apply karte raho.
+Boss ignore kar raha hai? Quiet firing kya hai | Office mein ignore ho rahe ho | Bunty part 57
+Kabhi company nikaalti nahi, bas itna tang karti hai ki tum khud chale jao. Ishaare:
+- Meetings mein bulana band
+- Tumhara project kisi aur ko
+- Chhoti galti pe sabke saamne daant
+Kya karo:
+1. Mail pe poocho: "Mera role kyun badla hai?" Jawab save rakho.
+2. Nayi job dhoondna aaj se shuru karo.
+3. Offer haath mein aaye, tabhi resign karo.
 
-Ye video us dost ko bhejo jise iski zaroorat hai.
+Us dost ko bhejo jise ye dekhna chahiye.
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#motivation #jobsearch #fresherjobs #jobmarket #comedy
+#quietfiring #toxicboss #corporatelife #resignation #fresherjobs

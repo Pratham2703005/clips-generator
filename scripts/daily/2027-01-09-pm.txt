@@ -2,7 +2,7 @@
 # cast: bunty verma
 # set: 27-tea-stall
 hook: BUNTY PART 58: KYA KARTE HO BETA?
-Verma (uncle, sipping tea): Aur beta, kya karte ho aajkal?
+Verma (uncle, sipping tea): Beta, kya karte ho aajkal?
 Bunty (embarrassed, quiet): Kuch nahi uncle... bas aise hi...
 Verma (smirking): Aise hi? Hmm. [stamp: SHARMINDA]
 Riya (calm, firm): Ruko! Phir se. [rewind]

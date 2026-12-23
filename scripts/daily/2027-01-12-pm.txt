@@ -1,21 +1,27 @@
-# Bunty part 64, 2027-01-12 evening reel (planned 2026-12-13).
-# cast: bunty arjun
+# Bunty part 64, 2027-01-12 evening reel (written 2026-12-23 from the breakout-topic study, NICHE.md; rules in WRITING.md).
+# rewrite: v2
+# test: breakout
+# cast: bunty verma
 # set: 30-server-room
-hook: BUNTY PART 64: CHUP KYUN HO?
-Arjun (interviewer): Is list mein sabse bada number kaise nikaloge?
-Bunty (silent, staring): ...
-Arjun (waiting, then dry): Do minute se chup ho. Next. [stamp: SILENCE]
+# myth: Salary kam aayi toh company ne paise kaat liye.
+# value: PF ki limit 15,000 se 25,000 hui hai (17 Sep 2026), isliye kuch logon ka PF zyada katega. Paisa PF khaate mein jaata hai.
+hook: BUNTY PART 64: SALARY 1200 KAM AAYI?
+Bunty (shocked): Sir, salary barah sau kam!
+Verma (HR, calm): PF zyada kata hai.
+Bunty (angry): Matlab mere paise gaye? Main resign karta hoon! [stamp: SLIP DEKHI NAHI]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (thinking aloud): Sir, pehle number ko sabse bada maan lungi. Phir har number se milaungi. Bada mila toh badal dungi. [card: Sochte waqt bolo: pehle ye, phir ye]
-Arjun (pleased): Soch dikh rahi hai. Achha. [ok: SELECTED]
-Bunty (whisper): Main bhi soch raha tha sir... lunch ka.
+Riya (calm, clear): PF ki limit pandrah se pachees hazaar hui hai. Isliye kuch logon ka PF zyada katega. Par paisa tumhare PF mein jaata hai. [card: Do salary slip milao: PF kitna badha?]
+Verma (HR, nodding): Passbook mein dekh lo. [ok: PAISA SAFE]
+Bunty (whisper): Sir, PF se pizza order hota hai?
 
 --- description
-Interview mein sawaal solve karte waqt bolke socho | Tech interview | Bunty part 64
-Chup rehke sochne se interviewer ko tumhari soch dikhti hi nahi.
-Bolke socho: pehle kya karoge, phir kya.
+Salary kam kyun aayi? PF ka naya rule | PF limit 15000 se 25000 | Bunty part 64
+17 September 2026 se PF ki salary limit 15,000 se 25,000 ho gayi hai.
+Pehle: 15,000 ka 12% = 1,800. Ab: 25,000 ka 12% = 3,000 tak.
+Yaani kuch logon ke haath mein mahine ke 1,200 tak kam aa sakte hain. Sabke saath nahi hoga: ye tumhari basic salary aur company pe depend karta hai.
+Check kaise kare: purani aur nayi salary slip mein PF wali line milao, phir UMANG app pe passbook dekho.
 
-Save karo, interview se pehle kaam aayega.
+Us dost ko bhejo jiski salary kam aayi hai.
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#codinginterview #techinterview #fresherjobs #interviewtips #placement
+#pf #epfo #salaryslip #inhandsalary #fresherjobs

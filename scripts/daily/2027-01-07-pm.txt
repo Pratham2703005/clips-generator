@@ -1,21 +1,27 @@
-# Bunty part 54, 2027-01-07 evening reel (planned 2026-12-13).
+# Bunty part 54, 2027-01-07 evening reel (written 2026-12-23 from the breakout-topic study, NICHE.md; rules in WRITING.md).
+# rewrite: v2
+# test: breakout
 # cast: bunty malhotra
 # set: 24-bank-branch
-hook: BUNTY PART 54: BANK MEIN KYUN?
-Malhotra (dry): Bank mein kyun kaam karna hai?
-Bunty (dreamy): Ma'am, bank mein itna paisa hota hai na!
-Malhotra (deadpan): Wo paisa logon ka hai. [stamp: GALAT SOCH]
+# myth: Salary se PF kat raha hai toh jama bhi ho raha hoga.
+# value: UMANG app pe PF passbook dekho. Kata par jama nahi hua, toh HR se receipt maango, phir epfigms.gov.in pe complaint.
+hook: BUNTY PART 54: PF KATA, PASSBOOK ZERO?
+Bunty (shocked): PF kata, passbook mein zero!
+Malhotra (HR, casual): Arre, server issue hoga.
+Bunty (relieved): Achha, server issue! Theek hai. [stamp: 6 MAHINE ZERO]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (clear): Ma'am, hisaab ka kaam mujhe pasand hai. Aur logon ko loan, account samjhaana, ye kaam achha lagta hai. [card: Kaam ka kaunsa hissa pasand + kyun]
-Malhotra (nodding): Kaam samajhti ho. Achha. [ok: SELECTED]
-Bunty (whisper): Toh ek ATM... ghar le ja sakta hoon?
+Riya (calm, firm): Ma'am, chhe mahine khaali hain. PF jama hone ki receipt dikhaiye. Nahi toh EPFO pe complaint karungi. [card: UMANG pe passbook dekho. Zero? epfigms.gov.in]
+Malhotra (HR, nervous): Main... aaj hi accounts se poochti hoon. [ok: PAISA TRACK HUA]
+Bunty (whisper): Ma'am, server ka bhi PF katta hai?
 
 --- description
-Bank job interview: why banking? | Banking interview for freshers | Bunty part 54
-"Paisa bahut hai" wala jawaab ulta padta hai.
-Batao kaam ka kaunsa hissa pasand hai, aur kyun.
+PF kata par passbook mein nahi aaya? Kya kare | PF passbook kaise dekhe | Bunty part 54
+1. UMANG app ya EPFO ki site pe apna PF passbook kholo.
+2. Salary slip se milao: har mahine ka PF jama hua?
+3. Aakhri ek-do mahine late dikh sakte hain. Usse zyada khaali ho, toh HR se jama hone ki receipt maango.
+4. Jawab na mile, toh epfigms.gov.in pe UAN se complaint karo. Salary slip saath rakho.
 
-Save karo, interview se pehle kaam aayega.
+Aaj hi apna passbook dekho. Save karo.
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#bankjobs #bankinginterview #fresherjobs #hrinterview #interviewtips
+#pf #epfo #pfpassbook #salaryslip #fresherjobs

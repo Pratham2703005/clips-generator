@@ -2,7 +2,7 @@
 # cast: bunty arjun
 # set: 12-college-class
 hook: BUNTY PART 60: PROJECT SAMJHAO
-Arjun (curious): Apna project samjhao. Login kaise kaam karta hai?
+Arjun (curious): Project samjhao. Login kaise banaya?
 Bunty (sweating): Sir... wo... YouTube wale bhaiya ne kiya tha...
 Arjun (deadpan): Toh unko hire kar lete hain. [stamp: COPY]
 Riya (calm, firm): Ruko! Phir se. [rewind]

@@ -1,21 +1,26 @@
-# Bunty part 52, 2027-01-06 evening reel (planned 2026-12-13).
+# Bunty part 52, 2027-01-06 evening reel (written 2026-12-23 from the breakout-topic study, NICHE.md; rules in WRITING.md).
+# rewrite: v2
+# test: breakout
 # cast: bunty verma
 # set: 23-call-center
-hook: BUNTY PART 52: GUSSE WALA CUSTOMER
-Verma (angry customer, shouting): Teen din se order nahi aaya! Kya kar rahe ho tum log?
-Bunty (angry back): Sir, aap chillao mat! Mera kya kasoor?
-Verma (furious): Manager ko do! [stamp: COMPLAINT]
+# myth: 'Bas do hafte' ka extra kaam do hafte mein khatam ho jaata hai.
+# value: Extra kaam lete hi mail karo ki kis tareekh tak karoge. Bina tareekh ka kaam hamesha ke liye tumhara ho jaata hai.
+hook: BUNTY PART 52: TEEN LOGON KA KAAM?
+Verma (boss, smooth): Bas do hafte sambhaal lo.
+Bunty (eager): Ji sir! Rohit ka kaam bhi main karunga.
+Bunty (three months later, exhausted): Sir, naya banda kab aayega? [stamp: 3 MAHINE HUE]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (calm, kind): Sir, teen din wait karna pareshaani hai, sorry. Main abhi check karti hoon, aur shaam tak update dungi. [card: Pareshaani samjho + sorry + kya karoge + kab tak]
-Verma (calmer): Theek hai. Shaam tak. [ok: SOLVED]
-Bunty (whisper): Main bhi sorry bolta... agar wo pehle chillate nahi.
+Riya (polite, firm): Theek hai sir. Mail kar deti hoon: pandrah tareekh tak main karungi. Uske baad kaun karega? [card: Extra kaam? Mail karo: "Kis tareekh tak?"]
+Verma (boss, nervous): Tareekh? Aaj hi HR se baat karta hoon. [ok: TAREEKH PAKKI]
+Bunty (whisper): Sir, Rohit ki salary bhi sambhaal loon?
 
 --- description
-Gusse wale customer ko kaise sambhale? Customer support tips | Bunty part 52
-Customer se ladne se baat aur bigad jaati hai.
-Pareshaani samjho, sorry bolo, aur batao kya karoge aur kab tak.
+Boss extra kaam de toh kya kare? | Resign kiye colleague ka kaam mujhe mila | Bunty part 52
+"Bas do hafte" sun ke haan bol diya? Usi din ye mail bhejo:
+"Sir, Rohit ka kaam main 15 tareekh tak sambhaal rahi hoon. Uske baad kaun karega, please bata dijiye."
+Tareekh nikal jaaye, toh usi mail pe reply karo. Kaam badh gaya hai, toh salary ki baat bhi wahin se shuru hoti hai.
 
-Save karo, naukri ke pehle saal mein kaam aayega.
+Us dost ko bhejo jo teen logon ka kaam karta hai.
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#customerservice #customersupport #bpojobs #fresherjobs #officecomedy
+#extrawork #corporatelife #officelife #boss #fresherjobs

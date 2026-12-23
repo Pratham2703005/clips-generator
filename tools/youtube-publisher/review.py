@@ -8,7 +8,8 @@ stay    engaged views / views: the share that didn't swipe away at once. 92% of 
 viewed  average % watched (over 100 is possible: loops).
 line 1  words in the first spoken line (scripts/daily, matched by "Bunty part N" in the description).
 
-Ends with the opener test (EXPERIMENTS.md, 24-30 Dec 2026): short first lines against long ones. YouTube's analytics lag
+Ends with the two tests in EXPERIMENTS.md: short first lines against long ones (24-30 Dec 2026), and the breakout topics
+(scripts marked "# test: breakout", 31 Dec - 13 Jan) against the planned reel of the same day. YouTube's analytics lag
 2-3 days, so the newest Shorts show "-". Needs youtube.readonly and yt-analytics.readonly (authorize.py).
 """
 
@@ -54,8 +55,23 @@ def rows_of(videos: list[dict], stats: dict[str, dict], words: dict[int, int], s
         part = re.search(r"\bBunty part (\d+)", sn.get("description", ""), re.I)
         out.append({"date": sn["publishedAt"][:10], "title": sn["title"], "views": views,
                     "stay": a["engagedViews"] / views if views else None, "viewed": a.get("averageViewPercentage"),
-                    "subs": a.get("subscribersGained", 0), "words": words.get(int(part[1])) if part else None})
+                    "subs": a.get("subscribersGained", 0), "words": words.get(int(part[1])) if part else None,
+                    "part": int(part[1]) if part else None})
     return sorted(out, key=lambda r: r["date"])
+
+
+def test_parts(name: str) -> dict[int, bool]:
+    """Bunty part number -> marked '# test: <name>', for the days that have a marked script."""
+    texts = {p.name: p.read_text(encoding="utf-8") for p in DAILY.glob("*.txt")}
+    marked = {n for n, t in texts.items() if re.search(rf"^# test: *{re.escape(name)}\s*$", t, re.M)}
+    days = {n[:10] for n in marked}
+    return {int(m[1]): n in marked for n, t in texts.items()
+            if n[:10] in days and (m := re.search(r"^hook: *BUNTY PART (\d+)", t, re.M))}
+
+
+def topic_groups(rows: list[dict], parts: dict[int, bool]) -> dict[str, list[dict]]:
+    use = [r for r in rows if r["part"] in parts and r["stay"] is not None]
+    return {"breakout": [r for r in use if parts[r["part"]]], "planned": [r for r in use if not parts[r["part"]]]}
 
 
 def opener_groups(rows: list[dict]) -> dict[str, list[float]]:
@@ -96,6 +112,12 @@ def main() -> None:
     print(f"\nOpener: first line up to {SHORT} words against longer ({ENOUGH}+ views only)")
     for name, g in opener_groups(rows).items():
         print(f"  {name:5}  n {len(g):2}  " + (f"mean stay {st.mean(g):.0%}" if g else "no data yet"))
+    groups = topic_groups(rows, test_parts("breakout"))
+    if any(groups.values()):
+        print("\nBreakout topics against the same days' planned reels")
+        for name, g in groups.items():
+            print(f"  {name:8}  n {len(g):2}  " + (f"median views {st.median(r['views'] for r in g):.0f}, mean stay "
+                                                  f"{st.mean(r['stay'] for r in g):.0%}" if g else "no data yet"))
 
 
 if __name__ == "__main__":

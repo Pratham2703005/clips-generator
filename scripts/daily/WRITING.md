@@ -37,6 +37,12 @@ each gave a named method, a sample line or a fact the viewer didn't have.
    ("Topic hai...", "Time khatam..."). On 12 YouTube Shorts, a first line that took longer to say went with fewer people
    staying (rank correlation -0.68); the four 5-word openers kept 38-43%, the 7-word ones 22-35%. 24-30 Dec tests it: `python tools/youtube-publisher/review.py`.
 
+8. **The viewer is right, the boss or the system is absurd (a test, 2026-12-23).** In the old scripts Bunty is wrong and gets
+   corrected. In the breakout Shorts of small channels the worker does everything right, gets a silly reward for it, and
+   ends with one calm line the boss can't answer. So: Bunty does what a decent employee does, the boss takes advantage,
+   Isha says the line that turns it, the boss is stuck. The viewer should think "ye mere office mein hota hai", not "main
+   galat hoon". Mark such a script `# test: breakout`. Take the situation from a breakout, never its lines.
+
 ## Facts
 
 - Only things that are true across India and checkable. Give money as ranges with "lagbhag" and "company pe depend".
@@ -44,7 +50,17 @@ each gave a named method, a sample line or a fact the viewer didn't have.
 - Name real, public tools where they help (DigiLocker, EPFO/UAN, LinkedIn and Naukri filters, AmbitionBox, 1930 /
   cybercrime.gov.in). Never name a real company as a scammer or a bad employer.
 
-## Topics, best first
+## Topics by reach (YouTube, 2026-12-23; numbers in job-shorts-playbook/NICHE.md)
+
+What an ordinary recent Short from a channel under 20k subscribers gets (median views; share over 10k):
+Gen Z vs manager 7,910, 46% (only 13 videos); sarkari vs private 893, 14%; PF 501, 10%; resignation and notice 487, 9%;
+extra kaam 412, 6%; interview comedy 249, 0%; interview tips 200, 5%; job vs business 164, 9%; CTC 139, 2%;
+first salary 109, 0%; **job scam 73, 11%; resume tips 61, 0%**.
+So resume and scam reels are for saves on Instagram, not for reach: at most one of each a week. Not used yet: probation extended again,
+sick leave proof, comp off for Sunday, exit interview, "recession" appraisal, reply-all. Refresh the list with
+`python tools/youtube-publisher/trends.py` (about 2,000 of the day's 10,000 quota units).
+
+## Topics by saves, best first (Instagram)
 
 1. Money and offers: CTC vs in-hand, PF transfer, bond, salary date, notice period, stipend in writing.
 2. Scams: task scam, fee for a job, fake HR on gmail, course "guarantee", WhatsApp/Telegram jobs.
@@ -72,10 +88,10 @@ November level (5.7 and 3.0). Views alone can't tell whether a reel was useful.
 
 ## Still to rewrite (old style, 31 Dec 2026 to 31 Jan 2027)
 
-Common-sense fixes worth replacing first: 31 Dec (kal se pakka, metro learning), 2 Jan (bus late, phone call),
-4 Jan (gossip, credit), 11 Jan (online test), 15 Jan (cafe interview), 18 Jan (phone silent, waiting room),
+One reel a day from 31 Dec to 13 Jan was replaced on 2026-12-23 (`# test: breakout`); leave the other one of those days alone,
+it is the comparison. Common-sense fixes worth replacing after that: 15 Jan (cafe interview), 18 Jan (phone silent, waiting room),
 20 Jan (mute, WFH time), 22 Jan (wrong room), 23 Jan (old resume, resume photo), 25 Jan (email ID, PPT),
 29 Jan (presentation, umm), 31 Jan (first day, probation).
-Already close to v2 and need only sharper detail: 7 Jan (OTP), 26 Jan pm (setting se job), 30 Jan (notice period),
-3 Jan pm (follow-up after interview), 8 Jan pm (cold message for a job).
+Already close to v2 and need only sharper detail: 26 Jan pm (setting se job), 30 Jan (notice period).
+Write 14-31 Jan after the breakout test is read (17 Jan): sarkari vs private fits 16 Jan (living room), 26 and 27 Jan.
 New scripts are due before 1 Feb 2027, when the am slot falls back to the AI reel and pm makes none.

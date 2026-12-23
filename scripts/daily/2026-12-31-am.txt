@@ -2,7 +2,7 @@
 # cast: bunty arjun
 # set: 18-metro-coach
 hook: BUNTY PART 39: KAL SE PAKKA!
-Bunty (confident): Bhai, naye saal se pakka padhai. Kal se!
+Bunty (confident): Bhai, kal se pakka padhai!
 Arjun (dry): Pichhle saal bhi yahi bola tha. [stamp: REPEAT]
 Riya (calm, firm): Ruko! Phir se. [rewind]
 Riya (clear): Kal ka intezaar kyun? Aaj metro mein bees minute, ek interview sawaal ki practice. [card: Kal nahi, aaj 20 minute]

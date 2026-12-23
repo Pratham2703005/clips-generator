@@ -2,7 +2,7 @@
 # cast: bunty malhotra
 # set: 23-call-center
 hook: BUNTY PART 51: BPO KYUN?
-Malhotra (dry): Customer support mein kyun aana hai?
+Malhotra (dry): Customer support mein kyun aana?
 Bunty (honest, too honest): Ma'am, kahin aur job nahi mili.
 Malhotra (deadpan): Kahin aur dhoondte raho. [stamp: REJECTED]
 Riya (calm, firm): Ruko! Phir se. [rewind]

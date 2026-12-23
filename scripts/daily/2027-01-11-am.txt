@@ -1,20 +1,28 @@
-# Bunty part 61, 2027-01-11 morning reel (planned 2026-12-13).
+# Bunty part 61, 2027-01-11 morning reel (written 2026-12-23 from the breakout-topic study, NICHE.md; rules in WRITING.md).
+# rewrite: v2
+# test: breakout
 # cast: bunty arjun
 # set: 29-exam-hall
-hook: BUNTY PART 61: EK SAWAAL PE ATKE?
-Bunty (stressed): Bas ye ek sawaal... ye toh aana chahiye...
-Arjun (invigilator): Time khatam. Pen neeche. [stamp: 10 SAWAAL CHHOOTE]
+# myth: Sarkari ki tayyari hai toh aur kuch mat karo.
+# value: Tayyari ke saath ek chhota kaam ya skill rakho aur aakhri attempt ki tareekh likh lo, taaki resume khaali na rahe.
+hook: BUNTY PART 61: SARKARI TAYYARI KAB TAK?
+Arjun (tired): Teesra attempt bhi gaya, bhai.
+Bunty (confident): Koi baat nahi! Chautha, phir paanchva!
+Arjun (worried): Aur resume? Chaar saal se khaali hai. [stamp: 4 SAAL KA GAP]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (calm, clear): Ek sawaal pe do minute se zyada nahi. Nahi aaya, toh chhodo, aage badho. End mein wapas aao. [card: 2 minute + nahi aaya toh skip + end mein wapas]
-Arjun (invigilator): Time khatam. [ok: SAB ATTEMPT]
-Bunty (whisper): Wo ek sawaal... sapne mein aayega aaj.
+Riya (warm, clear): Tayyari mat chhodo. Saath mein ek part time kaam rakho. Aur aakhri attempt ki tareekh aaj hi likh lo. [card: Tayyari + ek kaam + aakhri attempt ki date]
+Arjun (relieved): Ab dono raaste khule hain. [ok: PLAN B READY]
+Bunty (whisper): Mera plan B, plan A se achha hai.
 
 --- description
-Aptitude test tips | Ek sawaal pe mat atko | Placement exam | Bunty part 61
-Ek mushkil sawaal pe atakne se aasaan sawaal chhoot jaate hain.
-Har sawaal ko do minute do. Nahi aaya toh chhodo, end mein wapas aao.
+Sarkari naukri ki tayyari kab tak kare? | Job ke saath tayyari | Bunty part 61
+Naukri nahi lagi, toh tum fail nahi ho. Bas plan B bhi rakho:
+1. Exam ki age limit dekho. Kitne attempt bache hain, likh lo.
+2. Aakhri attempt ki tareekh ghar pe bata do.
+3. Roz ek-do ghante: tuition, data entry, computer course. Resume khaali nahi rahega.
+4. Interview mein bolo: "Main exam ki tayyari kar raha tha, saath mein ye kaam kiya."
 
-Ye video us dost ko bhejo jise iski zaroorat hai.
+Jo dost tayyari kar raha hai, use bhejo.
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#aptitudetest #placement #fresherjobs #examtips #studentlife
+#sarkarinaukri #ssc #govtexam #jobpreparation #fresherjobs

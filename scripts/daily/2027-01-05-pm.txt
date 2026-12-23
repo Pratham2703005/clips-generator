@@ -1,21 +1,26 @@
-# Bunty part 50, 2027-01-05 evening reel (planned 2026-12-13).
+# Bunty part 50, 2027-01-05 evening reel (written 2026-12-23 from the breakout-topic study, NICHE.md; rules in WRITING.md).
+# rewrite: v2
+# test: breakout
 # cast: bunty verma
 # set: 22-lift-lobby
-hook: BUNTY PART 50: LIFT MEIN BIG BOSS
-Verma (big boss, polite): Good morning. Kis team mein ho?
-Bunty (panicking, loud): Sir! Main... mujhe kuch nahi pata!
-Verma (confused): Achha... [stamp: AWKWARD]
+# myth: Achha kaam karo, credit apne aap mil jaata hai.
+# value: Idea meeting se pehle mail pe bhejo: tareekh ke saath likha record hi credit bachata hai.
+hook: BUNTY PART 50: BOSS NE CREDIT KHAAYA?
+Verma (boss, showing off): Ye idea mera hi tha!
+Bunty (shocked): Sir... ye toh mera idea tha!
+Verma (boss, smooth): Team mein mera tera kya, Bunty? [stamp: CREDIT CHORI]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (calm, warm): Good morning sir. Main Riya, data team mein. Abhi sales report pe kaam kar rahi hoon. [card: Good morning + naam + team + abhi kya kaam]
-Verma (pleased): Badhiya. Achha kaam karo. [ok: GOOD IMPRESSION]
-Bunty (whisper): Agli baar main sidhiyon se jaaunga.
+Riya (confident, calm): Sir, jo idea maine Monday ko sabko mail kiya tha, uska agla step bhi taiyaar hai. Dikhaun? [card: Idea pehle mail pe, phir meeting mein]
+Verma (boss, caught): Haan... ye Riya ka hi idea hai. [ok: CREDIT WAPAS]
+Bunty (whisper): Sir, chai ka idea mera tha. Wo bhi likh lo.
 
 --- description
-Lift mein boss mile toh kya bole? Office tips | First job | Bunty part 50
-Bade boss se milna darrne ki baat nahi, ek chhota mauka hai.
-Good morning, apna naam, team, aur abhi kya kaam kar rahe ho. Bas.
+Boss credit le jaaye toh kya kare? | Office politics se kaise bache | Bunty part 50
+1. Idea bolne se pehle mail karo, team ko CC mein rakho. Tareekh hi saboot hai.
+2. Meeting mein ladai mat karo. Bolo: "Jo idea maine Monday ko bheja tha, uska agla step ye hai."
+3. Har mahine apne kaam ki list manager ko bhejo.
 
-Save karo, naukri ke pehle saal mein kaam aayega.
+Comment karo: tumhara credit kisne khaaya?
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#officetips #firstjob #corporatelife #confidence #officecomedy
+#officepolitics #corporatelife #boss #officelife #fresherjobs

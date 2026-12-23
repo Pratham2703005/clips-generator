@@ -1,20 +1,28 @@
-# Bunty part 42, 2027-01-01 evening reel (planned 2026-12-13).
-# cast: bunty arjun
+# Bunty part 42, 2027-01-01 evening reel (written 2026-12-23 from the breakout-topic study, NICHE.md; rules in WRITING.md).
+# rewrite: v2
+# test: breakout
+# cast: bunty verma
 # set: 26-rooftop-sunset
-hook: BUNTY PART 42: DOST KA 12 LAKH
-Bunty (sad, scrolling): Bhai, Rahul ka twelve lakh ka package. Aur main? Kuch nahi.
-Arjun (worried): Phir se Instagram? [stamp: COMPARISON]
+# myth: Private job matlab asli naukri nahi.
+# value: Private job kitni pakki hai, ye 3 cheezon se pata chalta hai: salary slip, PF aur health insurance.
+hook: BUNTY PART 42: SARKARI YA PRIVATE?
+Verma (uncle, proud): Mera beta sarkari naukri mein!
+Bunty (polite): Uncle, main private mein hoon.
+Verma (uncle, with pity): Achha... koi baat nahi beta, lag jaayegi. [stamp: PHIR WAHI TAANA]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (warm, clear): Rahul ki race alag hai. Tum pichhle mahine se aage ho ya nahi, bas wo dekho. [card: Doosron se nahi, pichhle mahine wale khud se tulna]
-Arjun (smiling): Pichhle mahine resume tak nahi tha. Ab do interview. [ok: PROGRESS]
-Bunty (whisper, cheeky): Phir bhi... Rahul ko mute kar deta hoon.
+Riya (calm, smiling): Uncle, salary slip aati hai, PF jama hota hai, health insurance bhi hai. Naukri hi hai. [card: Achhi private job = salary slip + PF + insurance]
+Verma (uncle, leaning in): Insurance bhi? Mere bete ko bhi batana! [ok: UNCLE MAAN GAYE]
+Bunty (whisper): Uncle, ab rishte ki baat karein?
 
 --- description
-Dost ka package dekh ke dukhi? Comparison mat karo | Motivation | Bunty part 42
-Doosron ka package dekh ke apni mehnat chhoti lagti hai.
-Khud ko sirf pichhle mahine wale khud se tolo.
+Sarkari naukri ya private job, kaunsi achhi? | Private job reality | Bunty part 42
+Sarkari mein job pakki hoti hai. Private mein aage jaldi badh sakte ho. Dono naukri hain.
+Private job lene se pehle ye 3 cheezein poocho:
+1. Salary slip har mahine milegi?
+2. PF jama hoga? UAN number milega?
+3. Health insurance hai? Mummy papa bhi cover hain?
 
-Ye video us dost ko bhejo jise iski zaroorat hai.
+Comment karo: sarkari ya private?
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#motivation #comparison #fresherjobs #mentalhealth #comedy
+#sarkarinaukri #privatejob #govtjob #corporatelife #fresherjobs

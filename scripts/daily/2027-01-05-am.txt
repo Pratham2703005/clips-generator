@@ -2,7 +2,7 @@
 # cast: bunty arjun
 # set: 22-lift-lobby
 hook: BUNTY PART 49: 30 SECOND KA INTRO
-Arjun (manager, friendly): Haan Bunty, kya karte ho? Lift aa rahi hai.
+Arjun (manager, friendly): Haan Bunty, kya karte ho?
 Bunty (nervous, fast): Main... wo... B.Com kiya... phir... matlab... dekh raha hoon...
 Arjun (leaving): Achha. Chalo. [stamp: MAUKA GAYA]
 Riya (calm, firm): Ruko! Phir se. [rewind]

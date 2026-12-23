@@ -1,21 +1,28 @@
-# Bunty part 66, 2027-01-13 evening reel (planned 2026-12-13).
+# Bunty part 66, 2027-01-13 evening reel (written 2026-12-23 from the breakout-topic study, NICHE.md; rules in WRITING.md).
+# rewrite: v2
+# test: breakout
 # cast: bunty malhotra
 # set: 31-warehouse
-hook: BUNTY PART 66: YE JOB KYA HAI?
-Malhotra (dry): Aapko pata hai is job mein kya karna hai?
-Bunty (honest, clueless): Ma'am, aap hi bata do. Maine bas apply kar diya tha.
-Malhotra (deadpan): Hum bhi bas reject kar dete hain. [stamp: NO HOMEWORK]
+# myth: 15% hike matlab haath mein 15% zyada.
+# value: Hike CTC pe hota hai. Poocho in-hand kitna badhega aur variable kitna hai, kyunki variable har mahine nahi aata.
+hook: BUNTY PART 66: HIKE MILA, SALARY KAM?
+Malhotra (HR, cheerful): Badhai ho! Pandrah percent hike!
+Bunty (excited): Aaj ki party meri taraf se!
+Bunty (on salary day, confused): Ma'am, haath mein toh pehle se kam aaya! [stamp: JEB KHAALI]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (clear): Ma'am, maal aane jaane ka record, stock ginti, aur system mein entry. Excel aata hai, toh entry mein help karegi. [card: Job ka kaam padh ke jao + apna fit batao]
-Malhotra (impressed): Padh ke aayi ho. [ok: SELECTED]
-Bunty (whisper): Maine bhi padha tha... salary wala hissa.
+Riya (polite, calm): Thank you ma'am. Isme in-hand kitna badhega? Aur variable kitna hai? Break-up mail kar dijiye. [card: Hike mile toh poocho: "In-hand kitna badhega?"]
+Malhotra (HR, stuck): Achha... phir se dekhte hain. [ok: SACH PATA CHALA]
+Bunty (whisper): Ma'am, party ka bill variable mein daal do.
 
 --- description
-Job description padh ke jao | Interview tips for freshers | Bunty part 66
-Job ka kaam padhe bina interview dena aisa hai jaise bina syllabus exam.
-Job description padho, aur batao tum usme kahan fit hote ho.
+Hike mila phir bhi salary kam kyun aayi? | CTC badha, in-hand nahi | Bunty part 66
+Hike letter mein ye 3 cheezein dekho:
+1. In-hand: "Har mahine account mein kitna aayega?"
+2. Variable: company target pe milta hai, har mahine nahi.
+3. Naye naam: gratuity, insurance ya allowance CTC mein jod diye? Tab CTC badhta hai, jeb nahi.
+Sign karne se pehle HR se poora break-up mail pe maango.
 
-Save karo, interview se pehle kaam aayega.
+Comment karo: tumhe kitna hike mila tha?
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#jobdescription #interviewprep #fresherjobs #interviewtips #operations
+#salaryhike #appraisal #ctc #inhandsalary #fresherjobs

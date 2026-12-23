@@ -1,20 +1,28 @@
-# Bunty part 45, 2027-01-03 morning reel (planned 2026-12-13).
+# Bunty part 45, 2027-01-03 morning reel (written 2026-12-23 from the breakout-topic study, NICHE.md; rules in WRITING.md).
+# rewrite: v2
+# test: breakout
 # cast: bunty arjun
 # set: 20-street-evening
-hook: BUNTY PART 45: REJECTION AAYA
-Bunty (sad, loud): Rejection aaya. Bas, ab kabhi interview nahi dunga!
-Arjun (worried): Ek se itna? [stamp: GIVE UP]
+# myth: 90 din ka notice hai toh nayi job haath se jaayegi.
+# value: Offer letter mein 'notice buyout' dhoondo: bache dinon ke paise deke jaldi nikal sakte ho, kai baar nayi company wo paise deti hai.
+hook: BUNTY PART 45: 90 DIN KA NOTICE?
+Bunty (excited): Bhai, nayi job mil gayi!
+Arjun (worried): Par tera notice nabbe din ka hai. Wo rukenge?
+Bunty (panicking): Toh kal se office hi nahi jaata! [stamp: LETTER ATKA]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (calm, clear): Reply karo: "Thank you. Kya batayenge main kahan sudhaar sakti hoon?" Jo mile, likh lo. [card: Rejection pe: thank you + feedback maango]
-Arjun (impressed): HR ne do point bataye! [ok: FEEDBACK MILA]
-Bunty (whisper): Toh main bhi poochun... Rahul ki shaadi mein kya galti thi?
+Riya (calm, clear): Offer letter mein notice buyout dhoondo. Matlab bache dinon ke paise do, aur jaldi niklo. Nayi company se poocho, kai baar wo deti hai. [card: Nayi HR se poocho: "Notice buyout doge?"]
+Arjun (happy): HR ne haan bol diya! [ok: JALDI AZAADI]
+Bunty (whisper): Bhai, cake toh nabbe din wala hi chahiye.
 
 --- description
-Rejection mail aaye toh kya kare? Interview feedback maango | Bunty part 45
-Rejection bura lagta hai, par usme agli baar ke liye seekh hoti hai.
-Thank you bolo, aur poocho kahan sudhaar sakte ho. Har baar jawaab nahi aata, par kai baar aata hai.
+90 din ka notice period kaise kam kare? | Notice period buyout kya hai | Bunty part 45
+1. Apna offer letter kholo. "Notice period" aur "buyout" wali line padho.
+2. Buyout likha hai, toh bache dinon ke paise deke jaldi nikal sakte ho. Kai company isme mana bhi kar sakti hain.
+3. Nayi HR se poocho: "Kya aap notice buyout denge?" Haan bole, toh mail pe likhwa lo.
+4. Buyout na ho, toh nayi company se joining date aage karwao.
+Bina bataye office band mat karo. Relieving letter atak sakta hai.
 
-Ye video us dost ko bhejo jise iski zaroorat hai.
+Comment karo: tumhara notice kitne din ka hai?
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#rejection #interviewfeedback #fresherjobs #motivation #jobsearch
+#noticeperiod #resignation #jobchange #corporatelife #fresherjobs

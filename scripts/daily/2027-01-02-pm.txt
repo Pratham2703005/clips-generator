@@ -2,7 +2,7 @@
 # cast: bunty malhotra
 # set: 19-bus-stop
 hook: BUNTY PART 44: HAAN BOLO, KAUN?
-Bunty (on the phone, rude): Haan bolo, kaun? Jaldi bolo, bus aa rahi hai.
+Bunty (on the phone, rude): Haan bolo! Kaun? Jaldi bolo!
 Malhotra (cold): Main HR. Interview ke liye call kiya tha. Rehne do. [stamp: CALL KATA]
 Riya (calm, firm): Ruko! Phir se. [rewind]
 Riya (polite): Hello, main Riya bol rahi hoon. Abhi bus stop pe hoon. Paanch minute mein call karun? [card: Hello + naam + abhi nahi toh time do]

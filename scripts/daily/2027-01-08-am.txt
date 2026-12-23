@@ -1,21 +1,27 @@
-# Bunty part 55, 2027-01-08 morning reel (planned 2026-12-13).
-# cast: bunty arjun
+# Bunty part 55, 2027-01-08 morning reel (written 2026-12-23 from the breakout-topic study, NICHE.md; rules in WRITING.md).
+# rewrite: v2
+# test: breakout
+# cast: bunty verma
 # set: 25-coworking
-hook: BUNTY PART 55: FREELANCE KAAM DO
-Bunty (eager): Sir, mujhe logo banane ka kaam do. Main bahut achha banata hoon!
-Arjun (client, dry): Koi pehle ka kaam dikhao. [stamp: NO PORTFOLIO]
-Bunty (sad): Abhi tak kisi ne diya hi nahi.
+# myth: 'Hum family hain' bolne wali company achhi hoti hai.
+# value: Join karne se pehle 3 cheezein mail pe maango: timing, weekly off, salary ki tareekh. Jo taale, wahi red flag.
+hook: BUNTY PART 55: HUM FAMILY HAIN?
+Verma (boss, warm): Hum company nahi, family hain!
+Bunty (touched): Sir, kab se aaun?
+Verma (boss, smiling): Kal se. Ghar? Jab kaam khatam ho jaaye tab. [stamp: RED FLAG]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (clear): Sir, maine mohalle ki teen dukaanon ke logo free mein banaye. Ye dekhiye. [card: Pehle 3 free sample + link mein dikhao]
-Arjun (interested): Achhe hain. Paid kaam karte hain. [ok: PEHLA CLIENT]
-Bunty (whisper): Mummy ke parlour ka logo... main bhi bana deta hoon.
+Riya (smiling, calm): Achha laga sir. Bas teen cheezein mail kar dijiye. Timing, weekly off, aur salary ki tareekh. [card: Mail pe lo: timing + weekly off + salary date]
+Verma (boss, stuck): Mail? Family mein mail kaun karta hai! [ok: SACH SAAMNE]
+Bunty (whisper): Sir, family mein pocket money toh milti hai na?
 
 --- description
-Freelancing kaise shuru kare? Portfolio for freshers | Bunty part 55
-Bina pehle ke kaam ke koi client paisa nahi deta.
-Pehle 2-3 sample khud banao, ek jagah dikhao, phir kaam maango.
+Toxic company kaise pehchaane? Join karne se pehle | Interview red flags | Bunty part 55
+Interview mein ye suno, toh sambhal jao: "Hum family hain", "timing flexible hai, kaam khatam hone tak", "salary baad mein dekh lenge".
+HR ko ye mail bhejo:
+"Joining se pehle please confirm kar dijiye: office timing, weekly off, aur salary kis tareekh ko aati hai."
+Seedha jawab aaye, toh achhi baat. Jawab taale, toh soch ke join karo.
 
-Ye video us dost ko bhejo jise iski zaroorat hai.
+Comment karo: tumne interview mein kya suna tha?
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#freelancing #portfolio #freelancer #fresherjobs #sidehustle
+#toxicworkplace #redflags #jobinterview #corporatelife #fresherjobs

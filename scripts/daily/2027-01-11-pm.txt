@@ -2,7 +2,7 @@
 # cast: bunty malhotra
 # set: 29-exam-hall
 hook: BUNTY PART 62: ONLINE TEST
-Bunty (whisper, sneaky): Bas ek tab Google pe... kisi ko pata nahi chalega.
+Bunty (whisper, sneaky): Ek tab Google pe, chupke.
 Malhotra (reading report, cold): Tab saat baar badla. Test cancel. [stamp: CHEATING]
 Riya (calm, firm): Ruko! Phir se. [rewind]
 Riya (calm): Test ek hi tab mein. Jo aata hai wo karo. Practice pehle karo, test ke time nahi. [card: Ek tab + jo aata hai wahi + practice pehle]

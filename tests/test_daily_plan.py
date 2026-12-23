@@ -31,6 +31,8 @@ def test_each_script_parses_and_has_the_beats(run_py):
         assert len(parsed.get("hook_card", "").split()) <= 7, f"{p.name}: hook too long"
         assert text.count("[rewind]") == 1 and text.count("[card:") == 1, p.name
         assert "[stamp:" in text and "[ok:" in text, p.name
+        for stamp in re.findall(r"\[(?:stamp|ok): ([^\]]+)\]", text):
+            assert len(stamp) <= 16, f"{p.name}: stamp {stamp!r} is {len(stamp)} characters, 16 already wraps onto the captions"
         cast = head(text, "cast").split()
         assert len(cast) == 2 and all(run_py.find_char(c, chars) for c in cast), f"{p.name}: cast {cast}"
         assert (SETS / f"{head(text, 'set')}.png").is_file(), f"{p.name}: set {head(text, 'set')!r} not drawn"

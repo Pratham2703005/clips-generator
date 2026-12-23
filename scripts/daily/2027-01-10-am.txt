@@ -1,21 +1,27 @@
-# Bunty part 59, 2027-01-10 morning reel (planned 2026-12-13).
+# Bunty part 59, 2027-01-10 morning reel (written 2026-12-23 from the breakout-topic study, NICHE.md; rules in WRITING.md).
+# rewrite: v2
+# test: breakout
 # cast: bunty arjun
 # set: 12-college-class
-hook: BUNTY PART 59: SIRF MARKS?
-Arjun (interviewer, dry): Marks achhe hain. Koi project kiya?
-Bunty (proud): Sir, nabbe percent! Project ki zaroorat nahi padi.
-Arjun (dry): Kaam kaise karte ho, ye kaise pata chalega? [stamp: NO PROOF]
+# myth: Business karna hai toh pehle naukri aur placement chhodo.
+# value: Pehle 10 log paise dekar khareedein, tab placement ya naukri chhodne ka socho. Weekend se shuru karo.
+hook: BUNTY PART 59: NAUKRI YA BUSINESS?
+Arjun (excited): Placement chhod, business karte hain!
+Bunty (excited): Done! Papa se do lakh le leta hoon!
+Arjun (three months later, broke): Bhai, ek bhi customer nahi aaya. [stamp: DO LAKH SWAHA]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (clear, confident): Sir, marks ke saath maine canteen ka order app banaya. Roz pachaas order aate hain. [card: Marks + ek asli project jo log use karte hain]
-Arjun (interested): Ye dikhao zara. [ok: SELECTED]
-Bunty (whisper): Mera canteen project... udhaar ka khaata hai.
+Riya (calm, clear): Placement mat chhodo. Pehle Sunday ko becho. Jab das log paise dekar khareedein, tab bada socho. [card: Pehle 10 paying customer, phir naukri chhodo]
+Arjun (nodding): Toh is Sunday se shuru! [ok: RISK KAM]
+Bunty (whisper): Papa, pehla customer banoge?
 
 --- description
-Sirf marks se job nahi milti | College project tips | Placement | Bunty part 59
-Marks se padhai dikhti hai, kaam nahi.
-Ek chhota asli project banao jo koi sach mein use karta ho.
+Naukri ya business, pehle kya kare? | Job vs business for students | Bunty part 59
+Dono ek saath shuru ho sakte hain:
+1. Weekend pe becho. Dukaan ya app baad mein.
+2. Tareef mat gino, paise dene wale gino. Das log khareedein, tab aage badho.
+3. Naukri chhodne se pehle kam se kam 6 mahine ka kharcha bacha lo.
 
-Save karo, interview se pehle kaam aayega.
+Comment karo: naukri ya business?
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#collegeprojects #placement #fresherjobs #interviewtips #studentlife
+#jobvsbusiness #business #collegelife #placement #fresherjobs

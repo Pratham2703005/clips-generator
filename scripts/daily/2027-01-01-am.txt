@@ -2,12 +2,12 @@
 # cast: bunty arjun
 # set: 26-rooftop-sunset
 hook: BUNTY PART 41: 2027 KA PLAN
-Bunty (dreamy, loud): Is saal: job, gaadi, ghar, aur paanch kilo kam!
+Bunty (dreamy, loud): Is saal job aur six-pack!
 Arjun (dry): Pichhle saal ki list abhi bhi wahi hai. [stamp: TOO BIG]
 Riya (calm, firm): Ruko! Phir se. [rewind]
 Riya (calm, clear): Teen chhote kaam. Roz paanch apply. Har hafte ek mock interview. Har mahine ek nayi skill. [card: Roz 5 apply + hafte 1 mock + mahine 1 skill]
 Arjun (nodding): Ye ho sakta hai. [ok: PLAN READY]
-Bunty (whisper): Aur paanch kilo... agle saal.
+Bunty (whisper): Aur six-pack... agle saal.
 
 --- description
 New year goals for freshers | Job search plan 2027 | Bunty part 41

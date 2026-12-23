@@ -2,8 +2,8 @@
 # cast: bunty arjun
 # set: 25-coworking
 hook: BUNTY PART 56: SIR JOB DO
-Bunty (typing, loud): Sir job do. Urgent. Please sir. Hello? Sir?
-Arjun (recruiter, reading, dry): Paanch message, ek bhi kaam ka nahi. [stamp: BLOCKED]
+Bunty (typing, loud): Sir, job do! Please! Urgent!
+Arjun (recruiter, reading, dry): Teen message, ek bhi kaam ka nahi. [stamp: BLOCKED]
 Riya (calm, firm): Ruko! Phir se. [rewind]
 Riya (clear, polite): "Namaste, aapki company mein Sales Executive ki job dekhi. Main fresher hoon, do internship ki hain. Resume bhej doon?" [card: Kaunsi job + tum kaun + "resume bhej doon?"]
 Arjun (recruiter, nodding): Haan, bhejo. [ok: REPLY MILA]

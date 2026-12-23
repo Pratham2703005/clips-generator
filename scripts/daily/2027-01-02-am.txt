@@ -1,20 +1,27 @@
-# Bunty part 43, 2027-01-02 morning reel (planned 2026-12-13).
+# Bunty part 43, 2027-01-02 morning reel (written 2026-12-23 from the breakout-topic study, NICHE.md; rules in WRITING.md).
+# rewrite: v2
+# test: breakout
 # cast: bunty malhotra
 # set: 19-bus-stop
-hook: BUNTY PART 43: BUS NAHI AAYI
-Bunty (panicking): Bus nahi aayi! Chalo, aaj interview nahi jaata. Chupchaap.
-Malhotra (on the phone, cold): Candidate aaya hi nahi. Kabhi nahi bulayenge. [stamp: NO SHOW]
+# myth: Boss ka personal kaam karne se boss khush rahega.
+# value: Seedha na mat bolo: apni majboori ek line mein, aur ek doosra raasta (delivery app ka link).
+hook: BUNTY PART 43: BOSS KA PARCEL LAAOGE?
+Malhotra (boss on phone, sweetly): Aate hue mera parcel laana.
+Bunty (eager): Ji ma'am! Kapde bhi press karwa doon?
+Malhotra (boss on phone, happy): Haan! Aur kal bachchon ko school bhi chhod dena. [stamp: MUFT KA DRIVER]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (calm, on the phone): Ma'am, main Riya. Bus late hai, main bees minute late pahunchungi. Chalega? [card: Late ho toh pehle call: kaun + kitna late]
-Malhotra (kind): Bataya, achha kiya. Aa jao. [ok: CHALEGA]
-Bunty (whisper): Main bhi call karun? Bus ko?
+Riya (polite, calm): Ma'am, main nahi la paungi, das baje client call hai. Delivery app ka link bhej doon? [card: "Main nahi la paungi. Delivery ka link bhej doon?"]
+Malhotra (boss, quickly): Haan haan, link bhej do. [ok: BINA LADAI NA]
+Bunty (whisper): Ma'am, kapde press ho gaye. Paanch sau hue.
 
 --- description
-Interview mein late ho rahe ho toh kya kare? HR ko call | Bunty part 43
-Bina bataye na jaana sabse bura hai, company yaad rakhti hai.
-Late ho toh pehle hi call karo: naam batao, aur kitna late hoge.
+Boss personal kaam bole toh kaise mana kare? | Office mein na kaise bole | Bunty part 43
+Ek-do baar madad theek hai. Roz ka ho jaaye, toh ye 2 line bolo:
+1. Majboori, ek line mein: "Das baje client call hai."
+2. Doosra raasta: "Delivery app ka link bhej doon?"
+Phir bhi roz aaye, toh kaam ka message save rakho aur HR ya bade manager se baat karo.
 
-Save karo, interview se pehle kaam aayega.
+Us dost ko bhejo jo boss ka driver ban gaya hai.
 "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
 
-#interviewtips #hrinterview #fresherjobs #professionalism #comedy
+#toxicboss #officelife #corporatelife #boss #fresherjobs

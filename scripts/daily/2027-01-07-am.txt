@@ -2,11 +2,11 @@
 # cast: bunty malhotra
 # set: 24-bank-branch
 hook: BUNTY PART 53: HR NE OTP MAANGA?
-Malhotra (fake HR, sweet): Congratulations! Selection ke liye bas jo OTP aaya hai, wo bata do.
+Malhotra (fake HR, sweet): Selection pakka! Bas OTP batao.
 Bunty (excited): Ma'am, likho! Chaar, saat...
 Malhotra (gone): Thank you! [stamp: ACCOUNT KHAALI]
 Riya (calm, firm): Ruko! Phir se. [rewind]
-Riya (firm): Ma'am, OTP main kisi ko nahi batati. Company ki mail ID se offer bhejiye. [card: OTP kisi ko nahi. Asli HR kabhi nahi maangti.]
+Riya (firm): Ma'am, OTP main kisi ko nahi batati. Asli HR kabhi OTP nahi maangti. Company ki mail ID se offer bhejiye. [card: OTP kisi ko nahi. Asli HR kabhi nahi maangti.]
 Malhotra (fake HR, angry): Hello? Hello? [ok: BACH GAYI]
 Bunty (whisper): Chaar saat... mera lucky number tha.
 

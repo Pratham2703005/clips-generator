@@ -512,3 +512,23 @@ def test_review_groups_openers():
     stats = {"a": {"views": 1000, "engagedViews": 400}, "b": {"views": 1000, "engagedViews": 200}, "c": {"views": 50, "engagedViews": 50}}
     rows = rv.rows_of([vid("a", 1), vid("b", 2), vid("c", 1), vid("d", 1)], stats, {1: 5, 2: 9}, "2026-12-01")
     assert rv.opener_groups(rows) == {"short": [0.4], "long": [0.2]}  # c: too few views, d: no analytics yet
+
+
+def test_review_compares_breakout_topics_with_the_same_days():
+    rv = load("tools/youtube-publisher/review.py")
+    parts = rv.test_parts("breakout")
+    assert len(parts) == 28 and sum(parts.values()) == 14  # 31 Dec - 13 Jan: one of the two reels each day
+    row = lambda part, stay: {"part": part, "stay": stay, "views": 500}  # noqa: E731
+    g = rv.topic_groups([row(47, 0.4), row(48, 0.3), row(47, None), row(1, 0.9), row(None, 0.9)], parts)
+    assert [r["part"] for r in g["breakout"]] == [47] and [r["part"] for r in g["planned"]] == [48]
+
+
+def test_trends_counts_ordinary_uploads_and_small_channel_hits():
+    tr = load("tools/youtube-publisher/trends.py")
+    assert (tr.seconds("PT1M30S"), tr.seconds("PT45S"), tr.seconds("PT1H2M")) == (90, 45, 9999)
+    row = lambda views, subs, s=60: {"views": views, "subs": subs, "seconds": s}  # noqa: E731
+    o = tr.ordinary([row(100, 10), row(300, 10), row(20_000, 10), row(9_000_000, 2_000_000)])
+    assert o["n"] == 3 and o["median"] == 300 and round(o["over_10k"], 2) == 0.33
+    assert tr.ordinary([])["median"] == 0
+    hits = tr.breakouts([row(700_000, 5_000), row(900_000, 40_000), row(60_000, 100, 400), row(9_000_000, 2_000_000), row(900, 10)])
+    assert [h["subs"] for h in hits] == [5_000, 40_000]  # by views per subscriber; long videos and big channels left out
