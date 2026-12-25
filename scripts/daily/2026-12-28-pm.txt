@@ -2,6 +2,7 @@
 # rewrite: v2
 # cast: bunty malhotra
 # set: 15-library
+# yt_title: Ek resume, 100 jobs? 🤡
 # myth: Ek achha resume banao, har job pe wahi bhejo.
 # value: Job post ke shabd hi resume mein likho. JD mein "MS Excel", tumne "spreadsheets" likha, toh search mein match nahi hota.
 hook: BUNTY PART 34: EK RESUME, SAU JOBS?

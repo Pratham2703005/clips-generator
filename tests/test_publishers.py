@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import re
 import tomllib
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 import pytest
 
@@ -532,3 +532,30 @@ def test_trends_counts_ordinary_uploads_and_small_channel_hits():
     assert tr.ordinary([])["median"] == 0
     hits = tr.breakouts([row(700_000, 5_000), row(900_000, 40_000), row(60_000, 100, 400), row(9_000_000, 2_000_000), row(900, 10)])
     assert [h["subs"] for h in hits] == [5_000, 40_000]  # by views per subscriber; long videos and big channels left out
+
+
+# ---------- 2026-12-25: a week of bare Shorts (short titles, no description, no tags) ----------
+
+def test_bare_shorts_through_the_day_then_back(reel_folder):
+    v = tomllib.loads((ROOT / "tools/youtube-publisher/config.toml").read_text(encoding="utf-8"))["video"]
+    v["bare_until"] = "2027-01-03"
+    sj = json.loads((reel_folder / "script.json").read_text(encoding="utf-8"))
+    (reel_folder / "script.json").write_text(json.dumps({**sj, "yt_title": "6 baje urgent kaam?! 👿"}), encoding="utf-8")
+    sn = yt.metadata(reel_folder, v, today=date(2027, 1, 3))["snippet"]
+    assert (sn["title"], sn["description"], sn["tags"]) == ("6 baje urgent kaam?! 👿", "", [])
+    (reel_folder / "script.json").write_text(json.dumps(sj), encoding="utf-8")
+    sn = yt.metadata(reel_folder, v, today=date(2027, 1, 4))["snippet"]
+    assert sn["description"] and sn["tags"] and sn["title"].endswith("#Shorts")
+    assert not yt.is_bare({"bare_until": ""}) and not yt.is_bare({})
+
+
+def test_own_youtube_titles_are_short_and_tell_the_shorts_apart(run_py, tmp_path):
+    rv = load("tools/youtube-publisher/review.py")
+    files = [p for p in (ROOT / "scripts/daily").glob("*.txt") if "# yt_title:" in p.read_text(encoding="utf-8")]
+    titles = rv.title_parts()
+    assert len(titles) == len(files) >= 19 and all(len(t) <= 40 for t in titles)  # one title each: review.py matches by it
+    folder = run_py.build_custom(ROOT / "scripts/daily/2026-12-31-pm.txt", {"left": "bunty", "right": "verma"}, "2026-12-31", folder=tmp_path / "r")
+    assert titles[json.loads((folder / "script.json").read_text(encoding="utf-8"))["yt_title"]] == 40
+    video = {"id": "a", "status": {"privacyStatus": "public"},
+             "snippet": {"publishedAt": "2026-12-31T11:20:00Z", "title": "6 baje urgent kaam?! 👿", "description": ""}}
+    assert rv.rows_of([video], {}, {40: 5}, "2026-12-01", titles)[0]["part"] == 40

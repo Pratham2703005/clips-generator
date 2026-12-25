@@ -2,6 +2,7 @@
 # rewrite: v2
 # cast: bunty verma
 # set: 28-coaching-class
+# yt_title: 100% job guarantee? Do lakh gaye! 💀
 # myth: "100% job guarantee" likha hai toh job pakki.
 # value: Guarantee ka sach LinkedIn pe hai: institute ka naam search karo, purane students khud kahan lage dekho. Refund likh ke lo.
 hook: BUNTY PART 28: 100% JOB GUARANTEE?

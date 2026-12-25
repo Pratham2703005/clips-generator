@@ -2,6 +2,7 @@
 # rewrite: v2
 # cast: bunty arjun
 # set: 16-hostel-room
+# yt_title: Khaali mail mein resume?! 💀
 # myth: Resume mail karna hai toh bas attach karke bhej do.
 # value: Subject mein role + job ID + naam, body mein 3 line, file ka naam "Naam_Resume.pdf". Khaali mail aksar khulta hi nahi.
 hook: BUNTY PART 36: KHAALI MAIL MEIN RESUME?

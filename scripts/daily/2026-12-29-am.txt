@@ -2,6 +2,7 @@
 # rewrite: v2
 # cast: bunty arjun
 # set: 16-hostel-room
+# yt_title: LinkedIn pe call nahi aata? 😭
 # myth: LinkedIn headline mein "Student at XYZ College" theek hai.
 # value: Recruiter skill aur role se search karte hain. Headline: role + 2-3 skills. Aur "Open to work" sirf recruiters ko dikhane ka option.
 hook: BUNTY PART 35: LINKEDIN PE CALL NAHI?

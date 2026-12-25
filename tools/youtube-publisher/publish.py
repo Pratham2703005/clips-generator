@@ -7,6 +7,7 @@ Needs YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN (environment, or .env 
   - title: the description's first line (what people search for: "First interview call as a fresher | HR call tips")
     + " | " + script.json's title (the episode: "7 Din, 1 Offer | Din 6: Phone baja"), shortened to fit, + #Shorts.
     A description that starts with the episode itself (Din 1-2) gives just the episode title.
+    A script's "# yt_title:" line replaces all of that. Through [video] bare_until: no description, no tags.
   - description: description.txt (else script.json's caption); its #hashtags also become tags. "link in bio" becomes
     the website's URL ([video] site_url): a Short has no bio link next to it
   - goes public at [video] publish_at (IST) the same day, uploaded private with publishAt until then; right away when
@@ -32,7 +33,7 @@ import tomllib
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 DEFAULT_CONFIG = Path(__file__).resolve().parent / "config.toml"
@@ -208,7 +209,13 @@ def upload_name(title: str) -> str:
     return (slug[:90].rstrip("-") or "short") + ".mp4"
 
 
-def metadata(folder: Path, v: dict, desc_folder: Path | None = None, suggest: bool = False) -> dict:
+def is_bare(v: dict, today: date | None = None) -> bool:
+    """No description and no tags through [video] bare_until, a day in IST (user, 2026-12-25)."""
+    until = v.get("bare_until", "")
+    return bool(until) and (today or datetime.now(IST).date()) <= date.fromisoformat(until)
+
+
+def metadata(folder: Path, v: dict, desc_folder: Path | None = None, suggest: bool = False, today: date | None = None) -> dict:
     script = json.loads((folder / "script.json").read_text(encoding="utf-8")) if (folder / "script.json").is_file() else {}
     desc_file = (desc_folder or folder) / "description.txt"
     description = desc_file.read_text(encoding="utf-8").strip() if desc_file.is_file() else script.get("caption", "")
@@ -219,14 +226,18 @@ def metadata(folder: Path, v: dict, desc_folder: Path | None = None, suggest: bo
     first = (description.splitlines() or [""])[0]
     short = short_title(tail, first, v["title_target"]) if v.get("title_target") else ""
     title = clean((short if len(short) <= room else "") or make_title(tail, first, room) or folder.name).strip()
-    if v["shorts_tag"] and "#shorts" not in title.lower() and len(title) + 8 <= v["title_max"]:
+    own = clean(script.get("yt_title", "")).strip()  # the script's "# yt_title:": short, as written, no #Shorts
+    if own:
+        title = own
+    elif v["shorts_tag"] and "#shorts" not in title.lower() and len(title) + 8 <= v["title_max"]:
         title += " #Shorts"
-    tags = make_tags(description, v.get("tags_max_chars", 450), suggest and v.get("suggest_tags", True))
+    bare = is_bare(v, today)
+    tags = [] if bare else make_tags(description, v.get("tags_max_chars", 450), suggest and v.get("suggest_tags", True))
     # YouTube has no "bio" link next to a Short: the website's URL goes in the description itself (user, 2026-11-03).
     # Only where the description points to the bio: a value episode without one promotes nothing (user, 2026-11-07)
     if v.get("site_url"):
         description = re.sub(r":?\s*link in bio\.?", f": {v['site_url']}", description, flags=re.I)
-    description = no_dm(description, v.get("dm_line", ""))
+    description = "" if bare else no_dm(description, v.get("dm_line", ""))
     return {
         "snippet": {"title": title[: v["title_max"]], "description": clean(description)[: v["description_max"]],
                     "tags": tags[:30], "categoryId": v["category_id"],

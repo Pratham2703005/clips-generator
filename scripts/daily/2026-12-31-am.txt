@@ -1,6 +1,7 @@
 # Bunty part 39, 2026-12-31 morning reel (planned 2026-12-13).
 # cast: bunty arjun
 # set: 18-metro-coach
+# yt_title: Kal se pakka padhai! 🤞
 hook: BUNTY PART 39: KAL SE PAKKA!
 Bunty (confident): Bhai, kal se pakka padhai!
 Arjun (dry): Pichhle saal bhi yahi bola tha. [stamp: REPEAT]

@@ -2,6 +2,7 @@
 # rewrite: v2
 # cast: bunty arjun
 # set: 15-library
+# yt_title: Canva resume = reject? ☠️
 # myth: Canva ka rangeen, do column wala resume zyada impress karta hai.
 # value: Badi companies resume pehle software (ATS) se padhti hain. Do column, icons, photo wale design ka text ulta-pulta padha jaata hai. Simple ek column, Docs/Word se PDF.
 hook: BUNTY PART 33: CANVA WALA RESUME?

@@ -6,7 +6,7 @@ review.py: how the Shorts are doing, read-only, with the numbers that matter in 
 stay    engaged views / views: the share that didn't swipe away at once. 92% of our views are the Shorts feed (2026-12-23),
         so this is the opening's score.
 viewed  average % watched (over 100 is possible: loops).
-line 1  words in the first spoken line (scripts/daily, matched by "Bunty part N" in the description).
+line 1  words in the first spoken line (scripts/daily, matched by "Bunty part N" in the description, else by its "# yt_title:").
 
 Ends with the two tests in EXPERIMENTS.md: short first lines against long ones (24-30 Dec 2026), and the breakout topics
 (scripts marked "# test: breakout", 31 Dec - 13 Jan) against the planned reel of the same day. YouTube's analytics lag
@@ -44,7 +44,18 @@ def first_lines() -> dict[int, int]:
     return out
 
 
-def rows_of(videos: list[dict], stats: dict[str, dict], words: dict[int, int], since: str) -> list[dict]:
+def title_parts() -> dict[str, int]:
+    """A script's own YouTube title -> its Bunty part number: how a Short without a description is matched (2026-12-25)."""
+    out = {}
+    for p in DAILY.glob("*.txt"):
+        text = p.read_text(encoding="utf-8")
+        part, title = re.search(r"^hook: *BUNTY PART (\d+)", text, re.M), re.search(r"^# *yt_title: *(.+?)\s*$", text, re.M)
+        if part and title:
+            out[title[1]] = int(part[1])
+    return out
+
+
+def rows_of(videos: list[dict], stats: dict[str, dict], words: dict[int, int], since: str, titles: dict[str, int] | None = None) -> list[dict]:
     out = []
     for v in videos:
         sn = v["snippet"]
@@ -52,11 +63,11 @@ def rows_of(videos: list[dict], stats: dict[str, dict], words: dict[int, int], s
             continue
         a = stats.get(v["id"], {})
         views = a.get("views") or 0
-        part = re.search(r"\bBunty part (\d+)", sn.get("description", ""), re.I)
+        m = re.search(r"\bBunty part (\d+)", sn.get("description", ""), re.I)
+        part = int(m[1]) if m else (titles or {}).get(sn["title"].strip())
         out.append({"date": sn["publishedAt"][:10], "title": sn["title"], "views": views,
                     "stay": a["engagedViews"] / views if views else None, "viewed": a.get("averageViewPercentage"),
-                    "subs": a.get("subscribersGained", 0), "words": words.get(int(part[1])) if part else None,
-                    "part": int(part[1]) if part else None})
+                    "subs": a.get("subscribersGained", 0), "words": words.get(part), "part": part})
     return sorted(out, key=lambda r: r["date"])
 
 
@@ -99,7 +110,7 @@ def main() -> None:
         d = json.loads(r.read())
     names = [h["name"] for h in d["columnHeaders"]]
     stats = {row[0]: dict(zip(names, row)) for row in d.get("rows") or []}
-    rows = rows_of(re_opt.uploads(token), stats, first_lines(), since)
+    rows = rows_of(re_opt.uploads(token), stats, first_lines(), since, title_parts())
     pct = lambda x, k=100: "-" if x is None else f"{x * k:.0f}%"  # noqa: E731
     print("date        views  stay  viewed  subs  line 1  title")
     for r in rows:

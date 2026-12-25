@@ -3,6 +3,7 @@
 # test: breakout
 # cast: bunty verma
 # set: 26-rooftop-sunset
+# yt_title: Sarkari ya private naukri? 🔥
 # myth: Private job matlab asli naukri nahi.
 # value: Private job kitni pakki hai, ye 3 cheezon se pata chalta hai: salary slip, PF aur health insurance.
 hook: BUNTY PART 42: SARKARI YA PRIVATE?

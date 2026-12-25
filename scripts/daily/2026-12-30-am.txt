@@ -2,6 +2,7 @@
 # rewrite: v2
 # cast: bunty verma
 # set: 17-cyber-cafe
+# yt_title: HR ne Aadhaar maanga? 👿
 # myth: HR ne mail kiya hai, Aadhaar-PAN bhej do.
 # value: Asli HR company ke domain se mail karti hai (@company.com). @gmail se documents ya paise maange = ruko, career site ke number pe confirm karo.
 hook: BUNTY PART 37: GMAIL WALI HR?

@@ -2,6 +2,7 @@
 # rewrite: v2
 # cast: bunty arjun
 # set: 43-garage-startup
+# yt_title: Free internship, 6 mahine?! 🤡
 # myth: Free internship mein experience milega, bas haan bol do.
 # value: Free kaam ki 3 sharten likh ke lo: kitne hafte, kya kaam, end mein letter. Bina end date = red flag.
 hook: BUNTY PART 29: STIPEND NAHI, EXPERIENCE MILEGA?

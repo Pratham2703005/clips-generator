@@ -2,6 +2,7 @@
 # rewrite: v2
 # cast: bunty arjun
 # set: 14-college-canteen
+# yt_title: Bhaiya, refer kar do na? 🤞
 # myth: Senior ko "refer kar do" bolo, ho jaayega.
 # value: Referral form mein job ID daalni padti hai. Job link + ID + resume + 2 line do, senior ka kaam 2 minute ka.
 hook: BUNTY PART 31: REFER KAR DO BHAIYA?

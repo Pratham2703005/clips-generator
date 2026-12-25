@@ -1,6 +1,7 @@
 # Bunty part 46, 2027-01-03 evening reel (planned 2026-12-13).
 # cast: bunty arjun
 # set: 20-street-evening
+# yt_title: HR ka reply nahi aaya? 👿
 hook: BUNTY PART 46: HR KA REPLY NAHI?
 Bunty (angry, typing): HR, reply kyun nahi kiya?
 Arjun (shocked): Bhai! Ye bhejega toh pakka bahar. [stamp: GUSSA]

@@ -2,6 +2,7 @@
 # rewrite: v2
 # cast: bunty arjun
 # set: 43-garage-startup
+# yt_title: 3 mahine se salary nahi aayi! 💀
 # myth: Offer mil gaya, company achhi hi hogi.
 # value: Join se pehle AmbitionBox/Glassdoor reviews mein "salary" padho. Salary late aane wali company ka pata pehle chal jaata hai.
 hook: BUNTY PART 30: SALARY TIME PE AAYEGI?

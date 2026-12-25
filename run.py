@@ -287,6 +287,9 @@ def build_custom(script_path: Path, opts: dict, day: str, folder: Path | None = 
         "caption": "", "hashtags": [], "words": words, "model": "your script",
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
+    # "# yt_title: ...": a hand-written YouTube title, used as it is (2026-12-25; tools/youtube-publisher/publish.py)
+    if yt_title := re.search(r"(?m)^# *yt_title: *(.+?)\s*$", script_path.read_text(encoding="utf-8")):
+        script["yt_title"] = yt_title[1]
     # a '--- description' part (no jobs header) is the caption for every platform
     desc = split_sections(script_path.read_text(encoding="utf-8")).get("description", "") if track == "custom" else ""
     if desc:

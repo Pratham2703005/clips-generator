@@ -2,6 +2,7 @@
 # rewrite: v2
 # cast: bunty malhotra
 # set: 14-college-canteen
+# yt_title: Interview mein kya poochhenge? 👀
 # myth: Senior se poocho "interview mein kya poochte hain?"
 # value: Gol sawaal ka gol jawab milta hai. Poocho: "Aapke round mein kaunse 2 sawaal aaye the, aur sab kahan atke?"
 hook: BUNTY PART 32: SENIOR SE KYA POOCHO?
